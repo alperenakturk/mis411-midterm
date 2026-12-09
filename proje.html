@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIS411 · Projemiz: Team 9 EV şarj – sınav gözüyle</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.pcard{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;font-size:15px}
+.pcard b{color:var(--muted);font-weight:600}
+.map td:nth-child(3) a{font-weight:600;color:var(--accent);text-decoration:none}
+.quote{font-style:italic;color:#3b4252;background:#fafbfc;border-left:3px solid #c9cfd8;padding:4px 10px;margin:4px 0;font-size:14.5px}
+.mini2{font-size:13px;color:var(--muted)}
+/* WBS gezgini */
+.wbsx{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
+@media (max-width:820px){.wbsx{grid-template-columns:1fr}}
+.wtree{border:1px solid var(--line);border-radius:10px;background:#fbfcfd;padding:6px;max-height:560px;overflow:auto}
+.wn{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:7px;padding:4px 8px;font-size:14px}
+.wn:hover{background:#fff;border-color:var(--line)}
+.wn.on{background:var(--accent-soft);border-color:var(--accent)}
+.wn .id{font-weight:700;min-width:44px;color:#3b4252}
+.wn .nm{flex:1}
+.wn .h{font-size:12px;color:var(--muted);white-space:nowrap}
+.wn .cr{width:9px;height:9px;border-radius:50%;background:#c0392b;flex:none}
+.wn .nc{width:9px;height:9px;flex:none}
+.wn.lv-d{font-weight:700;font-size:15px}
+.wn.lv-w{padding-left:26px;font-weight:600}
+.wn.lv-a{padding-left:52px}
+.wn .car{width:14px;color:var(--muted);flex:none}
+.wk{display:none}.wk.open{display:block}
+.wtree.crit .wn.lv-a:not(.iscr){opacity:.35}
+.wcard{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 14px;font-size:14px;position:sticky;top:70px}
+.wcard h4{margin:0 0 6px;font-size:15px}
+.wcard table{width:100%;border-collapse:collapse}
+.wcard td{border-bottom:1px solid var(--line);padding:4px 4px;vertical-align:top}
+.wcard td:first-child{color:var(--muted);width:92px;font-size:13px}
+.hunt{background:var(--warn-soft);border:1px solid #f0d58a;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:14.5px}
+.hunt .hm{margin-top:4px}
+/* ağ diyagramı */
+.net{width:100%;height:auto;background:#fbfcfd;border:1px solid var(--line);border-radius:10px}
+.net .nd rect{fill:#fff;stroke:#7d8796;stroke-width:1.5;cursor:pointer}
+.net .nd.crit rect{stroke:#c0392b;stroke-width:2.5}
+.net .nd.sel rect{fill:var(--accent-soft)}
+.net .nd text{pointer-events:none;text-anchor:middle;font-family:system-ui}
+.net line.ed{stroke:#55606f;stroke-width:1.8}
+.net line.ed.crit{stroke:#c0392b;stroke-width:2.6}
+.sim{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sim select{max-width:100%}
+.simout{margin-top:10px;padding:10px 12px;border-radius:8px;background:#fafbfc;border:1px solid var(--line);font-size:15px}
+.big{font-size:20px;font-weight:700}
+.up{color:var(--bad)} .same{color:var(--ok)}
+/* S-eğrisi */
+.sc .wbar{fill:#f0b45a;cursor:pointer}.sc .wbar.on{fill:#d9822b}
+.sc text{font-family:system-ui}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.wklist{font-size:14px;margin:6px 0 0;padding-left:18px}
+/* zaman çizgisi */
+.tl .mk{cursor:pointer}
+.tl .mk circle{fill:#fff;stroke:var(--accent);stroke-width:2.5}
+.tl .mk.on circle{fill:var(--accent)}
+.sent li{margin:8px 0}
+.sent .tr{display:block;color:var(--muted);font-size:14px}
+.bars2 div{display:flex;align-items:center;gap:8px;font-size:13.5px;margin:3px 0}
+.bars2 span.l{width:230px;flex:none}
+.bars2 span.b{height:14px;background:#7c9be6;border-radius:3px}
+@media (max-width:600px){.bars2 span.l{width:140px}}
+</style>
+</head>
+<body data-page="proje">
+<header class="top"><div class="in">
+  <h1><a class="home" href="index.html">← Ana sayfa</a>Projemiz: Team 9 EV şarj – sınav gözüyle</h1>
+  <nav><a href="#s0">Başla</a><a href="#s1">1 Proje mi?</a><a href="#s2">2 Charter</a><a href="#s3">3 WBS</a><a href="#s4">4 Aktiviteler</a><a href="#s5">5 CPM</a><a href="#s6">6 Maliyet</a><a href="#s7">7 Risk</a><a href="#s8">Test</a></nav>
+  <div class="prog"><div class="bar"><i id="pb"></i></div><span id="pn">0 / 0</span></div>
+</div></header>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section id="s0">
+  <div class="card lesson intro">
+    <div class="kicker">Hoş geldin 👋</div>
+    <h2>Bütün kavramlar, bizim projede</h2>
+    <p><b>Bu sayfa ne?</b> Altı derste öğrendiğin her kavramın bizim projemizde hazır bir örneği var. Burada belgelerimizi (Word ve Excel) tek tek açıp her belgeyi sınav kavramına bağlıyoruz, sonra <b>gerçek sayılarımızla</b> sınav tipi sorular çözüyoruz.</p>
+    <p><b>Ne işe yarar?</b> Hoca soruları projede uyguladıklarımızdan da soracağını söyledi. “Give an example from your project” denince elinde ezberlenmiş değil, <b>anlaşılmış</b> bir cevap olsun.</p>
+    <p><b>Ne kadar sürer?</b> Yaklaşık <b>45 dakika</b>: 15 dakika okuma, 30 dakika alıştırma.</p>
+    <div class="card" style="margin:12px 0;background:#fafbfc">
+      <div class="pcard">
+        <b>Proje</b><span>EV Charging Station Location Efficiency (Beylikdüzü, İstanbul)</span>
+        <b>Soru</b><span>Halka açık elektrikli araç şarj istasyonlarının ne kadar kullanıldığı (<span class="en">utilization</span>), <b>konumlarıyla</b> açıklanabilir mi?</span>
+        <b>Ekip (Team 9)</b><span>Ahmet Alperen Aktürk (<span class="en">project manager</span>), Tecem Öztürk, Nevin Senem Kanar, Feyza Hacıalioğlu</span>
+        <b>Süre</b><span>30 Ekim 2026 → 10 Haziran 2027 · <b>160 iş günü</b> (<span class="en">working days</span>)</span>
+        <b>Maliyet</b><span>Para yok; <b>kişi-saat</b> (<span class="en">person-hours</span>): 848 iş + 19,4 yedek = <b>867,4</b></span>
+      </div>
+    </div>
+    <p style="margin-top:12px"><b>Harita: hangi belge, hangi ders?</b></p>
+    <table class="t map">
+      <tr><th>Belgemiz</th><th>Sınav kavramı</th><th>Ders</th><th>Bu sayfada</th></tr>
+      <tr><td>Bütün proje</td><td>Project, stakeholders, process groups</td><td><a href="ders6.html">6. ders</a></td><td><a href="#s1">Durak 1</a></td></tr>
+      <tr><td>Word, Bölüm 1: <b>Project Charter</b></td><td>Charter, constraints, assumptions</td><td><a href="ders5.html">5. ders</a></td><td><a href="#s2">Durak 2</a></td></tr>
+      <tr><td>Word, Bölüm 2: <b>Scope Statement</b></td><td>Product/project scope, acceptance criteria</td><td><a href="ders5.html">5. ders</a></td><td><a href="#s2">Durak 2</a></td></tr>
+      <tr><td>Excel sheet 3: <b>WBS</b></td><td>WBS, WBS dictionary, decomposition</td><td><a href="ders5.html">5. ders</a></td><td><a href="#s3">Durak 3</a></td></tr>
+      <tr><td>Excel sheet 4 + 4b: <b>Activity List, Milestones</b></td><td>Activity, milestone, dependency types</td><td><a href="ders1.html">1. ders</a></td><td><a href="#s4">Durak 4</a></td></tr>
+      <tr><td>Excel sheet 5: <b>Network Diagram</b></td><td>AON, CPM, float, critical path</td><td><a href="ders1.html">1.</a> + <a href="ders2.html">2. ders</a></td><td><a href="#s5">Durak 5</a></td></tr>
+      <tr><td>Excel sheet 6 + 7: <b>CBS, Cost Baseline</b></td><td>Cost aggregation, S-curve, EVM</td><td><a href="ders3.html">3. ders</a></td><td><a href="#s6">Durak 6</a></td></tr>
+      <tr><td>Excel sheet 6 (alt kısım): <b>Contingency reserve</b></td><td>EMV, risk responses</td><td><a href="ders4.html">4. ders</a></td><td><a href="#s7">Durak 7</a></td></tr>
+    </table>
+    <div class="tip">💡 <b>Her durak aynı düzende:</b> 🎓 belge nedir (hocanın terimleriyle) → 📁 bizimkinde ne var (gerçek veri) → 📝 sınavda nasıl sorulur → alıştırmalar. Sayıların hepsi Excel'imizden; tek istisna 6. duraktaki EVM örneği, o <b>uydurma</b> ve öyle işaretli.</div>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="kicker">Durak 1 / 7 · ~5 dk · <a href="ders6.html">6. ders</a></div>
+  <h2>Bu gerçekten bir proje mi?</h2>
+  <div class="goal">🎯 <b>Bu durakta:</b> Projemizin neden “proje” olduğu, paydaşları ve belgelerimizin hangi süreç grubuna ve bilgi alanına düştüğü.</div>
+  <div class="card lesson">
+    <div class="formal"><h4>🎓 Hocanın tanımı</h4>
+    <p><span class="en">Project</span>: başı ve sonu olan, <b>geçici</b> (<span class="en">temporary</span>) ve <b>benzersiz</b> (<span class="en">unique</span>) bir ürün, hizmet ya da sonuç yaratan çaba. Özellikleri adım adım netleşir (<span class="en">progressive elaboration</span>).</p>
+    <table class="t">
+      <tr><th style="width:190px">Özellik</th><th>Bizim projede kanıtı</th></tr>
+      <tr><td><b>Temporary</b></td><td>30 Ekim 2026'da başlar, 10 Haziran 2027'de final sunumuyla (M8) biter. Sonra ekip dağılır.</td></tr>
+      <tr><td><b>Unique</b></td><td>Beylikdüzü'ndeki istasyonların kullanımı ilk kez ölçülüp konumla karşılaştırılıyor. Bu, Mart 2026'daki bir düzenleme değişikliğinden sonra mümkün oldu: Şarj@TR uygulaması artık her soketin “müsait / kullanımda” durumunu gösteriyor.</td></tr>
+      <tr><td><b>Progressive elaboration</b></td><td>Kayıt sıklığı ve bir birimin analizde kalması için gereken asgari veri, <b>pilottan sonra</b> yazılı olarak belirlenir (3.1.4). Kesin örneklem de pilottan sonra netleşir (başlangıç listesi 68 istasyon).</td></tr>
+      <tr><td><b>Project ≠ operations</b></td><td>12 hafta her gün kayıt almak tekrar eden bir iş gibi görünür, ama bitiş tarihi var ve tek bir sonuca (veri seti) hizmet ediyor: projenin parçası. Bir işletmeci kullanımı yıllarca her gün izleseydi, o <span class="en">operations</span> olurdu.</td></tr>
+    </table>
+    <p style="margin-top:10px"><b>Paydaşlar</b> (<span class="en">stakeholders</span>): projede yer alan ya da projeden olumlu veya olumsuz etkilenen herkes.</p>
+    <table class="t">
+      <tr><th style="width:190px">Rol</th><th>Bizde kim?</th></tr>
+      <tr><td><span class="en">Project manager</span></td><td>Ahmet Alperen Aktürk</td></tr>
+      <tr><td><span class="en">Project team</span></td><td>Alperen, Tecem, Nevin, Feyza (her aktivite isimle atanmış)</td></tr>
+      <tr><td><span class="en">Sponsor</span></td><td>Akademik danışmanımız: charter'ı onaylar, başlık/araştırma sorusu/kapsam değişikliklerine karar verir, teslimatları kabul eder.</td></tr>
+      <tr><td>Diğer paydaşlar</td><td>Haftalık ilerlemeyi takip eden araştırma görevlisi, ders hocası ve asistanı, <b>EPDK</b> (Şarj@TR'nin sahibi; veri iznini vermedi, yani projeyi olumsuz etkileyen bir paydaş)</td></tr>
+      <tr><td><span class="en">Customers / beneficiaries</span></td><td>Şarj istasyonu işletmecileri, Beylikdüzü Belediyesi ve İBB, araştırmacılar, elektrikli araç kullanıcıları (charter'da yazılı)</td></tr>
+    </table>
+    <p style="margin-top:10px"><b>Süreç grupları</b> (<span class="en">process groups</span>): belgelerimiz ve işlerimiz nereye düşüyor?</p>
+    <div class="flow"><span><b>Initiating</b>: charter</span><b>→</b><span><b>Planning</b>: scope statement, WBS, activity list, network, CBS, baseline, rezerv</span><b>→</b><span><b>Executing</b>: kayıt (3.2.2), analiz (5.x)</span><b>→</b><span><b>Closing</b>: final sunum (8.2.2), arşiv (8.3.2)</span></div>
+    <p><b>Monitoring &amp; Controlling</b> baştan sona sürer: her salı ilerlemeyi planla karşılaştırdığımız toplantılar (1.2.2), change management ve sponsorun teslimatları kabul etmesi.</p>
+    </div>
+    <div class="proj">📁 <b>Bilgi alanları</b> (<span class="en">knowledge areas</span>) da belgelerimizde: charter ve change management <b>Integration</b>, scope statement ve WBS <b>Scope</b>, activity list ve network <b>Time</b>, CBS ve baseline <b>Cost</b>, contingency reserve tablosu <b>Risk</b>, “Communication and Reporting” satırı <b>Communications</b>, isimle atanmış kaynaklar <b>Human Resource</b>.</div>
+    <div class="exam">📝 <b>Sınavda bu nasıl sorulur?</b> “Why is your project a project and not an operation?” (temporary + unique) · “Who is the sponsor and what does he/she do?” · “Which process group does the WBS belong to?” (Planning) · “Which knowledge area is the project charter in?” (Integration)</div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Belgemiz hangi bilgi alanına (knowledge area) ait?</h3>
+    <div class="how">Her satır için bilgi alanını seç. Soru: “Bu belge hangi konuyu planlıyor: iş mi, zaman mı, para mı, risk mi, iletişim mi, insanlar mı, yoksa hepsini birleştiren çerçeve mi?”</div>
+    <div id="ka1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc1"></div></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="kicker">Durak 2 / 7 · ~8 dk · <a href="ders5.html">5. ders</a></div>
+  <h2>Project Charter ve Scope Statement (Word belgemiz)</h2>
+  <div class="goal">🎯 <b>Bu durakta:</b> Charter'ın ve scope statement'ın her parçasını bizim cümlelerimizde bulmak. Kısıt ile varsayımı, product scope ile project scope'u gerçek cümlelerle ayırmak.</div>
+  <div class="card lesson">
+    <div class="formal"><h4>🎓 Hocanın terimleriyle: iki belge, iki görev</h4>
+    <table class="t">
+      <tr><th style="width:150px"></th><th>Project charter</th><th>Project scope statement</th></tr>
+      <tr><td>Süreç</td><td>Develop Project Charter (Initiating, Integration)</td><td>Define Scope (Planning, Scope)</td></tr>
+      <tr><td>Görevi</td><td>Projeyi <b>resmen başlatır</b> (<span class="en">formally authorizes</span>), PM'e yetki verir. Üst seviye, özet.</td><td>Teslimatları ve onları üretmek için gereken işi <b>ayrıntılı</b> anlatır; ortak anlayış sağlar.</td></tr>
+      <tr><td>Kim?</td><td>PM hazırlar, <b>sponsor yayınlar</b> (<span class="en">issued by the sponsor</span>)</td><td>PM ve ekip yazar; scope baseline'ın parçasıdır, sponsor onaylar</td></tr>
+    </table>
+    </div>
+    <p style="margin-top:12px"><b>📁 Charter'ımızda hocanın listesindeki her madde var:</b></p>
+    <table class="t">
+      <tr><th style="width:200px">Hocanın maddesi</th><th>Bizim charter'da (kısaltılmış)</th></tr>
+      <tr><td><span class="en">Purpose / business need</span></td><td>İstanbul'da EV sayısı hızla artıyor, ama istasyon yerleri kullanıma bakılarak seçilmiyor; kullanımı gösteren açık bir veri yok. Fırsat: Mart 2026'dan beri Şarj@TR soket durumunu gösteriyor.</td></tr>
+      <tr><td><span class="en">Measurable objectives &amp; success criteria</span></td><td><div class="quote">All eight WBS deliverables are accepted by the sponsor by 10 June 2027, within the cost baseline (867.4 person-hours)</div>+ en az 12 hafta günlük kayıt; araştırma sorusu bir regresyon formülüyle cevaplanır.</td></tr>
+      <tr><td><span class="en">High-level requirements / description</span></td><td>Konuma dayalı bir model; kullanım oranı = soketin açık olduğu sürenin “in use” görünen payı; AC ve DC soketler ayrı birim.</td></tr>
+      <tr><td><span class="en">High-level risks</span></td><td>3 risk: kayıt scriptinin durması, “in use” durumunun şarjı bitmiş ama fişte duran arabaları da sayması, küçük örneklem.</td></tr>
+      <tr><td><span class="en">Summary milestone schedule</span></td><td>30 Eki 2026 başlangıç · 10 Ara kayıt yöntemi kesin · 17 Ara pilot biter · 25 Mar 2027 veri toplama biter · 6 May formül onayı · 13 May analiz biter · 10 Haz final sunum</td></tr>
+      <tr><td><span class="en">Summary budget</span></td><td>Para bütçesi yok (ücretsiz yazılım, açık veri). Maliyet zamanla planlanır: 848 kişi-saat + 19,4 kişi-saat contingency reserve.</td></tr>
+      <tr><td><span class="en">Assigned PM, responsibility &amp; authority</span></td><td><div class="quote">He can reassign tasks and change the order of activities inside the approved scope; changes to the title, research question or scope need the sponsor's approval.</div></td></tr>
+      <tr><td><span class="en">Approval requirements</span></td><td>Sponsor charter'ı ve kapsam değişikliklerini onaylar, her teslimatın kabulüne karar verir, final raporu imzalar.</td></tr>
+    </table>
+    <p class="mini2">Ek olarak charter'da “Communication and Reporting” (toplantı planı) ve 4 adımlı “Change Management” var: öneri → etkisi tartışılır → başlık/soru/kapsamsa danışman karar verir → onaylı değişiklik tutanağa yazılır, belgeler yeni tarihle güncellenir.</p>
+
+    <p style="margin-top:12px"><b>📁 Scope statement'ımızda (hocanın şablonu):</b></p>
+    <table class="t">
+      <tr><th style="width:200px">Parça</th><th>Bizde</th></tr>
+      <tr><td><span class="en">Product scope</span></td><td>En az 12 haftalık kullanım verisine dayanan, hangi konum özelliklerinin kullanımla ilişkili olduğunu gösteren bir <b>regresyon formülü</b> ve bir <b>tahmin modeli</b>; danışman onaylarsa 0–100 Konum Verimlilik Endeksi ve haritası.</td></tr>
+      <tr><td><span class="en">Project scope</span></td><td>WBS'in 8 ana teslimatındaki bütün iş: planlamadan final raporuna kadar.</td></tr>
+      <tr><td><span class="en">Deliverables</span></td><td>8 ana teslimat (WBS'in 1. seviyesi): planlama, veri temeli, kullanım verisi, mekânsal değişkenler, açıklayıcı analiz, tahmin ve endeks, doğrulama, rapor ve kapanış.</td></tr>
+      <tr><td><span class="en">Product acceptance criteria</span></td><td>Pilottan sonra en az 12 hafta günlük kayıt; birimlerin en az %80'i asgari veri kapsamını karşılar; anlamsız (<span class="en">non-significant</span>) sonuçlar da bulgu olarak kabul edilir; sonuçlar scriptlerden yeniden üretilebilir.</td></tr>
+      <tr><td><span class="en">Out of scope</span></td><td>Özel istasyonlar (site, otel, iş yeri) ve kayıt başladığında 2 aydan yeni istasyonlar · kârlılık ve enerji verimliliği · talep tahmini ya da yatırım tavsiyesi · uygulama ya da gerçek zamanlı sistem yapmak</td></tr>
+      <tr><td><span class="en">Constraints &amp; assumptions</span></td><td>Charter'dakiler (aşağıda ayırma alıştırması var)</td></tr>
+      <tr><td><span class="en">Objectives</span></td><td>Scope (8 teslimat kabul) · Time (10 Haziran 2027) · Cost (867,4 kişi-saat) · Quality (her değişken literatürden, her sonuç scriptten üretilebilir)</td></tr>
+    </table>
+    <div class="tip">🔑 <b>İki ayırt etme sorusu:</b> 1) <b>Constraint mi assumption mı?</b> “Bu uymak zorunda olduğumuz bir sınır mı, yoksa doğru olduğunu umduğumuz bir şey mi?” Varsayım yanlış çıkarsa <b>risk</b> olur. 2) <b>Product mı project scope mu?</b> “Bu, sonunda elimize geçen ürünün bir özelliği mi, yoksa onu üretmek için yapılan bir iş mi?”</div>
+    <div class="exam">📝 <b>Sınavda bu nasıl sorulur?</b> “What does a project charter include? Give examples from your charter.” · “Who issues the charter?” (sponsor) · “Give one constraint and one assumption from your project.” · “Product scope vs project scope in your project?” · “What is the difference between the charter and the scope statement?”</div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Bu cümle charter'da mı, scope statement'ta mı?</h3>
+    <div class="how">Hepsi bizim Word belgemizden. Soru: “Bu, projeyi başlatan ve PM'e yetki veren özet bir bilgi mi, yoksa kapsamın ayrıntısı mı?”</div>
+    <div id="cs1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Constraint mi, assumption mı? (charter'ımızdaki gerçek cümleler)</h3>
+    <div class="how">Bir karta tıkla, sonra kutuya tıkla.</div>
+    <div id="ca1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Product scope mu, project scope mu, kapsam dışı mı?</h3>
+    <div class="how">Ürünün özelliği mi, ürünü yapmak için yapılan iş mi, yoksa hiç yapmayacağımız bir şey mi?</div>
+    <div id="ps1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc2"></div></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="kicker">Durak 3 / 7 · ~7 dk · <a href="ders5.html">5. ders</a></div>
+  <h2>WBS ve WBS dictionary (Excel sheet 3)</h2>
+  <div class="goal">🎯 <b>Bu durakta:</b> WBS'imizi ağaç olarak gezmek; deliverable, work package ve activity'yi ayırmak; WBS dictionary'nin bizde nerede olduğunu bilmek.</div>
+  <div class="card lesson">
+    <div class="formal"><h4>🎓 Hocanın terimleriyle</h4>
+    <p><span class="en">WBS (work breakdown structure)</span>: ekibin yapacağı işin <b>teslimat odaklı</b> (<span class="en">deliverable-oriented</span>), hiyerarşik ayrıştırması. Tekniğin adı <span class="en">decomposition</span>. WBS projenin <b>toplam kapsamını</b> tanımlar: <b>WBS'te olmayan iş, projede yoktur.</b></p>
+    <p><span class="en">WBS dictionary</span>: her parçanın kartı; ne yapılacağını, kimin yapacağını anlatır. <span class="en">Scope baseline</span> = scope statement + WBS + WBS dictionary.</p>
+    </div>
+    <div class="proj">📁 <b>Bizim WBS'imiz:</b> <b>8</b> ana teslimat (<span class="en">major deliverables</span>) → <b>23</b> work package → <b>48</b> aktivite. Üst iki seviye isim (teslimat), en alt seviye fiil (“Downloading…”, “Counting…”): hocanın <span class="en">hybrid WBS</span> örneğine benziyor. Sheet 3'ün başlığında “(WBS Dictionary)” yazıyor: <b>Method</b> ve <b>Resources</b> sütunları bizim WBS dictionary'miz. Hocanın rehberi 5–10 / 30–40 / 80–100; bu bir rehber, küçük bir öğrenci projesinde 8 / 23 / 48 yeterli.</div>
+    <div class="exam">📝 <b>Sınavda bu nasıl sorulur?</b> “What is a work package? Give an example.” · “What is the WBS dictionary?” · “What are the components of the scope baseline?” · “A team member wants to build a mobile app. Is it in scope?” (WBS'te yok → kapsamda yok)</div>
+  </div>
+  <div class="card ex"><span class="tag">Gez + görev</span>
+    <h3>WBS gezgini: ağaç + WBS dictionary + efor toplamı</h3>
+    <div class="how">Bir satıra tıkla: sağda o parçanın kartı açılır. Aktivitelerde WBS dictionary (method, resources), süre, efor ve CPM değerleri; work package ve teslimatlarda eforun nasıl toplandığı (<span class="en">cost aggregation</span>). Kırmızı nokta = kritik yol. Üstteki görevleri ağaçta bularak tamamla.</div>
+    <div class="hunt" id="hunt"></div>
+    <div class="row" style="margin:0 0 8px"><button class="btn" id="wopen">Hepsini aç</button><button class="btn" id="wclose">Hepsini kapat</button><button class="btn" id="wcrit">Kritik yolu vurgula</button></div>
+    <div class="wbsx"><div class="wtree" id="wtree"></div><div class="wcard" id="wcard">Soldan bir satıra tıkla.</div></div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Deliverable mı, work package mı, activity mi?</h3>
+    <div class="how">Numaraları sildik, sadece adlar var. İpucu: büyük ürün parçası = deliverable; onun altındaki küçük ürün = work package; “-ing” ile biten yapılacak iş = activity.</div>
+    <div id="lv1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Sıralama</span>
+    <h3>Belgelerimiz birbirinden doğar: hangisi önce?</h3>
+    <div class="how">Her belge bir öncekinin çıktısını kullanır. Oklarla sırala.</div>
+    <div id="ord1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc3"></div></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="kicker">Durak 4 / 7 · ~6 dk · <a href="ders1.html">1. ders</a></div>
+  <h2>Activity list, milestone list ve bağımlılıklar (sheet 4, 4b)</h2>
+  <div class="goal">🎯 <b>Bu durakta:</b> Activity list'imizin sütunları, süre ile efor farkı, milestone'larımız ve okların sebebi (mandatory, discretionary, external).</div>
+  <div class="card lesson">
+    <div class="formal"><h4>🎓 Hocanın terimleriyle</h4>
+    <p><b>Define Activities</b> sürecinin iki çıktısı: <span class="en">activity list</span> (her işin adı, tarifi, kaynağı) ve <span class="en">milestone list</span> (süresi 0 olan kontrol noktaları). <b>Sequence Activities</b> okları ekler: ilişki türü (FS/SS/FF/SF) ve bağımlılık türü (<span class="en">mandatory / discretionary / external</span>).</p>
+    </div>
+    <div class="proj">📁 <b>Sheet 4'ün sütunları:</b> WBS ID · Activity · Description · Duration (working days) · Predecessor(s) · <b>Dependency type</b> · Resources · ES · EF · LS · LF · Total float · tarihler · Critical path.<br>
+    ▪ Süreler <b>iş günü</b> (Pzt–Cum). Gün 0 = 30 Ekim 2026 Cuma'nın başı; “gün 10'da biter” = 12 Kasım Perşembe.<br>
+    ▪ “<i>All relationships are finish-to-start (FS)</i>”: bütün oklar FS.<br>
+    ▪ <b>Süre ≠ efor:</b> 3.1.3 (EPDK'dan izin isteme) <b>20 iş günü</b> sürüyor ama eforu <b>4 kişi-saat</b>: zamanın çoğu cevap beklemek.<br>
+    ▪ 1.2.2 (haftalık toplantılar) bir <span class="en">level-of-effort</span> aktivitesi: bir ürün üretmez, proje boyunca düzenli süren destek işidir (28 salı).</div>
+    <p style="margin-top:10px"><b>Bizim bağımlılık örneklerimiz (sheet 4'teki “Dependency type” sütunu):</b></p>
+    <table class="t">
+      <tr><th style="width:140px">Tür</th><th>Örnek</th><th>Neden?</th></tr>
+      <tr><td><b>Mandatory</b></td><td>2.1.1 → 2.1.2</td><td>İstasyon listesi indirilmeden AC/DC soketler ayrılamaz. İşin doğası.</td></tr>
+      <tr><td><b>Discretionary</b></td><td>2.1.1 → 2.2.1</td><td>POI katmanını envanterden sonra yapmayı biz seçtik; başka sırayla da olurdu.</td></tr>
+      <tr><td><b>External</b></td><td>3.1.3 → 3.2.1</td><td>Günlük kayıt kurulumu EPDK'nın kararına bağlı; EPDK proje dışında.</td></tr>
+      <tr><td>Karışık</td><td>3.1.1 ← 2.1.2 ve 1.2.1</td><td>Aynı aktiviteye gelen iki okun türü farklı olabilir: 2.1.2'den gelen <b>mandatory</b>, 1.2.1'den gelen <b>discretionary</b>.</td></tr>
+    </table>
+    <div class="exam">📝 <b>Sınavda bu nasıl sorulur?</b> “Give an example of an external dependency from your project.” · “What is the duration of a milestone?” (0) · “Activity list ile milestone list hangi sürecin çıktısı?” (Define Activities) · “What is the difference between duration and effort?”</div>
+  </div>
+  <div class="card ex"><span class="tag">Şekille gör</span>
+    <h3>Milestone'larımız zaman çizgisinde (sheet 4b)</h3>
+    <div class="how">Bir daireye tıkla. Turuncu bant 12 haftalık ana kayıt (3.2.2 ve 3.3.2, gün 35–95).</div>
+    <svg class="viz tl" id="tlsvg" viewBox="0 0 940 170"></svg>
+    <div class="vizt" id="tltxt"></div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Bu okun sebebi ne? (sheet 4'teki gerçek bağlar)</h3>
+    <div class="how">Sor: “Bu sıra bozulabilir mi? Bozulamıyorsa sebebi işin kendisi mi, yoksa proje dışındaki biri mi?”</div>
+    <div id="dep1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Activity mi, milestone mı?</h3>
+    <div class="how">Bazı çiftler bilerek birbirine benziyor: biri iş (süresi var), öbürü o işin bittiği an (süre 0).</div>
+    <div id="am1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc4"></div></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="kicker">Durak 5 / 7 · ~10 dk · <a href="ders1.html">1.</a> + <a href="ders2.html">2. ders</a></div>
+  <h2>Network diagram ve CPM, bizim sayılarımızla (sheet 5)</h2>
+  <div class="goal">🎯 <b>Bu durakta:</b> Gerçek bir parça üzerinde ileri ve geri geçiş, float, kritik yol. Sonra “şu iş gecikirse ne olur?” ve “nerede kısaltabiliriz?” soruları.</div>
+  <div class="card lesson">
+    <div class="formal"><h4>🎓 Hocanın kuralları (2. ders)</h4>
+    <p><b>İleri geçiş</b> (<span class="en">forward pass</span>): ES = predecessor'ların EF'lerinin <b>en büyüğü</b> · EF = ES + süre. <b>Geri geçiş</b> (<span class="en">backward pass</span>): LF = successor'ların LS'lerinin <b>en küçüğü</b> · LS = LF − süre. <b>Total float</b> = LS − ES = LF − EF. Float'ı 0 olan işler <span class="en">critical path</span>'tir.</p>
+    </div>
+    <div class="proj">📁 <b>Bizim network diagram'ımız</b> (sheet 5): <span class="en">AON (activity-on-node)</span>, 3 sayfa A3, kritik yol kırmızı. Proje süresi <b>160 iş günü</b>. Kritik yol (float 0):<br>
+    <span style="font-size:14px">1.1.2 → 2.1.1 → 2.1.2 → 3.1.1 → 3.1.2 → 3.1.4 → 3.2.2 (<b>3.3.2</b> paralel, aynı tarihler, o da kritik) → 3.4.1 → 3.4.2 → 5.1.1 → 5.1.2 → 5.2.1 → 5.2.2 → 5.3.1 → 5.3.2 → 7.2.1 → 8.1.2 → 8.1.3 → 8.2.2</span><br>
+    Yani kritik yolda <b>20 aktivite</b> var. Bir özel durum: 1.2.2 (toplantılar) ilk salı toplantısında (gün 22) başlar, son salı (gün 158) biter; ardılı yok, proje 160'ta bittiği için <b>float'ı 2</b>.</div>
+    <div class="exam">📝 <b>Sınavda bu nasıl sorulur?</b> “What is the critical path of your project and how long is it?” · “Activity X has a float of 5 days. What happens if it is delayed 3 days?” · “Which activities would you crash or fast-track?”</div>
+  </div>
+  <div class="card ex"><span class="tag">Şekille gör</span>
+    <h3>Gerçek bir parça: kayıt öncesi işler (adım adım CPM)</h3>
+    <div class="how">Kutular hocanın notasyonunda: üstte ES | EF, ortada ad · süre, altta LS | float | LF. Önce “İleri geçiş”, sonra “Geri geçiş”, en son “Float”a bas. Bir kutuya tıklarsan o sayının nasıl hesaplandığını görürsün (ardıllar parçanın dışında olsa bile gerçek ağdan).</div>
+    <div class="seg" id="netbtns"></div>
+    <svg class="net" id="netsvg" viewBox="0 0 980 350"></svg>
+    <div class="vizt" id="nettxt"></div>
+  </div>
+  <div class="card ex"><span class="tag">Hesap</span>
+    <h3>Kendin hesapla (cevaplar sheet 4 ile aynı)</h3>
+    <div class="how">Yukarıdaki parçadan. Sayıyı yaz, Enter'a bas. Hocanın sayımı: başlangıç günü 0.</div>
+    <div id="cp1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Simülatör</span>
+    <h3>“Bu iş gecikirse ne olur?” (bütün 48 aktiviteyle gerçek CPM)</h3>
+    <div class="how">Bir aktivite seç, gecikmeyi (+) ya da kısaltmayı (−) ayarla. Sayfa bütün ağda ileri ve geri geçişi baştan yapar.</div>
+    <div class="sim"><select id="simA"></select><input type="range" id="simD" min="-5" max="20" step="1" value="5" style="width:220px"><b id="simDv"></b><button class="btn" id="simR">Sıfırla</button></div>
+    <div class="simout" id="simO"></div>
+  </div>
+  <div class="card ex"><span class="tag">Diyagram kur</span>
+    <h3>Kayıt bölümünün network diagram'ını çiz</h3>
+    <div class="how">Sheet 4'teki gerçek predecessor'larla. Önce okun <b>çıktığı</b>, sonra <b>gittiği</b> kutuya tıkla. Aynı oku tekrar çizersen silinir. (3.1.3'ün öncülü 1.1.2 bu parçada yok.)</div>
+    <div class="split">
+      <div id="dgp"></div>
+      <table class="t data"><tr><th>WBS</th><th>Activity</th><th>Pred.</th></tr>
+        <tr><td>3.1.1</td><td>Recording format</td><td>2.1.2, (1.2.1)</td></tr>
+        <tr><td>3.1.2</td><td>Pilot recording</td><td>3.1.1</td></tr>
+        <tr><td>3.1.3</td><td>EPDK permission</td><td>(1.1.2)</td></tr>
+        <tr><td>3.1.4</td><td>Evaluating the pilot</td><td>3.1.2</td></tr>
+        <tr><td>3.2.1</td><td>Setting up recording</td><td>3.1.1, 3.1.3</td></tr>
+        <tr><td>3.2.2</td><td>Daily recording</td><td>3.1.4, 3.2.1</td></tr>
+        <tr><td>3.3.1</td><td>Select neighb. stations</td><td>2.1.2</td></tr>
+        <tr><td>3.3.2</td><td>Record neighb. stations</td><td>3.1.4, 3.2.1, 3.3.1</td></tr></table>
+    </div>
+  </div>
+  <div class="card lesson">
+    <h3 style="margin-top:0">Takvimi kısaltmak: bizim projede nerede, nasıl?</h3>
+    <table class="t">
+      <tr><th style="width:150px">Teknik</th><th>Bizde</th></tr>
+      <tr><td><span class="en">Fast tracking</span><br><small>(paralel yap, risk ↑)</small></td><td>Yalnızca <b>discretionary</b> bağlarda olur. Kritik yolumuzdaki bütün bağlar <b>mandatory</b>, yani kritik yolda fast tracking zor. Ama planda zaten bir örnek var: 8.1.1 (raporun ilk bölümleri) analiz bitmeden, 5.1.1'den sonra başlıyor: “<i>written while the analysis continues</i>”.</td></tr>
+      <tr><td><span class="en">Crashing</span><br><small>(kaynak ekle, maliyet ↑)</small></td><td>Kritik ve eforla kısalabilen işler: ör. 3.4.1 kayıt temizleme (yalnızca Nevin) ya da 5.2.1 regresyon modeli (yalnızca Alperen) ikinci bir kişiyle kısalabilir. <b>3.2.2 ve 3.3.2 crash edilemez:</b> 12 haftalık veri bir kabul kriteri; kişi eklemek takvimdeki 12 haftayı kısaltmaz.</td></tr>
+      <tr><td>Dikkat</td><td>3.2.2 ile 3.3.2 <b>paralel iki kritik yol</b>: yalnızca birini kısaltmak projeyi kısaltmaz. Kritik yolu 2 günden fazla kısaltırsan float'ı 2 olan 1.2.2 kritik hâle gelir (bir yolu kısaltınca başka bir yol kritik olabilir).</td></tr>
+      <tr><td>Planlı B yolu</td><td>Scope statement: “<i>If recording starts late, the regression analysis comes first; the random forest step is kept short and the neighbouring district sample may be reduced, but not below 10 stations.</i>”</td></tr>
+    </table>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Senaryolar</h3><div id="mc5"></div></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="kicker">Durak 6 / 7 · ~9 dk · <a href="ders3.html">3. ders</a></div>
+  <h2>Maliyet: CBS, cost baseline ve S-eğrisi (sheet 6, 7)</h2>
+  <div class="goal">🎯 <b>Bu durakta:</b> Maliyeti neden kişi-saatle planladık, toplamı nasıl bulduk (aggregation), haftalık baseline ve S-eğrisi, rezerv, ve bizim sayılarla (uydurma) bir EVM kontrolü.</div>
+  <div class="card lesson">
+    <div class="formal"><h4>🎓 Hocanın terimleriyle</h4>
+    <table class="t">
+      <tr><th style="width:200px">Terim</th><th>Bizde</th></tr>
+      <tr><td><span class="en">Estimate Costs</span>, birim</td><td>Para gerektiren hiçbir şey yok (QGIS, Python, açık veri, kendi cihazlarımız). Hocanın slaytındaki gibi birim <b>man-hour</b>: kişi-saat (<span class="en">person-hours</span>). Efor = sorumluların aktif çalışma saati, süre değil.</td></tr>
+      <tr><td><span class="en">Bottom-up estimating</span></td><td>Her aktivitenin eforu ayrı tahmin edildi (mavi hücreler). Örnek tahmin dayanağı (<span class="en">basis of estimates</span>): 1.2.2 = 28 toplantı × 1 saat × 4 kişi = <b>112</b> kişi-saat.</td></tr>
+      <tr><td><span class="en">Cost aggregation</span></td><td>Aktivite → work package → teslimat → proje: toplam <b>848</b> kişi-saat (<span class="en">budget at completion</span>, BAC). WBS gezgininde her seviyeye tıklayınca toplamı görürsün.</td></tr>
+      <tr><td><span class="en">Contingency reserve</span></td><td>Kayıt riski için <b>19,4</b> kişi-saat (EMV ile, 7. durak). Haftalara dağıtılmaz; PM'de tutulur, yalnızca risk olursa kullanılır.</td></tr>
+      <tr><td><span class="en">Cost baseline</span></td><td>848 + 19,4 = <b>867,4</b> kişi-saat</td></tr>
+      <tr><td><span class="en">Cost performance baseline</span></td><td>Zamana yayılmış bütçe (sheet 7): her aktivitenin eforu kendi iş günlerine eşit dağıtılır (1.2.2 salılara), haftalar toplanır, birikimli toplam S-eğrisini verir.</td></tr>
+    </table>
+    </div>
+    <p style="margin-top:10px"><b>8 teslimatın eforu (aggregation sonucu):</b></p>
+    <div class="bars2" id="dbars"></div>
+    <div class="proj">📁 <b>Neden haftalık?</b> Iteration III geri bildiriminde: aylık dağıtımda Mart–Nisan'daki analiz yoğunluğu yalnızca iki nokta olarak görünüyordu. Haftalık yapınca 32 hafta oldu ve Mart–Nisan 9 nokta: analiz zirvesi <b>W22</b> (2–8 Nisan 2027), <b>51</b> kişi-saat. (Bütün projenin en yoğun haftası W1, 77 kişi-saat: plan belgeleri.)<br><b>Neden rezerv?</b> Aynı geri bildirimde “elle kayıt riski sayılabilir ama rezerv hesaplanmamış” denmişti; EMV ile hesaplayıp ekledik.</div>
+    <div class="exam">📝 <b>Sınavda bu nasıl sorulur?</b> “How did you estimate the cost of your project?” (bottom-up, person-hours) · “What is your cost baseline and what does it include?” · “Why is the contingency reserve not spread over the weeks?” · “At week X, PV = …, EV = …, AC = …: calculate SV, CV, SPI, CPI.”</div>
+  </div>
+  <div class="card ex"><span class="tag">Şekille gör</span>
+    <h3>Haftalık cost performance baseline ve S-eğrisi</h3>
+    <div class="how">Kaydırıcıyla haftayı seç: o haftanın planlanan işi, birikimli PV ve o hafta hangi aktivitelerin çalıştığı. Üstteki elmaslar milestone'lar. “EVM örneği”ne basınca W6 sonuna uydurma EV ve AC noktaları eklenir.</div>
+    <input type="range" id="wkS" min="0" max="31" step="1" value="22">
+    <div class="row" style="margin-top:4px"><button class="btn" id="evB">EVM örneğini göster</button></div>
+    <svg class="viz sc" id="scsvg" viewBox="0 0 940 340"></svg>
+    <div class="legend"><span><i style="background:#f0b45a"></i>Haftalık planlanan iş (sol eksen)</span><span><i style="background:#2f5bd3"></i>Birikimli PV, S-eğrisi (sağ eksen)</span><span><i style="background:#9aa3b0"></i>848 BAC · 867,4 cost baseline</span></div>
+    <div class="vizt" id="sctxt"></div>
+  </div>
+  <div class="card ex"><span class="tag">Hesap</span>
+    <h3>Toplama ve baseline hesapları (gerçek sayılar)</h3>
+    <div class="how">Ondalık için nokta kullan (ör. 11.5).</div>
+    <div id="cs6"></div>
+  </div>
+  <div class="card lesson">
+    <h3 style="margin-top:0">🧪 EVM kontrolü (uydurma örnek, gerçek ölçüm değil)</h3>
+    <p>Diyelim ki <b>W6'nın sonu</b> (17 Aralık 2026, M4 “pilot bitti”). Baseline'a göre bu ana kadar <b>PV = 274</b> kişi-saatlik iş planlanmıştı. EPDK izni reddedilince kayıt kurulumu (3.2.1) uzadı ve pilot biraz geride kaldı. Yapılan işin plandaki değeri <b>EV = 260</b>, ekibin gerçekten harcadığı saat <b>AC = 286</b> olsun.</p>
+    <p class="mini2">Formüller (3. ders): SV = EV − PV · CV = EV − AC · SPI = EV / PV · CPI = EV / AC · EAC = BAC / CPI (BAC = 848, sheet 7'deki “budget at completion”).</p>
+  </div>
+  <div class="card ex"><span class="tag">Hesap</span>
+    <h3>Uydurma EVM örneğini çöz</h3>
+    <div class="how">Eksi sayıları eksiyle yaz (-14). Endekslerde 2 basamak ve nokta (0.95).</div>
+    <div id="ev6"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc6"></div></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="kicker">Durak 7 / 7 · ~8 dk · <a href="ders4.html">4. ders</a></div>
+  <h2>Risk: R1, R2 ve gerçekleşen EPDK riski</h2>
+  <div class="goal">🎯 <b>Bu durakta:</b> Risklerimizi hocanın süreçlerinden geçirmek: bulmak, sıralamak, EMV ile ölçmek, strateji seçmek; residual, secondary, contingency plan, workaround örnekleri.</div>
+  <div class="card lesson">
+    <div class="formal"><h4>🎓 Hocanın akışı, bizim projede</h4>
+    <table class="t">
+      <tr><th style="width:200px">Süreç</th><th>Bizde</th></tr>
+      <tr><td><span class="en">Identify Risks</span></td><td>Charter'da 3 risk: (1) kayıt scriptinin durması, (2) “in use” durumunun şarjı bitmiş ama fişte duran arabaları da sayması, (3) küçük örneklem.</td></tr>
+      <tr><td><span class="en">Qualitative analysis</span></td><td>Kısa liste: yalnızca kayıt riski sayısal analize taşındı (en çok saat ona bağlı).</td></tr>
+      <tr><td><span class="en">Quantitative analysis (EMV)</span></td><td>EMV = olasılık × etki; etki <b>kişi-saat</b> (sheet 6 altı).</td></tr>
+      <tr><td><span class="en">Plan Risk Responses</span></td><td>R1 <b>Mitigate</b>, R2 <b>Accept</b> (aktif: contingency reserve). Risk 2 için: pilotta kontrol, sonuçlar “occupancy” olarak yazılır. Risk 3 için: az değişken, basit model.</td></tr>
+      <tr><td><span class="en">Monitor and Control Risks</span></td><td>Kayıtlar her gün kontrol edilir: bir günün kaydı eksikse bu bir <span class="en">trigger</span> (risk olmak üzere sinyali).</td></tr>
+    </table>
+    </div>
+    <table class="t" style="margin-top:12px">
+      <tr><th>Risk</th><th>Olasılık</th><th>Etki (kişi-saat)</th><th>EMV</th><th>Strateji</th></tr>
+      <tr><td><b>R1</b>: script durur (ör. uygulama güncellemesi), uyarlanır</td><td>0,4</td><td>8</td><td>3,2</td><td>Mitigate</td></tr>
+      <tr><td><b>R2</b>: script onarılamaz, 12 hafta elle kayıt (ana ilçe 84 gün × 2 sa = 168 sa, planda 60; komşu ilçe 84 sa, planda 30)</td><td>0,1</td><td>(168 − 60) + (84 − 30) = 162</td><td>16,2</td><td>Accept (rezerv)</td></tr>
+      <tr><td colspan="3"><b>Contingency reserve</b> (toplam EMV)</td><td><b>19,4</b></td><td></td></tr>
+    </table>
+    <div class="proj">📁 <b>EPDK hikâyesi (sınav için altın örnek):</b><br>
+    1) Başta bir <b>varsayımdı</b>: “EPDK otomatik kayıt için izin verir.” Planda <span class="en">external dependency</span> olarak duruyordu (3.1.3 → 3.2.1).<br>
+    2) Varsayım belirsizdi, yani bir <b>risk</b>ti; kaynağı proje dışı: <span class="en">external risk</span>. Planda önceden yazılı bir B yolu vardı: “izin gelmezse elle kayıt” (<span class="en">contingency plan</span>).<br>
+    3) Aralık 2026'da EPDK izni <b>vermedi</b>: risk gerçekleşti, artık bir <b>sorun</b> (<span class="en">issue</span>).<br>
+    4) Yanıt: herkese açık uygulama ekranlarını okuyan bir script; yedek olarak elle kayıt (M3, 10 Aralık).<br>
+    5) Bu yanıt <b>yeni bir risk doğurdu</b>: uygulama güncellenince script durabilir. İşte R1 ve R2 bir <span class="en">secondary risk</span>.</div>
+    <div class="tip">🧮 <b>Hocanın olasılık-etki ölçeğiyle deneme</b> (bizim belgede matris yok, bu bir alıştırma): R2'nin etkisi 162 / 848 ≈ %19 → maliyet ölçeğinde “%10–20” = <b>0,40</b> (High impact). Skor = 0,1 × 0,40 = <b>0,04 → Low</b>. Low skor “önemsiz” demek değil: etkisi büyük, olasılığı küçük bir risk. Bu yüzden <b>accept + rezerv</b> mantıklı.</div>
+    <div class="exam">📝 <b>Sınavda bu nasıl sorulur?</b> “Give an example of a risk and the response strategy you chose.” · “How did you calculate your contingency reserve?” · “What is a secondary risk? Give an example.” · “Contingency plan vs workaround?”</div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Hangi strateji? (bizim ve bize benzeyen durumlar)</h3>
+    <div class="how">Riski ortadan mı kaldırıyor, başkasına mı veriyor, olasılığı/etkiyi mi azaltıyor, yoksa olursa karşılamayı mı seçiyor?</div>
+    <div id="rs1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Hesap</span>
+    <h3>Rezerv ve skor hesapları</h3>
+    <div class="how">Ondalık için nokta kullan (ör. 3.2).</div>
+    <div id="rk1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Residual risk mi, secondary risk mi, contingency plan mı, workaround mı?</h3>
+    <div class="how">Residual = yanıttan sonra kalan risk · Secondary = yanıtın doğurduğu yeni risk · Contingency plan = önceden hazır B planı · Workaround = olay olunca o an bulunan plansız çözüm.</div>
+    <div id="rr1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc7"></div></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="kicker">Son</div>
+  <h2>Karışık proje testi</h2>
+  <div class="card ex"><div id="mc8"></div></div>
+
+  <div class="card lesson summary">
+    <h3 style="margin-top:0">🏁 Sınavda örnek verirken kullanabileceğin 10 hazır cümle</h3>
+    <ol class="sent">
+      <li><b>Project:</b> Our project is temporary (30 Oct 2026 – 10 Jun 2027) and unique: it measures the utilization of public EV charging stations in Beylikdüzü for the first time.<span class="tr">Projemiz geçici ve benzersiz: Beylikdüzü'ndeki istasyonların kullanımını ilk kez ölçüyor.</span></li>
+      <li><b>Charter:</b> Our charter formally authorizes the project; it names Alperen as PM, who can reassign tasks inside the approved scope, while scope changes need the sponsor's approval.<span class="tr">Charter projeyi resmen başlatır; PM onaylı kapsam içinde görev dağıtabilir, kapsam değişikliği sponsorun onayıyla olur.</span></li>
+      <li><b>Constraint vs assumption:</b> “No monetary budget” is a constraint; “Şarj@TR keeps showing socket status” is an assumption.<span class="tr">Parasal bütçe olmaması kısıt; uygulamanın soket durumunu göstermeye devam etmesi varsayım.</span></li>
+      <li><b>Scope:</b> Our product scope is a regression formula and a prediction model; our project scope is all the work in the eight WBS deliverables; private stations are out of scope.<span class="tr">Product scope = formül ve model; project scope = 8 teslimattaki bütün iş; özel istasyonlar kapsam dışı.</span></li>
+      <li><b>WBS:</b> Our WBS has 8 deliverables, 23 work packages and 48 activities; the Method and Resources columns are our WBS dictionary.<span class="tr">WBS: 8 / 23 / 48; Method ve Resources sütunları WBS dictionary.</span></li>
+      <li><b>Dependency:</b> 3.1.3 → 3.2.1 is an external dependency: setting up the daily recording depended on EPDK's permission decision.<span class="tr">Kayıt kurulumu EPDK'nın kararına bağlıydı: external dependency.</span></li>
+      <li><b>CPM:</b> Our critical path is 160 working days; 3.2.2 has zero float, so a 5-day delay moves the finish to day 165, but 3.1.3 has 5 days of float, so a 3-day delay changes nothing.<span class="tr">Kritik yol 160 gün; float 0 olan iş gecikirse proje gecikir, float'ı olan iş float kadar gecikebilir.</span></li>
+      <li><b>Cost:</b> Cost is planned in person-hours: 848 hours by bottom-up estimating and cost aggregation, spread weekly into a cost performance baseline (S-curve).<span class="tr">Maliyet kişi-saat: aktiviteden yukarı toplanan 848 saat, haftalara yayılmış baseline.</span></li>
+      <li><b>Reserve:</b> The contingency reserve is the EMV of the recording risks: 0.4 × 8 + 0.1 × 162 = 19.4 person-hours, so the cost baseline is 867.4.<span class="tr">Rezerv = kayıt risklerinin EMV'si = 19,4; cost baseline = 867,4.</span></li>
+      <li><b>Risk:</b> When EPDK refused data access, our response (a script reading the public app screens) created a secondary risk: the script may stop after an app update (R1, mitigated by daily checks).<span class="tr">EPDK reddedince seçtiğimiz yanıt yeni bir risk doğurdu: secondary risk.</span></li>
+    </ol>
+    <p>👏 Projemiz bitti. Sıradaki: altı dersten karışık <b>final testi</b>.</p>
+  </div>
+</section>
+<div class="pager"><a href="ders6.html"><small>← Önceki</small>6. Giriş: proje yönetiminin temelleri</a><a href="index.html" style="text-align:center"><small>⌂</small>Ana sayfa</a><a class="next" href="final.html"><small>Sonraki →</small>Final testi</a></div>
+</main>
+
+<script src="assets/engine.js"></script>
+<script>
+const D={"wbs":[{"d":"1. Project Initiation and Planning","w":"1.1. Research question and scope","a":"1.1.1. Reviewing the literature","m":"A systematic literature search is run: 8–10 keywords and their combinations are searched in Google Scholar (with IEEE Xplore and ScienceDirect), result counts and date filters are recorded so the search can be repeated, and the list is narrowed to 10–15 core studies that are read. The location variables (4.x) and hypotheses H1–H3 are derived from these studies.","r":"Nevin; Google Scholar, IEEE Xplore, ScienceDirect"},{"d":"1. Project Initiation and Planning","w":"1.1. Research question and scope","a":"1.1.2. Holding advisor meetings and deciding the scope","m":"The research question, title and scope are agreed with the advisor; meeting minutes are kept.","r":"Alperen, Tecem, Nevin, Feyza; advisor"},{"d":"1. Project Initiation and Planning","w":"1.2. Project management documents and progress meetings","a":"1.2.1. Preparing the project management documents","m":"The charter, scope statement, WBS, activity list, network diagram, cost breakdown structure and cost performance baseline, including its graph, are prepared and updated in accordance with the course requirements.","r":"Alperen, Tecem, Nevin, Feyza"},{"d":"1. Project Initiation and Planning","w":"1.2. Project management documents and progress meetings","a":"1.2.2. Holding weekly progress meetings","m":"Level-of-effort activity: a one-hour progress meeting every Tuesday at 14:00, from 1 December 2026 to 8 June 2027 (28 meetings; meetings with the advisor as needed). Progress is compared with the plan and the documents are updated.","r":"Alperen, Tecem, Nevin, Feyza; advisor"},{"d":"2. Data Foundation (Inventory and GIS)","w":"2.1. Station inventory","a":"2.1.1. Downloading the station inventory","m":"The list of public stations and sockets in Beylikdüzü and the neighbouring districts is downloaded from EPDK open data.","r":"Feyza; Python"},{"d":"2. Data Foundation (Inventory and GIS)","w":"2.1. Station inventory","a":"2.1.2. Separating AC and DC units","m":"AC and DC sockets of each station are taken as separate units; private stations and stations open for less than 2 months are left out.","r":"Feyza"},{"d":"2. Data Foundation (Inventory and GIS)","w":"2.2. GIS layers","a":"2.2.1. Preparing the points of interest layer","m":"Points of interest from the Beylikdüzü municipality and OpenStreetMap (shops, cafés, services) are cleaned and put on one map layer; OpenStreetMap points are also taken for the neighbouring district.","r":"Tecem; QGIS"},{"d":"2. Data Foundation (Inventory and GIS)","w":"2.2. GIS layers","a":"2.2.2. Preparing the roads and bus/minibus stops layer","m":"Main roads and bus/minibus stops in Beylikdüzü and the neighbouring district are prepared as map layers.","r":"Tecem; QGIS"},{"d":"3. Utilization Data Collection","w":"3.1. Recording protocol and pilot","a":"3.1.1. Preparing the recording format","m":"The fields of each record are fixed: date, station, socket, AC/DC, status and time.","r":"Feyza"},{"d":"3. Utilization Data Collection","w":"3.1. Recording protocol and pilot","a":"3.1.2. Running the pilot recording (2 weeks)","m":"Test records are taken for 2 weeks to check what Şarj@TR shows and how often to record; some stations are checked on site.","r":"Feyza; smartphones"},{"d":"3. Utilization Data Collection","w":"3.1. Recording protocol and pilot","a":"3.1.3. Requesting data permission from EPDK","m":"Permission for automated recording is requested from EPDK through CİMER and the answer is followed.","r":"Alperen"},{"d":"3. Utilization Data Collection","w":"3.1. Recording protocol and pilot","a":"3.1.4. Evaluating the pilot","m":"Problems found in the pilot are fixed; the recording frequency and the minimum data coverage a unit needs are fixed in writing.","r":"Alperen; advisor"},{"d":"3. Utilization Data Collection","w":"3.2. Main recording (12 weeks)","a":"3.2.1. Setting up daily recording","m":"EPDK did not give permission for direct data access (December 2026), so a script that reads the screens the app shows to every user is set up on the lab computer. Manual recording by turns is the fallback.","r":"Alperen; lab computer, Python"},{"d":"3. Utilization Data Collection","w":"3.2. Main recording (12 weeks)","a":"3.2.2. Recording daily socket status (12 weeks)","m":"The status of every socket is recorded from Şarj@TR at the frequency fixed after the pilot, with the recording script (by hand in turns if the script fails).","r":"Alperen, Tecem, Nevin, Feyza; lab computer, smartphones"},{"d":"3. Utilization Data Collection","w":"3.2. Main recording (12 weeks)","a":"3.2.3. Checking stations on site","m":"Some stations are visited to compare the status in the app with the real situation.","r":"Tecem"},{"d":"3. Utilization Data Collection","w":"3.3. Neighbouring district sample","a":"3.3.1. Selecting neighbouring district stations","m":"15–20 public stations are selected in Esenyurt, Avcılar or Büyükçekmece.","r":"Tecem"},{"d":"3. Utilization Data Collection","w":"3.3. Neighbouring district sample","a":"3.3.2. Recording the neighbouring district stations (12 weeks)","m":"The selected stations are recorded in the same way and in the same period. They are used only for testing.","r":"Alperen, Tecem, Nevin, Feyza; lab computer, smartphones"},{"d":"3. Utilization Data Collection","w":"3.4. Utilization dataset","a":"3.4.1. Cleaning the records","m":"Records are combined, duplicates are removed and missing days are marked.","r":"Nevin; Python"},{"d":"3. Utilization Data Collection","w":"3.4. Utilization dataset","a":"3.4.2. Calculating utilization rates","m":"For each unit, the share of open time shown as \"in use\" (reported occupancy) is calculated.","r":"Nevin; Python"},{"d":"4. Spatial Variable Generation","w":"4.1. Core variables","a":"4.1.1. Counting points of interest within 500 m","m":"Points of interest within 500 m of each station are counted.","r":"Feyza; QGIS"},{"d":"4. Spatial Variable Generation","w":"4.1. Core variables","a":"4.1.2. Counting other public sockets within 1 km","m":"Sockets of other public stations within 1 km are counted.","r":"Feyza; QGIS"},{"d":"4. Spatial Variable Generation","w":"4.1. Core variables","a":"4.1.3. Measuring distance to main road","m":"The distance from each station to the nearest main road is measured.","r":"Tecem; QGIS"},{"d":"4. Spatial Variable Generation","w":"4.2. Auxiliary variables","a":"4.2.1. Measuring distance to bus/minibus stop","m":"The distance from each station to the nearest bus or minibus stop is measured.","r":"Tecem; QGIS"},{"d":"4. Spatial Variable Generation","w":"4.2. Auxiliary variables","a":"4.2.2. Measuring point-of-interest variety and business centres","m":"The variety of nearby points of interest and the number of business centres within 500 m are calculated.","r":"Nevin; QGIS"},{"d":"4. Spatial Variable Generation","w":"4.2. Auxiliary variables","a":"4.2.3. Coding location type","m":"Each station is labelled by hand (e.g. mall, fuel station, car park).","r":"Feyza"},{"d":"4. Spatial Variable Generation","w":"4.3. Alternative radii","a":"4.3.1. Repeating the point-of-interest count for 250 m and 1 km","m":"The count is repeated with other distances to see if the result depends on the 500 m choice.","r":"Feyza; QGIS"},{"d":"4. Spatial Variable Generation","w":"4.4. Neighbouring district variables","a":"4.4.1. Calculating variables for neighbouring district stations","m":"The same location variables are calculated for the selected neighbouring district stations.","r":"Tecem; QGIS"},{"d":"5. Explanatory Statistical Analysis","w":"5.1. Descriptive analysis","a":"5.1.1. Building the analysis table","m":"Utilization rates and all variables are joined into one table.","r":"Tecem; Python"},{"d":"5. Explanatory Statistical Analysis","w":"5.1. Descriptive analysis","a":"5.1.2. Summarizing utilization and variables","m":"Utilization is summarized and each variable is compared with it in tables and charts.","r":"Nevin; Python"},{"d":"5. Explanatory Statistical Analysis","w":"5.2. Regression model","a":"5.2.1. Building the regression model","m":"Utilization is modelled with the location variables and control variables (socket type, number of sockets, charging power).","r":"Alperen; Python"},{"d":"5. Explanatory Statistical Analysis","w":"5.2. Regression model","a":"5.2.2. Checking the regression model","m":"The confidence intervals of the model and multicollinearity between the variables are checked.","r":"Feyza; Python"},{"d":"5. Explanatory Statistical Analysis","w":"5.3. Hypotheses and formula","a":"5.3.1. Testing hypotheses H1–H3","m":"H1 (points of interest), H2 (other sockets) and H3 (distance to main road) are tested.","r":"Nevin"},{"d":"5. Explanatory Statistical Analysis","w":"5.3. Hypotheses and formula","a":"5.3.2. Writing the formula and advisor review","m":"The final regression equation is written and discussed with the advisor.","r":"Alperen; advisor"},{"d":"6. Predictive Modelling and Location Efficiency Index","w":"6.1. Location model vs control model","a":"6.1.1. Forming geographic groups for testing","m":"Stations are split into 5 areas so that each model is tested on an area it has not seen.","r":"Alperen; Python"},{"d":"6. Predictive Modelling and Location Efficiency Index","w":"6.1. Location model vs control model","a":"6.1.2. Comparing the location and control models","m":"A model with location variables is compared with a model that uses only station features, by prediction error.","r":"Alperen; Python"},{"d":"6. Predictive Modelling and Location Efficiency Index","w":"6.2. Random forest","a":"6.2.1. Training a random forest model","m":"A random forest is trained on the same groups to check for non-linear effects.","r":"Tecem; Python"},{"d":"6. Predictive Modelling and Location Efficiency Index","w":"6.2. Random forest","a":"6.2.2. Finding the most important variables","m":"The variables that affect the random forest prediction most are shown.","r":"Nevin; Python"},{"d":"6. Predictive Modelling and Location Efficiency Index","w":"6.3. Location Efficiency Index and map","a":"6.3.1. Calculating the Location Efficiency Index","m":"A 0–100 index is calculated from the location coefficients; a higher value means a better location compared with the rest of the district.","r":"Alperen; Python"},{"d":"6. Predictive Modelling and Location Efficiency Index","w":"6.3. Location Efficiency Index and map","a":"6.3.2. Mapping the index","m":"The index is shown on a grid map of the district.","r":"Tecem; QGIS"},{"d":"7. Validation","w":"7.1. Neighbouring district test","a":"7.1.1. Testing the index in the neighbouring district","m":"The index ranking of the neighbouring district stations is compared with the ranking of their real utilization (rank correlation).","r":"Nevin; Python"},{"d":"7. Validation","w":"7.2. Interpretation","a":"7.2.1. Interpreting results and limitations","m":"All results are discussed together with the limits of the study (small sample, measurement, missing data, factors not measured such as price and operator).","r":"Alperen, Tecem, Nevin, Feyza; advisor"},{"d":"8. Reporting and Closing","w":"8.1. Final report","a":"8.1.1. Writing literature, data and method chapters","m":"The first chapters of the report are written while the analysis continues.","r":"Nevin"},{"d":"8. Reporting and Closing","w":"8.1. Final report","a":"8.1.2. Writing results and conclusion chapters","m":"The results, discussion and conclusion chapters are written.","r":"Feyza"},{"d":"8. Reporting and Closing","w":"8.1. Final report","a":"8.1.3. Revising the report","m":"The advisor reads the draft and the team corrects the report.","r":"Alperen, Tecem, Nevin, Feyza; advisor"},{"d":"8. Reporting and Closing","w":"8.2. Final presentation","a":"8.2.1. Preparing presentation slides","m":"Slides are prepared from the results while the report is being finished.","r":"Feyza"},{"d":"8. Reporting and Closing","w":"8.2. Final presentation","a":"8.2.2. Rehearsing and giving the final presentation","m":"The team rehearses and presents the project to the jury.","r":"Alperen, Tecem, Nevin, Feyza"},{"d":"8. Reporting and Closing","w":"8.3. Code and data documentation","a":"8.3.1. Cleaning and commenting the code","m":"Scripts are cleaned and commented so that the results can be reproduced.","r":"Alperen; GitHub"},{"d":"8. Reporting and Closing","w":"8.3. Code and data documentation","a":"8.3.2. Documenting the data and archiving","m":"Data sources and files are documented and the repository is archived.","r":"Feyza; GitHub"}],"acts":[{"id":"1.1.1","n":"Reviewing the literature","dur":20,"pred":[],"dep":"Discretionary","res":"Nevin; Google Scholar, IEEE Xplore, ScienceDirect","es":0,"ef":20,"ls":80,"lf":100,"fl":80,"sd":"2026-10-30","fd":"2026-11-26","cr":false},{"id":"1.1.2","n":"Holding advisor meetings and deciding the scope","dur":5,"pred":[],"dep":"Mandatory","res":"Alperen, Tecem, Nevin, Feyza; advisor","es":0,"ef":5,"ls":0,"lf":5,"fl":0,"sd":"2026-10-30","fd":"2026-11-05","cr":true},{"id":"1.2.1","n":"Preparing the project management documents","dur":5,"pred":["1.1.2"],"dep":"Mandatory","res":"Alperen, Tecem, Nevin, Feyza","es":5,"ef":10,"ls":10,"lf":15,"fl":5,"sd":"2026-11-06","fd":"2026-11-12","cr":false},{"id":"1.2.2","n":"Holding weekly progress meetings","dur":136,"pred":["1.2.1"],"dep":"Mandatory (progress is tracked against the approved plan); starts on the date of the first meeting (1 Dec 2026)","res":"Alperen, Tecem, Nevin, Feyza; advisor","es":22,"ef":158,"ls":24,"lf":160,"fl":2,"sd":"2026-12-01","fd":"2027-06-08","cr":false},{"id":"2.1.1","n":"Downloading the station inventory","dur":3,"pred":["1.1.2"],"dep":"Mandatory","res":"Feyza; Python","es":5,"ef":8,"ls":5,"lf":8,"fl":0,"sd":"2026-11-06","fd":"2026-11-10","cr":true},{"id":"2.1.2","n":"Separating AC and DC units","dur":7,"pred":["2.1.1"],"dep":"Mandatory","res":"Feyza","es":8,"ef":15,"ls":8,"lf":15,"fl":0,"sd":"2026-11-11","fd":"2026-11-19","cr":true},{"id":"2.2.1","n":"Preparing the points of interest layer","dur":8,"pred":["2.1.1"],"dep":"Discretionary","res":"Tecem; QGIS","es":8,"ef":16,"ls":92,"lf":100,"fl":84,"sd":"2026-11-11","fd":"2026-11-20","cr":false},{"id":"2.2.2","n":"Preparing the roads and bus/minibus stops layer","dur":6,"pred":["2.1.1"],"dep":"Discretionary","res":"Tecem; QGIS","es":8,"ef":14,"ls":97,"lf":103,"fl":89,"sd":"2026-11-11","fd":"2026-11-18","cr":false},{"id":"3.1.1","n":"Preparing the recording format","dur":5,"pred":["1.2.1","2.1.2"],"dep":"Mandatory (2.1.2), Discretionary (1.2.1)","res":"Feyza","es":15,"ef":20,"ls":15,"lf":20,"fl":0,"sd":"2026-11-20","fd":"2026-11-26","cr":true},{"id":"3.1.2","n":"Running the pilot recording (2 weeks)","dur":10,"pred":["3.1.1"],"dep":"Mandatory","res":"Feyza; smartphones","es":20,"ef":30,"ls":20,"lf":30,"fl":0,"sd":"2026-11-27","fd":"2026-12-10","cr":true},{"id":"3.1.3","n":"Requesting data permission from EPDK","dur":20,"pred":["1.1.2"],"dep":"External","res":"Alperen","es":5,"ef":25,"ls":10,"lf":30,"fl":5,"sd":"2026-11-06","fd":"2026-12-03","cr":false},{"id":"3.1.4","n":"Evaluating the pilot","dur":5,"pred":["3.1.2"],"dep":"Mandatory","res":"Alperen; advisor","es":30,"ef":35,"ls":30,"lf":35,"fl":0,"sd":"2026-12-11","fd":"2026-12-17","cr":true},{"id":"3.2.1","n":"Setting up daily recording","dur":5,"pred":["3.1.1","3.1.3"],"dep":"External (3.1.3), Mandatory (3.1.1)","res":"Alperen; lab computer, Python","es":25,"ef":30,"ls":30,"lf":35,"fl":5,"sd":"2026-12-04","fd":"2026-12-10","cr":false},{"id":"3.2.2","n":"Recording daily socket status (12 weeks)","dur":60,"pred":["3.1.4","3.2.1"],"dep":"Mandatory","res":"Alperen, Tecem, Nevin, Feyza; lab computer, smartphones","es":35,"ef":95,"ls":35,"lf":95,"fl":0,"sd":"2026-12-18","fd":"2027-03-11","cr":true},{"id":"3.2.3","n":"Checking stations on site","dur":8,"pred":["3.1.4"],"dep":"Discretionary","res":"Tecem","es":35,"ef":43,"ls":87,"lf":95,"fl":52,"sd":"2026-12-18","fd":"2026-12-29","cr":false},{"id":"3.3.1","n":"Selecting neighbouring district stations","dur":3,"pred":["2.1.2"],"dep":"Discretionary","res":"Tecem","es":15,"ef":18,"ls":32,"lf":35,"fl":17,"sd":"2026-11-20","fd":"2026-11-24","cr":false},{"id":"3.3.2","n":"Recording the neighbouring district stations (12 weeks)","dur":60,"pred":["3.1.4","3.2.1","3.3.1"],"dep":"Mandatory","res":"Alperen, Tecem, Nevin, Feyza; lab computer, smartphones","es":35,"ef":95,"ls":35,"lf":95,"fl":0,"sd":"2026-12-18","fd":"2027-03-11","cr":true},{"id":"3.4.1","n":"Cleaning the records","dur":6,"pred":["3.2.2","3.2.3","3.3.2"],"dep":"Mandatory","res":"Nevin; Python","es":95,"ef":101,"ls":95,"lf":101,"fl":0,"sd":"2027-03-12","fd":"2027-03-19","cr":true},{"id":"3.4.2","n":"Calculating utilization rates","dur":4,"pred":["3.4.1"],"dep":"Mandatory","res":"Nevin; Python","es":101,"ef":105,"ls":101,"lf":105,"fl":0,"sd":"2027-03-22","fd":"2027-03-25","cr":true},{"id":"4.1.1","n":"Counting points of interest within 500 m","dur":3,"pred":["1.1.1","2.1.2","2.2.1"],"dep":"Mandatory","res":"Feyza; QGIS","es":20,"ef":23,"ls":100,"lf":103,"fl":80,"sd":"2026-11-27","fd":"2026-12-01","cr":false},{"id":"4.1.2","n":"Counting other public sockets within 1 km","dur":2,"pred":["1.1.1","2.1.2"],"dep":"Mandatory","res":"Feyza; QGIS","es":20,"ef":22,"ls":103,"lf":105,"fl":83,"sd":"2026-11-27","fd":"2026-11-30","cr":false},{"id":"4.1.3","n":"Measuring distance to main road","dur":2,"pred":["1.1.1","2.1.2","2.2.2"],"dep":"Mandatory","res":"Tecem; QGIS","es":20,"ef":22,"ls":103,"lf":105,"fl":83,"sd":"2026-11-27","fd":"2026-11-30","cr":false},{"id":"4.2.1","n":"Measuring distance to bus/minibus stop","dur":2,"pred":["1.1.1","2.1.2","2.2.2"],"dep":"Mandatory","res":"Tecem; QGIS","es":20,"ef":22,"ls":103,"lf":105,"fl":83,"sd":"2026-11-27","fd":"2026-11-30","cr":false},{"id":"4.2.2","n":"Measuring point-of-interest variety and business centres","dur":4,"pred":["1.1.1","2.1.2","2.2.1"],"dep":"Mandatory","res":"Nevin; QGIS","es":20,"ef":24,"ls":101,"lf":105,"fl":81,"sd":"2026-11-27","fd":"2026-12-02","cr":false},{"id":"4.2.3","n":"Coding location type","dur":3,"pred":["1.1.1","2.1.2"],"dep":"Discretionary","res":"Feyza","es":20,"ef":23,"ls":102,"lf":105,"fl":82,"sd":"2026-11-27","fd":"2026-12-01","cr":false},{"id":"4.3.1","n":"Repeating the point-of-interest count for 250 m and 1 km","dur":2,"pred":["4.1.1"],"dep":"Discretionary","res":"Feyza; QGIS","es":23,"ef":25,"ls":103,"lf":105,"fl":80,"sd":"2026-12-02","fd":"2026-12-03","cr":false},{"id":"4.4.1","n":"Calculating variables for neighbouring district stations","dur":4,"pred":["1.1.1","2.2.1","2.2.2","3.3.1"],"dep":"Mandatory","res":"Tecem; QGIS","es":20,"ef":24,"ls":123,"lf":127,"fl":103,"sd":"2026-11-27","fd":"2026-12-02","cr":false},{"id":"5.1.1","n":"Building the analysis table","dur":3,"pred":["3.4.2","4.1.2","4.1.3","4.2.1","4.2.2","4.2.3","4.3.1"],"dep":"Mandatory","res":"Tecem; Python","es":105,"ef":108,"ls":105,"lf":108,"fl":0,"sd":"2027-03-26","fd":"2027-03-30","cr":true},{"id":"5.1.2","n":"Summarizing utilization and variables","dur":5,"pred":["5.1.1"],"dep":"Mandatory","res":"Nevin; Python","es":108,"ef":113,"ls":108,"lf":113,"fl":0,"sd":"2027-03-31","fd":"2027-04-06","cr":true},{"id":"5.2.1","n":"Building the regression model","dur":6,"pred":["5.1.2"],"dep":"Mandatory","res":"Alperen; Python","es":113,"ef":119,"ls":113,"lf":119,"fl":0,"sd":"2027-04-07","fd":"2027-04-14","cr":true},{"id":"5.2.2","n":"Checking the regression model","dur":4,"pred":["5.2.1"],"dep":"Mandatory","res":"Feyza; Python","es":119,"ef":123,"ls":119,"lf":123,"fl":0,"sd":"2027-04-15","fd":"2027-04-20","cr":true},{"id":"5.3.1","n":"Testing hypotheses H1–H3","dur":4,"pred":["5.2.2"],"dep":"Mandatory","res":"Nevin","es":123,"ef":127,"ls":123,"lf":127,"fl":0,"sd":"2027-04-21","fd":"2027-04-26","cr":true},{"id":"5.3.2","n":"Writing the formula and advisor review","dur":8,"pred":["5.3.1"],"dep":"Mandatory","res":"Alperen; advisor","es":127,"ef":135,"ls":127,"lf":135,"fl":0,"sd":"2027-04-27","fd":"2027-05-06","cr":true},{"id":"6.1.1","n":"Forming geographic groups for testing","dur":3,"pred":["2.1.2"],"dep":"Mandatory","res":"Alperen; Python","es":15,"ef":18,"ls":110,"lf":113,"fl":95,"sd":"2026-11-20","fd":"2026-11-24","cr":false},{"id":"6.1.2","n":"Comparing the location and control models","dur":8,"pred":["5.1.1","6.1.1"],"dep":"Mandatory","res":"Alperen; Python","es":108,"ef":116,"ls":113,"lf":121,"fl":5,"sd":"2027-03-31","fd":"2027-04-09","cr":false},{"id":"6.2.1","n":"Training a random forest model","dur":6,"pred":["5.1.1","6.1.1"],"dep":"Mandatory","res":"Tecem; Python","es":108,"ef":114,"ls":125,"lf":131,"fl":17,"sd":"2027-03-31","fd":"2027-04-07","cr":false},{"id":"6.2.2","n":"Finding the most important variables","dur":4,"pred":["6.2.1"],"dep":"Mandatory","res":"Nevin; Python","es":114,"ef":118,"ls":131,"lf":135,"fl":17,"sd":"2027-04-08","fd":"2027-04-13","cr":false},{"id":"6.3.1","n":"Calculating the Location Efficiency Index","dur":6,"pred":["6.1.2"],"dep":"Mandatory","res":"Alperen; Python","es":116,"ef":122,"ls":121,"lf":127,"fl":5,"sd":"2027-04-12","fd":"2027-04-19","cr":false},{"id":"6.3.2","n":"Mapping the index","dur":5,"pred":["6.3.1"],"dep":"Mandatory","res":"Tecem; QGIS","es":122,"ef":127,"ls":130,"lf":135,"fl":8,"sd":"2027-04-20","fd":"2027-04-26","cr":false},{"id":"7.1.1","n":"Testing the index in the neighbouring district","dur":8,"pred":["4.4.1","6.3.1"],"dep":"Mandatory","res":"Nevin; Python","es":122,"ef":130,"ls":127,"lf":135,"fl":5,"sd":"2027-04-20","fd":"2027-04-29","cr":false},{"id":"7.2.1","n":"Interpreting results and limitations","dur":5,"pred":["5.3.2","6.2.2","6.3.2","7.1.1"],"dep":"Mandatory","res":"Alperen, Tecem, Nevin, Feyza; advisor","es":135,"ef":140,"ls":135,"lf":140,"fl":0,"sd":"2027-05-07","fd":"2027-05-13","cr":true},{"id":"8.1.1","n":"Writing literature, data and method chapters","dur":20,"pred":["5.1.1"],"dep":"Discretionary","res":"Nevin","es":108,"ef":128,"ls":120,"lf":140,"fl":12,"sd":"2027-03-31","fd":"2027-04-27","cr":false},{"id":"8.1.2","n":"Writing results and conclusion chapters","dur":9,"pred":["7.2.1","8.1.1"],"dep":"Mandatory","res":"Feyza","es":140,"ef":149,"ls":140,"lf":149,"fl":0,"sd":"2027-05-14","fd":"2027-05-26","cr":true},{"id":"8.1.3","n":"Revising the report","dur":6,"pred":["8.1.2"],"dep":"Mandatory","res":"Alperen, Tecem, Nevin, Feyza; advisor","es":149,"ef":155,"ls":149,"lf":155,"fl":0,"sd":"2027-05-27","fd":"2027-06-03","cr":true},{"id":"8.2.1","n":"Preparing presentation slides","dur":6,"pred":["7.2.1"],"dep":"Discretionary","res":"Feyza","es":140,"ef":146,"ls":149,"lf":155,"fl":9,"sd":"2027-05-14","fd":"2027-05-21","cr":false},{"id":"8.2.2","n":"Rehearsing and giving the final presentation","dur":5,"pred":["8.1.3","8.2.1"],"dep":"Mandatory","res":"Alperen, Tecem, Nevin, Feyza","es":155,"ef":160,"ls":155,"lf":160,"fl":0,"sd":"2027-06-04","fd":"2027-06-10","cr":true},{"id":"8.3.1","n":"Cleaning and commenting the code","dur":7,"pred":["7.2.1"],"dep":"Discretionary","res":"Alperen; GitHub","es":140,"ef":147,"ls":149,"lf":156,"fl":9,"sd":"2027-05-14","fd":"2027-05-24","cr":false},{"id":"8.3.2","n":"Documenting the data and archiving","dur":4,"pred":["8.3.1"],"dep":"Mandatory","res":"Feyza; GitHub","es":147,"ef":151,"ls":156,"lf":160,"fl":9,"sd":"2027-05-25","fd":"2027-05-28","cr":false}],"cbs":{"1":216,"1.1":56,"1.1.1":40,"1.1.2":16,"1.2":160,"1.2.1":48,"1.2.2":112,"2":48,"2.1":20,"2.1.1":6,"2.1.2":14,"2.2":28,"2.2.1":16,"2.2.2":12,"3":204,"3.1":38,"3.1.1":6,"3.1.2":20,"3.1.3":4,"3.1.4":8,"3.2":100,"3.2.1":16,"3.2.2":60,"3.2.3":24,"3.3":36,"3.3.1":6,"3.3.2":30,"3.4":30,"3.4.1":20,"3.4.2":10,"4":44,"4.1":14,"4.1.1":6,"4.1.2":4,"4.1.3":4,"4.2":18,"4.2.1":4,"4.2.2":8,"4.2.3":6,"4.3":4,"4.3.1":4,"4.4":8,"4.4.1":8,"5":70,"5.1":18,"5.1.1":6,"5.1.2":12,"5.2":28,"5.2.1":18,"5.2.2":10,"5.3":24,"5.3.1":10,"5.3.2":14,"6":70,"6.1":26,"6.1.1":6,"6.1.2":20,"6.2":22,"6.2.1":14,"6.2.2":8,"6.3":22,"6.3.1":12,"6.3.2":10,"7":38,"7.1":14,"7.1.1":14,"7.2":24,"7.2.1":24,"8":158,"8.1":100,"8.1.1":40,"8.1.2":36,"8.1.3":24,"8.2":32,"8.2.1":16,"8.2.2":16,"8.3":26,"8.3.1":16,"8.3.2":10,"TOTAL":848},"weeks":[26,77,39,31,59,30,12,26.5,20.5,11.5,11.5,11.5,11.5,11.5,11.5,11.5,11.5,11.5,11.5,20.667,17.333,28.467,51.033,45,41.75,33,12.75,28,48.762,38.738,26.5,20],"cum":[26,103,142,173,232,262,274,300.5,321,332.5,344,355.5,367,378.5,390,401.5,413,424.5,436,456.667,474,502.467,553.5,598.5,640.25,673.25,686,714,762.762,801.5,828,848],"start":["2026-10-30","2026-11-06","2026-11-13","2026-11-20","2026-11-27","2026-12-04","2026-12-11","2026-12-18","2026-12-25","2027-01-01","2027-01-08","2027-01-15","2027-01-22","2027-01-29","2027-02-05","2027-02-12","2027-02-19","2027-02-26","2027-03-05","2027-03-12","2027-03-19","2027-03-26","2027-04-02","2027-04-09","2027-04-16","2027-04-23","2027-04-30","2027-05-07","2027-05-14","2027-05-21","2027-05-28","2027-06-04"],"ms":[{"no":"M1","n":"Project start (research question set with the advisor)","day":0,"after":"Start","date":"2026-10-30","wk":0},{"no":"M2","n":"Project management documents completed","day":10,"after":"1.2.1","date":"2026-11-12","wk":2},{"no":"M3","n":"Recording method fixed (script reading the app screens; manual recording as fallback)","day":30,"after":"3.2.1","date":"2026-12-10","wk":6},{"no":"M4","n":"Pilot completed, recording format fixed","day":35,"after":"3.1.4","date":"2026-12-17","wk":7},{"no":"M5","n":"Data collection completed (utilization rates ready)","day":105,"after":"3.4.2","date":"2027-03-25","wk":21},{"no":"M6","n":"Regression formula approved by the advisor","day":135,"after":"5.3.2","date":"2027-05-06","wk":27},{"no":"M7","n":"Analysis and validation completed","day":140,"after":"7.2.1","date":"2027-05-13","wk":28},{"no":"M8","n":"Final presentation (project finish)","day":160,"after":"8.2.2","date":"2027-06-10","wk":32}],"aw":{"1.1.1":[10,10,10,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"1.1.2":[16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"1.2.1":[0,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"1.2.2":[0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4],"2.1.1":[0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"2.1.2":[0,4,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"2.2.1":[0,4,10,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"2.2.2":[0,4,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"3.1.1":[0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"3.1.2":[0,0,0,0,10,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"3.1.3":[0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"3.1.4":[0,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"3.2.1":[0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"3.2.2":[0,0,0,0,0,0,0,5,5,5,5,5,5,5,5,5,5,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0],"3.2.3":[0,0,0,0,0,0,0,15,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"3.3.1":[0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"3.3.2":[0,0,0,0,0,0,0,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,0,0,0,0,0,0,0,0,0,0,0,0,0],"3.4.1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16.667,3.333,0,0,0,0,0,0,0,0,0,0,0],"3.4.2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0],"4.1.1":[0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"4.1.2":[0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"4.1.3":[0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"4.2.1":[0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"4.2.2":[0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"4.2.3":[0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"4.3.1":[0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"4.4.1":[0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"5.1.1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0],"5.1.2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4.8,7.2,0,0,0,0,0,0,0,0,0],"5.2.1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,12,0,0,0,0,0,0,0,0],"5.2.2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2.5,7.5,0,0,0,0,0,0,0],"5.3.1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,5,0,0,0,0,0,0],"5.3.2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5.25,8.75,0,0,0,0,0],"6.1.1":[0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"6.1.2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,12.5,2.5,0,0,0,0,0,0,0,0],"6.2.1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4.667,9.333,0,0,0,0,0,0,0,0,0],"6.2.2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,6,0,0,0,0,0,0,0,0],"6.3.1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,4,0,0,0,0,0,0,0],"6.3.2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,4,0,0,0,0,0,0],"7.1.1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5.25,8.75,0,0,0,0,0,0],"7.2.1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,24,0,0,0,0],"8.1.1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,10,10,10,6,0,0,0,0,0,0],"8.1.2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,16,0,0],"8.1.3":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,20,0],"8.2.1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13.333,2.667,0,0],"8.2.2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16],"8.3.1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11.429,4.571,0,0],"8.3.2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7.5,2.5,0]}};
+const A={};D.acts.forEach(a=>A[a.id]=a);
+const ORDER=D.acts.map(a=>a.id);
+const SUCC={};ORDER.forEach(i=>SUCC[i]=[]);D.acts.forEach(a=>a.pred.forEach(p=>SUCC[p].push(a.id)));
+const MON=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+function fd(s){const[y,m,d]=s.split('-').map(Number);return d+' '+MON[m-1]+' '+y}
+function wdDate(n){let x=Date.UTC(2026,9,30),c=1;while(c<n){x+=864e5;const w=new Date(x).getUTCDay();if(w>0&&w<6)c++}const t=new Date(x);return t.getUTCDate()+' '+MON[t.getUTCMonth()]+' '+t.getUTCFullYear()}
+const fmt=v=>(Math.round(v*10)/10).toString().replace('.',',');
+function sp(s){const m=s.match(/^([\d.]+?)\.?\s+(.*)$/);return[m[1],m[2]]}
+
+/* ---------- CPM (bütün ağ) ---------- */
+function cpm(delay){delay=delay||{};const es={},ef={},seq=[],done=new Set();
+  while(seq.length<ORDER.length)ORDER.forEach(i=>{if(!done.has(i)&&A[i].pred.every(p=>done.has(p))){done.add(i);seq.push(i)}});
+  const du=i=>A[i].dur+(delay[i]||0);
+  seq.forEach(i=>{let s=Math.max(0,...A[i].pred.map(p=>ef[p]));if(i==='1.2.2')s=Math.max(s,22);es[i]=s;ef[i]=s+du(i)});
+  const end=Math.max(...Object.values(ef)),ls={},lf={};
+  seq.slice().reverse().forEach(i=>{const f=Math.min(end,...SUCC[i].map(j=>ls[j]));lf[i]=f;ls[i]=f-du(i)});
+  return{es,ef,ls,lf,end}}
+
+/* ================= DURAK 1 ================= */
+selects($('ka1'),{id:'ka1',choices:['Integration','Scope','Time','Cost','Risk','Communications','Human Resource'],rows:[
+ {t:"Project charter (Word, Bölüm 1)",a:'Integration',h:"Charter, Develop Project Charter sürecinin çıktısı: Integration."},
+ {t:"Change Management satırı: değişiklik önerisi → etkisi → kim karar verir → belgeler güncellenir",a:'Integration',h:"Değişiklikleri bütün plan açısından kontrol etmek (integrated change control) Integration'ın işi."},
+ {t:"Project scope statement (Word, Bölüm 2)",a:'Scope',h:"Define Scope'un çıktısı: Scope."},
+ {t:"WBS ve WBS dictionary (sheet 3)",a:'Scope',h:"Create WBS bir Scope sürecidir. Dikkat: WBS takvim değil, kapsamdır."},
+ {t:"Activity list ve milestone list (sheet 4, 4b)",a:'Time',h:"Define Activities: Time Management."},
+ {t:"Network diagram ve kritik yol (sheet 5)",a:'Time',h:"Sequence Activities ve Develop Schedule: Time."},
+ {t:"Cost breakdown structure, kişi-saat (sheet 6)",a:'Cost',h:"Estimate Costs / Determine Budget: Cost."},
+ {t:"Haftalık cost performance baseline (sheet 7)",a:'Cost',h:"Determine Budget'ın çıktısı: Cost."},
+ {t:"R1/R2 tablosu: olasılık × etki = EMV",a:'Risk',h:"Perform Quantitative Risk Analysis: Risk."},
+ {t:"Communication and Reporting: salı toplantıları, tutanaklar, grup sohbeti",a:'Communications',h:"Kime, ne zaman, nasıl bilgi verilecek: Communications."},
+ {t:"Her aktivitenin isimle atanması ve kişi başı iş yükü tablosu",a:'Human Resource',h:"Kim hangi işi yapıyor, roller ve sorumluluklar: Human Resource."}]});
+
+mcq($('mc1'),[
+ {q:"Hangisi projemizin bir <b>operasyon değil, proje</b> olduğunu en iyi gösterir?",o:["30 Ekim 2026'da başlayıp 10 Haziran 2027'de biten, Beylikdüzü için ilk kez bir kullanım veri seti ve model üreten bir çaba olması","Her gün aynı saatte kayıt alınması","Dört kişilik bir ekip tarafından yapılması","Ücretsiz yazılım kullanılması"],w:"Temporary (başı-sonu belli) + unique (benzersiz sonuç). Ekip büyüklüğü ya da yazılım bunu belirlemez.",x:{1:"Tekrar eden günlük iş tek başına operasyona benzer; ama burada bitiş tarihi olan bir projenin parçası. Anahtar: temporary + unique."}},
+ {q:"“Kayıt sıklığı ve asgari veri kapsamı pilottan sonra yazılı olarak belirlenir.” Bu hangi kavrama örnektir?",o:["Progressive elaboration","Scope creep","Gold plating","Fast tracking"],w:"Özellikler proje ilerledikçe adım adım netleşir. Kontrolsüz büyüme (scope creep) değildir; plan bunu baştan söylüyor."},
+ {q:"Her salı ilerlemenin planla karşılaştırıldığı haftalık toplantılar (1.2.2) en çok hangi süreç grubuna uyar?",o:["Monitoring &amp; Controlling","Initiating","Executing","Closing"],w:"Gerçekleşeni plana (baseline) karşı ölçmek Monitoring &amp; Controlling'dir; projenin başından sonuna kadar sürer."}]);
+
+/* ================= DURAK 2 ================= */
+buckets($('cs1'),{id:'cs1',buckets:['Project charter <small>(özet, yetki)</small>','Scope statement <small>(kapsamın ayrıntısı)</small>'],items:[
+ {t:"Purpose: kullanımı gösteren açık bir veri yok",b:'0',h:"Projenin gerekçesi (business need) charter'da."},
+ {t:"PM onaylı kapsam içinde görevleri yeniden dağıtabilir",b:'0',h:"PM'in yetki seviyesi charter'da yazılır."},
+ {t:"Summary milestone schedule: 30 Eki 2026 … 10 Haz 2027",b:'0',h:"Özet kilometre taşı takvimi charter maddesi."},
+ {t:"Summary budget: para yok, 848 + 19,4 kişi-saat",b:'0',h:"Özet bütçe charter'da."},
+ {t:"Sponsor charter'ı onaylar ve teslimatların kabulüne karar verir",b:'0',h:"Onay gereksinimleri ve sponsorun yetkisi charter'da."},
+ {t:"Acceptance: birimlerin en az %80'i asgari veri kapsamını karşılar",b:'1',h:"Product acceptance criteria scope statement'ın parçası."},
+ {t:"Out of scope: özel istasyonlar, kârlılık, uygulama yapmak",b:'1',h:"Projenin parçası olmayanlar (what is not part of the project) scope statement'ta."},
+ {t:"Product scope: en az 12 haftalık veriye dayanan regresyon formülü ve tahmin modeli",b:'1',h:"Product scope ayrıntılı olarak scope statement'ta."}],
+ explain:"Charter projeyi başlatır ve yetki verir (özet); scope statement neyin yapılıp neyin yapılmayacağını ve nasıl kabul edileceğini ayrıntılandırır."});
+
+buckets($('ca1'),{id:'ca1',buckets:['Constraint <small>(uyulması zorunlu sınır)</small>','Assumption <small>(doğru kabul edilen, emin olunmayan)</small>'],items:[
+ {t:"Time: bir akademik yıl (Haziran 2027'ye kadar)",b:'0',h:"Zaman sınırı: time constraint."},
+ {t:"Budget: parasal bütçe yok; yalnızca ücretsiz yazılım ve açık veri",b:'0',h:"Bütçe sınırı: budget constraint."},
+ {t:"Scope: yalnızca halka açık istasyonlar; örneklem en fazla 68 istasyon",b:'0',h:"Kapsamı sınırlayan bir kısıt."},
+ {t:"EPDK doğrudan veri izni vermedi; kayıt yalnızca herkese açık ekranlardan",b:'0',h:"Artık kesin bir gerçek ve uymak zorunda olduğumuz bir sınır (teknolojik/kaynak kısıtı)."},
+ {t:"Pilot ve 12 haftalık kayıt analizden önce bitmeli",b:'0',h:"Sıra ve zaman sınırı: constraint."},
+ {t:"Şarj@TR kayıt boyunca soket durumunu göstermeye devam eder",b:'1',h:"Umuyoruz ama emin değiliz: assumption. Yanlış çıkarsa risk olur."},
+ {t:"“In use” durumu kullanımın yeterince iyi bir ölçüsüdür (pilotta kontrol edilir)",b:'1',h:"Doğru kabul edilip pilotta kontrol edilecek: assumption."},
+ {t:"Açık veri erişilebilir kalır ve üniversite laboratuvar bilgisayarı kullanılabilir",b:'1',h:"Kaynakların uygun olacağı varsayımı (hocanın örneği: critical resources)."}],
+ explain:"Charter'ımızda bu cümleler tam da “Assumptions” ve “Constraints” başlıkları altında. EPDK cümlesine dikkat: başta bir varsayımdı (“izin gelir”), gerçekleşmeyince bir kısıta dönüştü."});
+
+selects($('ps1'),{id:'ps1',choices:['Product scope','Project scope','Kapsam dışı'],rows:[
+ {t:"Hangi konum özelliklerinin kullanımla ilişkili olduğunu gösteren regresyon formülü",a:'Product scope',h:"Elimize geçecek ürünün kendisi: product scope."},
+ {t:"0–100 Konum Verimlilik Endeksi ve ilçe haritası (onaylanırsa)",a:'Product scope',h:"Ürünün bir parçası: product scope."},
+ {t:"Konum modelinin, yalnızca istasyon özelliklerini kullanan kontrol modelinden daha iyi tahmin etmesi",a:'Product scope',h:"Ürünün (tahmin modeli) bir özelliği ya da gereksinimi: product scope."},
+ {t:"2 haftalık pilot kayıt yapmak",a:'Project scope',h:"Ürünü üretmek için yapılan iş: project scope."},
+ {t:"Her salı ilerleme toplantısı yapmak",a:'Project scope',h:"Proje yönetimi işi: project scope."},
+ {t:"Final raporu yazmak ve revize etmek",a:'Project scope',h:"Yapılan iş: project scope."},
+ {t:"İstasyonların kârlılığı ve enerji verimliliği",a:'Kapsam dışı',h:"Scope statement'ta açıkça “Out of scope”."},
+ {t:"Bir uygulama ya da gerçek zamanlı sistem yapmak",a:'Kapsam dışı',h:"Out of scope. Yapılırsa gold plating ya da scope creep olur."},
+ {t:"Site, otel ve iş yerlerindeki özel istasyonlar",a:'Kapsam dışı',h:"Out of scope: yalnızca halka açık istasyonlar."}]});
+
+mcq($('mc2'),[
+ {q:"Charter'ımızdaki hangi ifade <b>ölçülebilir bir hedef</b> (measurable objective) örneğidir?",o:["8 teslimatın 10 Haziran 2027'ye kadar, 867,4 kişi-saatlik cost baseline içinde sponsor tarafından kabul edilmesi","Projenin PMBOK Guide'ı izlemesi","Her değişkenin literatürden seçilmesi","İşletmecilerin yeni yer seçimi için kanıt elde etmesi"],w:"Ölçülebilir: bir tarih (10 Haziran 2027), bir sayı (867,4) ve bir kabul ölçütü var. Diğerleri çalışma kuralı ya da fayda cümlesi.",x:{3:"Bu bir fayda (beneficiary) cümlesi; neyin, ne zamana kadar, ne kadarla olacağını ölçmüyor."}},
+ {q:"PM (Alperen) hangisini <b>sponsor onayı olmadan</b> yapabilir?",o:["Onaylı kapsam içindeki bir aktiviteyi Tecem'den Feyza'ya vermek","Araştırma sorusunu değiştirmek","Proje başlığını değiştirmek","Komşu ilçe testini kapsamdan çıkarmak"],w:"Charter: PM onaylı kapsam içinde görevleri yeniden dağıtabilir ve aktivitelerin sırasını değiştirebilir. Başlık, araştırma sorusu ve kapsam değişikliği sponsorun onayına bağlı."},
+ {q:"Endeks ve komşu ilçe testi danışman onayına bağlı. Onaylanmazsa ne olur?",o:["Change management ile çıkarılır: talep → etkisi tartışılır → sponsor karar verir → belgeler yeni tarihle güncellenir","Ekip sessizce yapmaz, belgeleri değiştirmez","Ekip yine de yapar, çünkü güzel bir ek olur","PM tek başına karar verir"],w:"Kontrollü kapsam değişikliği. Sessizce çıkarmak ya da istenmeyen bir şeyi eklemek (gold plating) yanlış.",x:{2:"İstenmeyen ekstrayı ekibin kendiliğinden yapması gold plating'dir: yasak.",3:"Kapsam değişikliği charter'a göre sponsorun kararı."}}]);
+
+/* ================= DURAK 3: WBS gezgini ================= */
+const DTR={'1':'başlatma ve planlama','2':'veri temeli','3':'kullanım verisi','4':'mekânsal değişkenler','5':'açıklayıcı analiz','6':'tahmin ve endeks','7':'doğrulama','8':'rapor ve kapanış'};
+const TREE=[],NODE={};
+D.wbs.forEach(x=>{const[di,dn]=sp(x.d),[wi,wn]=sp(x.w),[ai,an]=sp(x.a);
+  if(!NODE[di]){NODE[di]={id:di,n:dn,lv:'d',k:[]};TREE.push(NODE[di])}
+  if(!NODE[wi]){NODE[wi]={id:wi,n:wn,lv:'w',k:[],p:di};NODE[di].k.push(NODE[wi])}
+  NODE[ai]={id:ai,n:an,lv:'a',p:wi,m:x.m,r:x.r};NODE[wi].k.push(NODE[ai])});
+const HUNT=[
+ {t:"Eforu (kişi-saat) <b>en büyük aktivite</b> hangisi?",ok:['1.2.2'],lv:'a',w:"1.2.2 Holding weekly progress meetings: 28 toplantı × 1 saat × 4 kişi = 112 kişi-saat."},
+ {t:"Süresi <b>20 iş günü</b> ama eforu yalnızca <b>4 kişi-saat</b> olan aktivite (süre ≠ efor)?",ok:['3.1.3'],lv:'a',w:"3.1.3 Requesting data permission from EPDK: 20 günün çoğu EPDK'nın cevabını beklemek; aktif iş 4 saat."},
+ {t:"Eforu <b>en büyük work package</b> (2. seviye) hangisi?",ok:['1.2'],lv:'w',w:"1.2 = 48 + 112 = 160 kişi-saat. 3.2 ve 8.1 100'er saatle arkada."},
+ {t:"Eforu <b>en büyük ana teslimat</b> (1. seviye) hangisi?",ok:['1'],lv:'d',w:"1. Project Initiation and Planning = 56 + 160 = 216 kişi-saat. 3. Utilization Data Collection 204 ile ikinci."}];
+let hk=0;const hunt=$('hunt');reg('wbshunt');
+hunt.innerHTML='<div id="huntQ"></div><div class="hm" id="huntM"></div>';
+function huntDraw(msg){$('huntQ').innerHTML=hk<HUNT.length?'🔎 <b>Görev '+(hk+1)+' / '+HUNT.length+':</b> '+HUNT[hk].t:'✅ <b>Dört görev tamam!</b> Ağacı okuyabiliyorsun: aktivite → work package → teslimat toplamı (cost aggregation).';$('huntM').innerHTML=msg||''}
+huntDraw(solved.has('wbshunt')?'<span class="was">✓ Bunu daha önce çözdün. İstersen tekrar dene.</span>':'');
+function huntCheck(id){if(hk>=HUNT.length)return;const h=HUNT[hk],n=NODE[id];if(n.lv!==h.lv)return;
+  if(h.ok.includes(id)){const w=h.w;hk++;if(hk===HUNT.length)win('wbshunt');huntDraw('<span class="msg ok">✅ '+w+'</span>')}
+  else{huntDraw('<span class="msg bad">❌ '+id+' değil ('+fmt(D.cbs[id])+' kişi-saat'+(n.lv==='a'?', '+A[id].dur+' gün':'')+'). Devam et.</span>');
+    mistake($('huntM'),'WBS gezgini görevi: '+txt(h.t)+'\nBenim cevabım: '+id+' '+n.n+' ('+fmt(D.cbs[id])+' kişi-saat)\nDoğru cevap: '+h.ok[0]+' '+NODE[h.ok[0]].n+' ('+fmt(D.cbs[h.ok[0]])+' kişi-saat)')}}
+const wtree=$('wtree'),wcard=$('wcard');let wsel=null;const BTN={};
+function mkBtn(n){const b=document.createElement('button');b.className='wn lv-'+n.lv+(n.lv==='a'&&A[n.id].cr?' iscr':'');
+  b.innerHTML=(n.lv!=='a'?'<span class="car">▸</span>':'')+(n.lv==='a'?(A[n.id].cr?'<span class="cr" title="kritik yol"></span>':'<span class="nc"></span>'):'')+'<span class="id">'+n.id+'</span><span class="nm">'+n.n+(n.lv==='d'?' <small style="font-weight:400;color:#5d6675">('+DTR[n.id]+')</small>':'')+'</span><span class="h">'+(n.lv==='a'?A[n.id].dur+' g · ':'')+fmt(D.cbs[n.id])+' sa</span>';
+  b.onclick=()=>{if(n.k){const k=b.nextSibling;const o=!k.classList.contains('open');k.classList.toggle('open',o);b.querySelector('.car').textContent=o?'▾':'▸'}
+    if(wsel)wsel.classList.remove('on');wsel=b;b.classList.add('on');card(n);huntCheck(n.id)};BTN[n.id]=b;return b}
+function build(list,par){list.forEach(n=>{par.appendChild(mkBtn(n));if(n.k){const k=document.createElement('div');k.className='wk';build(n.k,k);par.appendChild(k)}})}
+build(TREE,wtree);
+function card(n){if(n.lv==='a'){const a=A[n.id];
+  wcard.innerHTML='<h4>'+n.id+' '+n.n+'</h4><table>'+
+   '<tr><td>Method <small>(WBS dictionary)</small></td><td>'+n.m+'</td></tr>'+
+   '<tr><td>Resources</td><td>'+n.r+'</td></tr>'+
+   '<tr><td>Süre</td><td>'+a.dur+' iş günü</td></tr><tr><td>Efor</td><td>'+fmt(D.cbs[n.id])+' kişi-saat</td></tr>'+
+   '<tr><td>Predecessor</td><td>'+(a.pred.length?a.pred.join(', '):'Start')+'<br><small>'+a.dep+'</small></td></tr>'+
+   '<tr><td>ES · EF</td><td>'+a.es+' · '+a.ef+' <small>('+fd(a.sd)+' – '+fd(a.fd)+')</small></td></tr>'+
+   '<tr><td>LS · LF</td><td>'+a.ls+' · '+a.lf+'</td></tr>'+
+   '<tr><td>Total float</td><td><b>'+a.fl+'</b> gün '+(a.cr?'<b style="color:#c0392b">· kritik yol</b>':'')+'</td></tr></table>'}
+ else{const parts=n.k.map(c=>fmt(D.cbs[c.id])).join(' + ');
+  wcard.innerHTML='<h4>'+n.id+' '+n.n+'</h4><p style="margin:4px 0">'+(n.lv==='d'?'Ana teslimat (deliverable), '+n.k.length+' work package':'Work package, '+n.k.length+' aktivite')+'.</p>'+
+   '<p style="margin:4px 0"><b>Cost aggregation:</b><br>'+parts+' = <b>'+fmt(D.cbs[n.id])+'</b> kişi-saat</p>'+
+   '<p class="mini2">Projenin %'+fmt(100*D.cbs[n.id]/848)+'\'i (toplam 848).</p><ul class="wklist">'+n.k.map(c=>'<li>'+c.id+' '+c.n+': '+fmt(D.cbs[c.id])+' sa</li>').join('')+'</ul>'}}
+$('wopen').onclick=()=>wtree.querySelectorAll('.wk').forEach(k=>{k.classList.add('open');k.previousSibling.querySelector('.car').textContent='▾'});
+$('wclose').onclick=()=>wtree.querySelectorAll('.wk').forEach(k=>{k.classList.remove('open');k.previousSibling.querySelector('.car').textContent='▸'});
+$('wcrit').onclick=()=>{const on=wtree.classList.toggle('crit');$('wcrit').classList.toggle('primary',on);if(on)$('wopen').onclick()};
+
+buckets($('lv1'),{id:'lv1',buckets:['Deliverable <small>(1. seviye)</small>','Work package <small>(2. seviye)</small>','Activity <small>(yapılacak iş)</small>'],items:[
+ {t:"Utilization Data Collection",b:'0',h:"Ana teslimat 3: kullanım verisi."},
+ {t:"Reporting and Closing",b:'0',h:"Ana teslimat 8."},
+ {t:"Spatial Variable Generation",b:'0',h:"Ana teslimat 4: mekânsal değişkenler."},
+ {t:"Main recording (12 weeks)",b:'1',h:"3.2: “Utilization Data Collection” altındaki bir work package."},
+ {t:"GIS layers",b:'1',h:"2.2: veri temeli altındaki bir work package (katmanlar, yani küçük bir ürün)."},
+ {t:"Final presentation",b:'1',h:"8.2: work package. Altındaki aktiviteler: slaytları hazırlamak, prova edip sunmak."},
+ {t:"Recording daily socket status (12 weeks)",b:'2',h:"3.2.2: fiil (-ing), süresi var: activity."},
+ {t:"Counting points of interest within 500 m",b:'2',h:"4.1.1: activity."},
+ {t:"Rehearsing and giving the final presentation",b:'2',h:"8.2.2: activity. Üstündeki “Final presentation” work package'ı ile karıştırma."}],
+ explain:"Teslimat → work package → activity. Bizim WBS'te üst iki seviye isim, en alt seviye fiil: hybrid WBS."});
+
+order($('ord1'),{id:'ord1',items:["Project charter (projeyi başlatır)","Scope statement (kapsamı ayrıntılandırır)","WBS + WBS dictionary (kapsamı parçalara böler)","Activity list + milestone list (paketleri işlere böler)","Network diagram (işleri sıraya koyar)","CPM: ES/EF/LS/LF, kritik yol (takvim)","Cost breakdown structure (her işin eforu, toplam 848)","Cost performance baseline (eforu haftalara yayar)"],
+ explain:"Initiating → Scope → Time → Cost. Baseline, hem takvime (hangi hafta) hem maliyet tahminine (kaç saat) ihtiyaç duyar: schedule + activity cost estimates.",hint:"İpucu: baseline'ı kurmak için hem tarihlere hem eforlara ihtiyacın var; WBS olmadan aktivite çıkarılamaz."});
+
+mcq($('mc3'),[
+ {q:"Sheet 3'teki <b>Method</b> ve <b>Resources</b> sütunları hocanın hangi kavramıdır?",o:["WBS dictionary","Activity list","Risk register","Cost performance baseline"],w:"WBS dictionary her parçanın ne olduğunu, nasıl yapılacağını ve kimin yapacağını anlatır. Sheet 3'ün başlığında da “(WBS Dictionary)” yazıyor."},
+ {q:"Bir ekip üyesi “istasyonlar için bir mobil uygulama da yapalım” diyor. WBS'e ve scope statement'a göre doğru cevap?",o:["WBS'te yok, scope statement'ta “out of scope”: yapılacaksa ancak change management ve sponsor onayıyla","WBS'te yoksa ekip istediğini ekleyebilir","Küçük bir iş olduğu için PM tek başına ekler","WBS yalnızca takvimi gösterdiği için kapsamla ilgisi yok"],w:"WBS projenin toplam kapsamını tanımlar: WBS'te olmayan iş, projede yoktur. İzinsiz eklemek gold plating ya da scope creep olur."},
+ {q:"Scope baseline'ımız hangi üç parçadan oluşur?",o:["Scope statement (Word, Bölüm 2) + WBS + WBS dictionary (sheet 3)","Charter + WBS + network diagram","WBS + CBS + cost performance baseline","Activity list + milestone list + network diagram"],w:"Scope baseline = scope statement + WBS + WBS dictionary; onaylanınca yalnızca onaylı değişikliklerle değişir."}]);
+
+/* ================= DURAK 4 ================= */
+(function(){const svg=$('tlsvg'),X=d=>40+d*5.4;
+  svg.appendChild(S('rect',{x:X(35),y:62,width:X(95)-X(35),height:26,rx:4,fill:'#fbe3c0'}));
+  svg.appendChild(S('text',{x:(X(35)+X(95))/2,y:80,'font-size':12,'text-anchor':'middle',fill:'#8a5a12'},'12 hafta ana kayıt (3.2.2 + 3.3.2)'));
+  svg.appendChild(S('line',{x1:X(0),y1:75,x2:X(160),y2:75,stroke:'#55606f','stroke-width':2}));
+  for(let d=0;d<=160;d+=20){svg.appendChild(S('line',{x1:X(d),y1:70,x2:X(d),y2:80,stroke:'#55606f'}));svg.appendChild(S('text',{x:X(d),y:160,'font-size':11,'text-anchor':'middle',fill:'#8a93a1'},'gün '+d))}
+  const g=[];D.ms.forEach((m,i)=>{const up=i%2===0,y=up?38:116,e=S('g',{class:'mk'});
+    e.appendChild(S('line',{x1:X(m.day),y1:75,x2:X(m.day),y2:up?46:108,stroke:'#2f5bd3'}));
+    e.appendChild(S('circle',{cx:X(m.day),cy:75,r:7}));
+    e.appendChild(S('text',{x:X(m.day),y:y,'font-size':12,'font-weight':700,'text-anchor':'middle',fill:'#2f5bd3'},m.no));
+    e.appendChild(S('text',{x:X(m.day),y:y+(up?-14:14),'font-size':10.5,'text-anchor':'middle',fill:'#5d6675'},fd(m.date).replace(/ 20(26|27)$/,'')));
+    e.onclick=()=>show(i);svg.appendChild(e);g.push(e)});
+  function show(i){const m=D.ms[i];g.forEach((e,k)=>e.classList.toggle('on',k===i));
+    $('tltxt').innerHTML='<b>'+m.no+': '+m.n+'</b><br>Gün <b>'+m.day+'</b> · '+fd(m.date)+(m.after!=='Start'?' · <b>'+m.after+'</b> ('+A[m.after].n+') aktivitesinin EF\'i. Süresi 0: iş değil, o işin bittiği an.':' · Projenin başlangıcı (START).')}
+  show(3)})();
+
+selects($('dep1'),{id:'dep1',choices:['Mandatory','Discretionary','External'],rows:[
+ {t:"2.1.1 Downloading the station inventory ← 1.1.2 (kapsam kararı)",a:'Mandatory',h:"Hangi ilçelerin listesinin indirileceği kapsam kararına bağlı: sheet 4'te Mandatory."},
+ {t:"2.2.1 Points of interest layer ← 2.1.1 (envanter)",a:'Discretionary',h:"Sırayı ekip seçti: Discretionary."},
+ {t:"2.2.2 Roads and stops layer ← 2.1.1 (envanter)",a:'Discretionary',h:"Ekibin tercihi: Discretionary."},
+ {t:"3.2.1 Setting up daily recording ← 3.1.3 (EPDK izni)",a:'External',h:"Proje dışındaki EPDK'nın kararına bağlı: External."},
+ {t:"3.1.1 Recording format ← 2.1.2 (AC/DC birimleri)",a:'Mandatory',h:"Birimler belli olmadan kayıt formatı (hangi soket, AC mi DC mi) yazılamaz: Mandatory."},
+ {t:"3.1.1 Recording format ← 1.2.1 (proje yönetim belgeleri)",a:'Discretionary',h:"Önce planı bitirip sonra formata geçmeyi ekip seçti: Discretionary. Aynı aktivitenin öbür oku mandatory."},
+ {t:"3.4.2 Calculating utilization rates ← 3.4.1 (kayıt temizleme)",a:'Mandatory',h:"Temizlenmemiş kayıttan oran hesaplanmaz: Mandatory."},
+ {t:"8.1.1 Writing first report chapters ← 5.1.1 (analiz tablosu)",a:'Discretionary',h:"Raporun ilk bölümlerini analizle paralel yazmayı ekip seçti: Discretionary."},
+ {t:"3.2.3 Checking stations on site ← 3.1.4 (pilot değerlendirmesi)",a:'Discretionary',h:"Saha kontrolünü pilottan sonra yapmayı ekip seçti: Discretionary."}]});
+
+buckets($('am1'),{id:'am1',buckets:['Activity <small>(süresi var)</small>','Milestone <small>(süre 0, bir an)</small>'],items:[
+ {t:"Evaluating the pilot (5 gün)",b:'0',h:"3.1.4: yapılan bir iş."},
+ {t:"Requesting data permission from EPDK",b:'0',h:"3.1.3: 20 günlük bir aktivite."},
+ {t:"Writing the formula and advisor review",b:'0',h:"5.3.2: 8 günlük iş. Bittiği an M6."},
+ {t:"Rehearsing and giving the final presentation",b:'0',h:"8.2.2: 5 günlük iş. Bittiği an M8."},
+ {t:"M4: Pilot completed, recording format fixed",b:'1',h:"3.1.4'ün bittiği an (gün 35)."},
+ {t:"M5: Data collection completed (utilization rates ready)",b:'1',h:"3.4.2'nin bittiği an (gün 105)."},
+ {t:"M6: Regression formula approved by the advisor",b:'1',h:"5.3.2'nin bittiği an (gün 135)."},
+ {t:"M8: Final presentation (project finish)",b:'1',h:"8.2.2'nin bittiği an (gün 160)."}],
+ explain:"Milestone'larımızın her biri bir aktivitenin EF'ine bağlı (sheet 4b, “After activity” sütunu)."});
+
+mcq($('mc4'),[
+ {q:"3.1.3 (EPDK'dan izin isteme) 20 iş günü sürüyor ama eforu yalnızca 4 kişi-saat. Bu nasıl olabilir?",o:["Süre takvimde geçen zamandır (cevap bekleniyor), efor ise aktif çalışma saatidir","Excel'de bir hata var","Efor her zaman süreden büyük olmalıdır","Süre kişi-saat, efor gün cinsindendir"],w:"Sheet 4'ün notu: “Duration is elapsed working time, not effort.” Bekleme süresi takvimi uzatır, eforu artırmaz."},
+ {q:"M4 “Pilot completed” neden 17 Aralık 2026?",o:["3.1.4'ün EF'i gün 35; gün 35 17 Aralık'a denk geliyor ve milestone o işin bittiği an","M4'ün kendi süresi 5 gün olduğu için","Danışman o tarihi seçtiği için","Proje başlangıcından tam 35 takvim günü sonra olduğu için"],w:"Milestone'un süresi 0'dır; tarihini bağlı olduğu aktivitenin early finish'i verir. Gün 35 iş günüdür, takvim günü değil."}]);
+
+/* ================= DURAK 5: ağ parçası ================= */
+(function(){const svg=$('netsvg'),W=116,H=70;
+  const P={'1.1.2':[70,180],'1.2.1':[210,60],'2.1.1':[210,180],'3.1.3':[210,300],'2.1.2':[350,180],'3.1.1':[490,120],'3.1.2':[630,55],'3.2.1':[630,250],'3.1.4':[770,55],'3.2.2':[910,160]};
+  const E=[];for(const j in P)A[j].pred.forEach(i=>{if(P[i])E.push([i,j])});
+  const defs=S('defs',{});['n','c'].forEach(k=>{const m=S('marker',{id:'pm'+k,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto'});m.appendChild(S('path',{d:'M0,0 L10,5 L0,10 z',fill:k==='c'?'#c0392b':'#55606f'}));defs.appendChild(m)});
+  svg.appendChild(defs);const LE=[];
+  E.forEach(([i,j])=>{const a=P[i],b=P[j],l=S('line',{class:'ed',x1:a[0]+W/2,y1:a[1],x2:b[0]-W/2-2,y2:b[1],'marker-end':'url(#pmn)'});l._c=A[i].cr&&A[j].cr;svg.appendChild(l);LE.push(l)});
+  const G={};let step=0,sel=null;
+  for(const id in P){const[x,y]=P[id],g=S('g',{class:'nd'});
+    g.appendChild(S('rect',{x:x-W/2,y:y-H/2,width:W,height:H,rx:6}));
+    g.appendChild(S('line',{x1:x-W/2,y1:y-H/2+20,x2:x+W/2,y2:y-H/2+20,stroke:'#c9cfd8'}));g.appendChild(S('line',{x1:x-W/2,y1:y+H/2-20,x2:x+W/2,y2:y+H/2-20,stroke:'#c9cfd8'}));
+    const t=(tx,ty,s,b)=>{const e=S('text',{x:tx,y:ty,'font-size':s,'font-weight':b?700:400},'');g.appendChild(e);return e};
+    g._es=t(x-W/2+16,y-H/2+15,12,1);g._ef=t(x+W/2-16,y-H/2+15,12,1);
+    t(x,y+5,13,1).textContent=id+' · '+A[id].dur+' g';
+    g._ls=t(x-W/2+16,y+H/2-6,12,1);g._fl=t(x,y+H/2-6,12,1);g._lf=t(x+W/2-16,y+H/2-6,12,1);
+    g.onclick=()=>{if(sel)G[sel].classList.remove('sel');sel=id;g.classList.add('sel');explain(id)};
+    svg.appendChild(g);G[id]=g}
+  function draw(){for(const id in G){const g=G[id],a=A[id];g._es.textContent=step>=1?a.es:'?';g._ef.textContent=step>=1?a.ef:'?';g._ls.textContent=step>=2?a.ls:'?';g._lf.textContent=step>=2?a.lf:'?';g._fl.textContent=step>=3?a.fl:'';g._fl.setAttribute('fill',a.fl===0?'#c0392b':'#1f8a4c');g.classList.toggle('crit',step>=3&&a.cr)}
+    LE.forEach(l=>{const c=step>=3&&l._c;l.classList.toggle('crit',c);l.setAttribute('marker-end','url(#pm'+(c?'c':'n')+')')});
+    bt.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===step));
+    if(sel)explain(sel);else $('nettxt').innerHTML=['Önce “İleri geçiş”e bas. Sonra bir kutuya tıkla.','<b>İleri geçiş:</b> ES = öncüllerin EF\'lerinin en büyüğü. Bir kutuya tıkla, hesabını gör.','<b>Geri geçiş:</b> LF = ardılların LS\'lerinin en küçüğü (proje sonu 160\'tan geriye). Bir kutuya tıkla.','<b>Float = LS − ES.</b> Kırmızı kutular kritik yol (float 0). 1.2.1, 3.1.3 ve 3.2.1 kritik değil: 5\'er gün float.'][step]}
+  function explain(id){const a=A[id];let h='<b>'+id+' '+a.n+'</b> ('+a.dur+' gün)<br>';
+    if(step===0)h+='Önce bir geçiş seç.';
+    if(step>=1)h+='<b>ES</b> = '+(a.pred.length?'max('+a.pred.map(p=>p+' EF '+A[p].ef).join(', ')+') = '+a.es:'0 (START)')+' · <b>EF</b> = '+a.es+' + '+a.dur+' = '+a.ef+'<br>';
+    if(step>=2){const s=SUCC[id];h+='<b>LF</b> = min('+s.map(j=>j+' LS '+A[j].ls).join(', ')+') = '+a.lf+' · <b>LS</b> = '+a.lf+' − '+a.dur+' = '+a.ls+(s.some(j=>!P[j])?' <small>(bazı ardıllar bu parçanın dışında)</small>':'')+'<br>'}
+    if(step>=3)h+='<b>Float</b> = '+a.ls+' − '+a.es+' = <b>'+a.fl+'</b>'+(a.fl===0?' → kritik yol':' → '+a.fl+' güne kadar gecikebilir, proje sonu değişmez');
+    $('nettxt').innerHTML=h}
+  const bt=$('netbtns');['Başla','İleri geçiş','Geri geçiş','Float + kritik yol'].forEach((t,k)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{step=k;draw()};bt.appendChild(b)});
+  draw()})();
+
+calc($('cp1'),{id:'cp',items:[
+ {t:"3.1.1'in iki öncülü var: 1.2.1 (EF 10) ve 2.1.2 (EF 15). 3.1.1'in <b>ES</b>'i kaç?",a:15,w:"İleri geçişte en büyüğü: max(10, 15) = 15. EF = 15 + 5 = 20.",h:"ES = öncüllerin EF'lerinin EN BÜYÜĞÜ."},
+ {t:"3.1.3 (20 gün) 1.1.2'den (EF 5) sonra başlıyor. Ardılı 3.2.1'in LS'i 30. 3.1.3'ün <b>LS</b>'i kaç?",a:10,w:"LF = 30 (tek ardılın LS'i), LS = 30 − 20 = 10.",h:"LF = ardılın LS'i; LS = LF − süre."},
+ {t:"1.2.1: ES 5, EF 10. Ardılları 3.1.1 (LS 15) ve 1.2.2 (LS 24). 1.2.1'in <b>total float</b>'ı kaç?",a:5,w:"LF = min(15, 24) = 15, LS = 10. Float = LS − ES = 10 − 5 = 5.",h:"Önce LF'i bul (ardılların LS'lerinin en küçüğü), sonra float = LF − EF."},
+ {t:"3.1.3 (float 5) <b>7 gün</b> gecikirse proje kaçıncı günde biter? (normalde 160)",a:162,w:"Float 5 günü yutar, kalan 2 gün projeyi uzatır: 160 + 2 = 162 (14 Haziran 2027). Simülatörde dene: 3.1.3, +7.",h:"Gecikmenin float'ı aşan kısmı kadar proje uzar."}]});
+
+/* simülatör */
+(function(){const sa=$('simA'),sd=$('simD');const base=cpm();
+  ORDER.forEach(i=>{const o=document.createElement('option');o.value=i;o.textContent=i+' '+A[i].n+' (float '+A[i].fl+')';sa.appendChild(o)});sa.value='3.2.2';
+  function run(){const id=sa.value,d=+sd.value;$('simDv').textContent=(d>0?'+':'')+d+' gün';
+    if(A[id].dur+d<1){$('simO').innerHTML='Süre 1 günün altına inemez.';return}
+    const r=cpm({[id]:d}),dl=r.end-base.end;
+    const crit=ORDER.filter(i=>r.ls[i]-r.es[i]===0),bc=ORDER.filter(i=>base.ls[i]-base.es[i]===0);
+    const newc=crit.filter(i=>!bc.includes(i));
+    let h='<b>'+id+'</b>: '+A[id].dur+' → '+(A[id].dur+d)+' gün · float '+A[id].fl+'<br><span class="big '+(dl>0?'up':'same')+'">Proje bitişi: gün '+r.end+' ('+wdDate(r.end)+')</span> · '+(dl===0?'değişmedi':(dl>0?dl+' gün gecikti':(-dl)+' gün kısaldı'))+'<br>';
+    if(d>0)h+=(d<=A[id].fl?'Gecikme ('+d+') ≤ float ('+A[id].fl+'): float gecikmeyi yuttu.':A[id].fl>0?'Gecikme float\'ı aştı: '+d+' − '+A[id].fl+' = '+(d-A[id].fl)+' gün proje uzadı (tek yol varsa).':'Float 0: kritik yolda, gecikmenin tamamı projeye yansır.');
+    if(d<0)h+=(A[id].fl>0?'Kritik olmayan bir işi kısaltmak projeyi kısaltmaz.':dl===0?'Kısalmadı: paralel bir kritik yol aynı uzunlukta (ör. 3.2.2 ile 3.3.2).':(-d>-dl?'Kazanç beklenenden az: başka bir yol kritik oldu.':'Kritik işi kısalttın, proje kısaldı.'));
+    if(newc.length)h+='<br>Yeni kritik olanlar: <b>'+newc.join(', ')+'</b>';
+    $('simO').innerHTML=h}
+  sa.onchange=run;sd.oninput=run;$('simR').onclick=()=>{sd.value=0;run()};run()})();
+
+diagram($('dgp'),{id:'dgp',w:640,h:330,nw:74,nodes:{
+  '2.1.2':{x:50,y:165,sub:'7 gün'},'3.1.3':{x:50,y:290,sub:'20 gün'},'3.1.1':{x:175,y:110,sub:'5 gün'},'3.3.1':{x:175,y:215,sub:'3 gün'},
+  '3.1.2':{x:300,y:45,sub:'10 gün'},'3.2.1':{x:300,y:270,sub:'5 gün'},'3.1.4':{x:425,y:45,sub:'5 gün'},
+  '3.2.2':{x:575,y:110,sub:'60 gün'},'3.3.2':{x:575,y:240,sub:'60 gün'}},
+  edges:[['2.1.2','3.1.1'],['2.1.2','3.3.1'],['3.1.1','3.1.2'],['3.1.1','3.2.1'],['3.1.3','3.2.1'],['3.1.2','3.1.4'],['3.1.4','3.2.2'],['3.2.1','3.2.2'],['3.1.4','3.3.2'],['3.2.1','3.3.2'],['3.3.1','3.3.2']],
+  explain:"3.3.2'ye üç ok giriyor (3.1.4, 3.2.1, 3.3.1), 3.2.2'ye iki (3.1.4, 3.2.1). İki kayıt da aynı gün (gün 35) başlıyor ve aynı gün bitiyor: iki paralel kritik yol."});
+
+mcq($('mc5'),[
+ {q:"3.2.2 (günlük kayıt, float 0) <b>5 gün</b> gecikirse proje ne zaman biter?",o:["Gün 165 (17 Haziran 2027): float 0, gecikmenin tamamı yansır","Gün 160: değişmez","Gün 162","Gün 170"],w:"Kritik yoldaki her gün gecikme proje sonunu bir gün kaydırır. 160 + 5 = 165."},
+ {q:"3.1.3 (EPDK izni, float 5) <b>3 gün</b> gecikirse ne olur?",o:["Proje sonu değişmez; float 3 günü yutar, 2 gün float kalır","Proje 3 gün gecikir","Proje 5 gün gecikir","3.1.3 kritik yola girer ve proje 8 gün gecikir"],w:"Gecikme ≤ total float ise proje sonu değişmez."},
+ {q:"1.2.2 (haftalık toplantılar) neden kritik değil (float 2)?",o:["İlk salı toplantısında (gün 22) başlayıp son salı (gün 158) bitiyor; ardılı yok ve proje 160'ta bittiği için 2 gün boşluğu var","Süresi çok uzun olduğu için","Discretionary bir bağımlılığı olduğu için","Level-of-effort aktiviteleri her zaman kritiktir"],w:"LF = proje sonu 160 (ardılı yok), EF = 158 → float = 160 − 158 = 2.",x:{3:"Tam tersi: level-of-effort işler genelde kritik yolda olmaz; burada da değil."}},
+ {q:"Projeyi 5 gün kısaltmak istiyoruz. <b>Yalnızca 3.2.2'yi</b> 5 gün kısaltırsak ne olur?",o:["Proje kısalmaz: 3.3.2 aynı tarihlerde paralel bir kritik yol","Proje 5 gün kısalır","Proje 2 gün kısalır","Proje uzar"],w:"Paralel iki kritik yol varsa ikisini birden kısaltmak gerekir. Üstelik 12 haftalık kayıt bir kabul kriteri: crashing burada mantıklı değil."},
+ {q:"Kritik yolumuzda <b>fast tracking</b> neden zor?",o:["Kritik yoldaki bütün bağlar mandatory; fast tracking yalnızca discretionary bağlarda yapılabilir","Bütün oklar FS olduğu için hiç paralel iş yapılamaz","Bütçemiz para değil kişi-saat olduğu için","Fast tracking sadece kritik olmayan işlerde yapılır"],w:"Mandatory sıra bozulamaz (ör. kayıt bitmeden temizlenemez). Planda discretionary bir örnek var: 8.1.1 raporun ilk bölümleri analizle paralel yazılıyor.",x:{1:"FS olması paralelliği yasaklamaz; FS bağı discretionary ise bozulup işler üst üste bindirilebilir. Sorun bağların mandatory olması."}}]);
+
+/* ================= DURAK 6: maliyet ================= */
+(function(){const el=$('dbars');for(let i=1;i<=8;i++){const v=D.cbs[String(i)],n=NODE[String(i)];
+  el.insertAdjacentHTML('beforeend','<div><span class="l">'+i+'. '+n.n+'</span><span class="b" style="width:'+(v/216*260)+'px"></span><b>'+v+'</b></div>')}
+  el.insertAdjacentHTML('beforeend','<div><span class="l"><b>Toplam (BAC)</b></span><span></span><b>848</b> + rezerv 19,4 = <b>867,4</b></div>')})();
+
+(function(){const svg=$('scsvg'),x0=60,x1=880,yT=40,yB=300,bw=(x1-x0)/32;
+  const bx=k=>x0+k*bw,yb=v=>yB-(v/80)*(yB-yT),yc=v=>yB-(v/900)*(yB-yT);
+  for(let v=0;v<=80;v+=20){svg.appendChild(S('line',{x1:x0,y1:yb(v),x2:x1,y2:yb(v),stroke:'#eceff3'}));svg.appendChild(S('text',{x:x0-8,y:yb(v)+4,'font-size':11,'text-anchor':'end',fill:'#b07a2a'},v))}
+  for(let v=0;v<=900;v+=150)svg.appendChild(S('text',{x:x1+8,y:yc(v)+4,'font-size':11,fill:'#2f5bd3'},v));
+  const bars=D.weeks.map((v,k)=>{const r=S('rect',{class:'wbar',x:bx(k)+2,y:yb(v),width:bw-4,height:yB-yb(v)});r.onclick=()=>{$('wkS').value=k;up()};svg.appendChild(r);return r});
+  for(let k=0;k<32;k+=4)svg.appendChild(S('text',{x:bx(k)+bw/2,y:yB+16,'font-size':11,'text-anchor':'middle',fill:'#8a93a1'},'W'+k));
+  [[848,'848 BAC',13],[867.4,'867,4 cost baseline',-5]].forEach(([v,t,dy])=>{svg.appendChild(S('line',{x1:x0,y1:yc(v),x2:x1,y2:yc(v),stroke:'#9aa3b0','stroke-dasharray':'5 4'}));svg.appendChild(S('text',{x:x1-4,y:yc(v)+dy,'font-size':11,'text-anchor':'end',fill:'#5d6675'},t))});
+  let pts=[[bx(0),yc(0)]];D.cum.forEach((v,k)=>pts.push([bx(k+1),yc(v)]));
+  svg.appendChild(S('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#2f5bd3','stroke-width':2.5}));
+  D.ms.forEach((m,i)=>{const x=bx(m.wk);svg.appendChild(S('path',{d:'M'+x+','+(yT-24)+' l5,6 l-5,6 l-5,-6 z',fill:'#7a5af8'}));svg.appendChild(S('text',{x:x,y:yT-28,'font-size':10,'text-anchor':'middle',fill:'#7a5af8'},m.no))});
+  const vl=S('line',{y1:yT-10,y2:yB,stroke:'#d9822b','stroke-dasharray':'3 3'}),dot=S('circle',{r:5,fill:'#2f5bd3'});svg.append(vl,dot);
+  const ev=S('g',{style:'display:none'});const ex=bx(7);
+  [[274,'#2f5bd3','PV 274','end',-4],[260,'#1f8a4c','EV 260','end',14],[286,'#c0392b','AC 286','start',0]].forEach(([v,c,t,an,dy])=>{ev.appendChild(S('circle',{cx:ex,cy:yc(v),r:6,fill:c,stroke:'#fff','stroke-width':1.5}));ev.appendChild(S('text',{x:ex+(an==='start'?10:-10),y:yc(v)+dy,'font-size':12,'font-weight':700,'text-anchor':an,fill:c},t))});
+  svg.appendChild(ev);let evOn=false;
+  $('evB').onclick=()=>{evOn=!evOn;ev.style.display=evOn?'':'none';$('evB').classList.toggle('primary',evOn);$('evB').textContent=evOn?'EVM örneğini gizle':'EVM örneğini göster';if(evOn){$('wkS').value=6}up()};
+  function up(){const k=+$('wkS').value;bars.forEach((b,i)=>b.classList.toggle('on',i===k));vl.setAttribute('x1',bx(k+1));vl.setAttribute('x2',bx(k+1));dot.setAttribute('cx',bx(k+1));dot.setAttribute('cy',yc(D.cum[k]));
+    const s=D.start[k],e=new Date(Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))+6*864e5);
+    const acts=Object.keys(D.aw).filter(i=>D.aw[i][k]>0).sort((a,b)=>D.aw[b][k]-D.aw[a][k]);
+    const ms=D.ms.filter(m=>m.wk===k+1);
+    $('sctxt').innerHTML='<b>W'+k+'</b> ('+fd(s)+' – '+e.getUTCDate()+' '+MON[e.getUTCMonth()]+'): bu hafta planlanan iş <b>'+fmt(D.weeks[k])+'</b> kişi-saat · hafta sonunda birikimli <b>PV = '+fmt(D.cum[k])+'</b> (%'+fmt(100*D.cum[k]/848)+')'+(ms.length?' · '+ms.map(m=>'<b>'+m.no+'</b> '+m.n).join(', '):'')+
+     '<ul class="wklist">'+acts.map(i=>'<li>'+i+' '+A[i].n+': '+fmt(D.aw[i][k])+' sa</li>').join('')+'</ul>'+
+     (evOn?'<div class="tip" style="margin-top:8px">🧪 <b>Uydurma EVM örneği, W6 sonu:</b> PV 274 · EV 260 · AC 286. Yeşil nokta (EV) mavi eğrinin altında: <b>takvimin gerisinde</b>. Kırmızı nokta (AC) EV\'nin üstünde: <b>bütçeyi aşmış</b> (yapılan işe göre fazla saat harcanmış).</div>':'')}
+  $('wkS').oninput=up;up()})();
+
+calc($('cs6'),{id:'cs6',items:[
+ {t:"Work package 3.2 Main recording: 3.2.1 = 16, 3.2.2 = 60, 3.2.3 = 24 kişi-saat. 3.2'nin toplamı?",a:100,w:"16 + 60 + 24 = 100. Aktivitelerden work package'a: cost aggregation.",h:"Work package = altındaki aktivitelerin toplamı."},
+ {t:"Teslimat 3 Utilization Data Collection: 3.1 = 38, 3.2 = 100, 3.3 = 36, 3.4 = 30. Teslimat 3'ün toplamı?",a:204,w:"38 + 100 + 36 + 30 = 204 kişi-saat. Projenin yaklaşık %24'ü.",h:"Teslimat = altındaki work package'ların toplamı."},
+ {t:"W9–W18 arasında (kayıt haftaları) her hafta 3.2.2'ye 5, 3.3.2'ye 2,5, 1.2.2'ye (salı toplantısı) 4 kişi-saat düşüyor. Haftalık planlanan iş kaç?",a:11.5,w:"5 + 2,5 + 4 = 11,5. Sheet 7'de W9–W18 hepsi 11,5: S-eğrisinin düz, yavaş yükselen kısmı.",h:"O haftalarda çalışan üç aktivitenin haftalık payını topla."}]});
+
+calc($('ev6'),{id:'ev6',items:[
+ {t:"<b>SV</b> = EV − PV = 260 − 274 = ?",a:-14,w:"−14 kişi-saat: takvimin gerisinde (behind schedule).",h:"EV − PV; sonuç eksi."},
+ {t:"<b>CV</b> = EV − AC = 260 − 286 = ?",a:-26,w:"−26 kişi-saat: bütçeyi aşmış (over budget).",h:"EV − AC."},
+ {t:"<b>SPI</b> = EV / PV = 260 / 274 = ? (2 basamak)",a:0.95,w:"0,95 < 1: planlanan her 1 saatlik işin 0,95'i yapılmış. Behind schedule.",h:"260 ÷ 274 ≈ 0,9489 → 0.95"},
+ {t:"<b>CPI</b> = EV / AC = 260 / 286 = ? (2 basamak)",a:0.91,w:"0,91 < 1: harcanan her 1 saate 0,91 saatlik iş. Over budget. En kötü bölge: hem geride hem pahalı.",h:"260 ÷ 286 ≈ 0,909 → 0.91"}]});
+
+mcq($('mc6'),[
+ {q:"Uydurma örnekte EAC = BAC / CPI = 848 / (260/286) = <b>932,8</b> kişi-saat. Bu ne anlama gelir?",o:["Bu verimlilikle devam edersek proje 932,8 saat tutar; 867,4'lük cost baseline'ı (rezerv dâhil) bile aşar","Proje 932,8 saatte bitmek zorundadır","Rezerv 932,8 saattir","Proje bütçenin altında kalır"],w:"EAC tahmini, rezerv dâhil cost baseline'dan (867,4) büyük: 19,4 saatlik rezerv bu sapmayı karşılamaz. PM'in önlem alması gerekir."},
+ {q:"19,4 kişi-saatlik contingency reserve neden sheet 7'deki haftalara <b>dağıtılmadı</b>?",o:["Belli bir haftaya ait değil; PM'de tutulur ve yalnızca risk gerçekleşirse kullanılır","Unutulduğu için","Çok küçük olduğu için","Haftalık baseline'a para dışında bir şey yazılamadığı için"],w:"Cost baseline = 848 + 19,4 = 867,4; ama S-eğrisi (planlanan iş) 848'de biter. Rezerv ayrı bir satır olarak durur, hocanın slayt 18 örneğindeki gibi."}]);
+
+/* ================= DURAK 7: risk ================= */
+selects($('rs1'),{id:'rs1',choices:['Avoid','Transfer','Mitigate','Accept'],rows:[
+ {t:"R1: kayıtlar her gün kontrol edilir, bozulma aynı gün fark edilip script uyarlanır",a:'Mitigate',h:"Etkiyi küçültüyor (en fazla bir günlük kayıp): Mitigate. Excel'de de öyle."},
+ {t:"R2: olasılığı düşük (0,1); bir şey yapılmıyor ama olursa diye 16,2 saat rezerv ve elle kayıt planı hazır",a:'Accept',h:"Active acceptance: rezerv ayırarak kabul. Excel: “Accept (active: contingency reserve)”."},
+ {t:"Küçük örneklem: az değişken ve basit modeller kullanılır",a:'Mitigate',h:"Küçük örneklemin istatistiğe etkisini azaltıyor: Mitigate."},
+ {t:"(Varsayımsal) Kayıt işini sözleşmeyle dışarıdaki bir firmaya vermek; bozulursa firma düzeltir ve öder",a:'Transfer',h:"Riskin sonucu başkasına geçiyor: Transfer."},
+ {t:"(Varsayımsal) Projeyi en başta EPDK iznine hiç ihtiyaç duymayacak şekilde planlamak",a:'Avoid',h:"Planı değiştirip riskin kaynağını tamamen ortadan kaldırmak: Avoid."}]});
+
+calc($('rk1'),{id:'rk1',items:[
+ {t:"R2'nin etkisi: elle kayıt ana ilçede 84 gün × 2 sa = 168 (planda 60), komşu ilçede 84 sa (planda 30). Fazladan kaç kişi-saat?",a:162,w:"(168 − 60) + (84 − 30) = 108 + 54 = 162. Etki = plana göre <b>fazladan</b> saat.",h:"Her ilçe için: elle kayıt saati − plandaki saat. Sonra topla."},
+ {t:"Contingency reserve = R1 (0,4 × 8) + R2 (0,1 × 162) = ?",a:19.4,w:"3,2 + 16,2 = 19,4 kişi-saat. Cost baseline = 848 + 19,4 = 867,4.",h:"Her riskin EMV'si = olasılık × etki; sonra topla."},
+ {t:"Hocanın ölçeğiyle R2: olasılık 0,1, etki 0,40 (maliyet %10–20). Risk skoru?",a:0.04,w:"0,1 × 0,40 = 0,04 → Low (≤ 0,05). Ama etkisi High: düşük olasılık, yüksek etki.",h:"Score = probability × impact."}]});
+
+buckets($('rr1'),{id:'rr1',buckets:['Residual risk','Secondary risk','Contingency plan','Workaround'],items:[
+ {t:"Her gün kontrol etsek de bir günün kaydı yine kaçabilir",b:'0',h:"Mitigate'ten (günlük kontrol) sonra kalan risk: residual."},
+ {t:"R2 kabul edildi: 0,1 olasılıkla hâlâ duruyor",b:'0',h:"Kabul edilen riskler de residual risk sayılır."},
+ {t:"EPDK reddedince seçilen script yanıtı, “uygulama güncellenince script durur” riskini doğurdu",b:'1',h:"Yanıtın kendisinden doğan yeni risk: secondary."},
+ {t:"Elle kayda geçilirse ekip yorulur, rapor yazımı gecikebilir",b:'1',h:"Bir yanıtın (elle kayıt) doğurduğu yeni risk: secondary."},
+ {t:"Script onarılamazsa ekip nöbetleşe elle kayıt yapar (önceden yazılı)",b:'2',h:"Önceden hazırlanmış B planı: contingency plan."},
+ {t:"Kayıt geç başlarsa önce regresyon, random forest kısa, komşu örneklem en az 10",b:'2',h:"Scope statement'ta önceden yazılı: contingency plan."},
+ {t:"(Varsayımsal) Lab bilgisayarı bir gün beklenmedik şekilde kapandı; o an bir üye kaydı kendi bilgisayarından aldı",b:'3',h:"Planda olmayan, olay olunca bulunan çözüm: workaround."},
+ {t:"(Varsayımsal) Uygulama bir gün tamamen çöktü; ekip o gün kimsenin öngörmediği bir yolla veriyi kurtardı",b:'3',h:"Plansız, anlık yanıt: workaround."}],
+ explain:"Contingency planı önceden yazılır; workaround o an bulunur. Secondary risk yanıttan doğar; residual risk yanıttan sonra kalır."});
+
+mcq($('mc7'),[
+ {q:"EPDK'nın veri iznini reddetmesi en iyi hangisiyle anlatılır?",o:["Proje dışı kaynaklı (external) bir riskti; gerçekleşince bir sorun (issue) oldu ve kayıt yöntemi değişti","Mandatory bir bağımlılıktı, risk değildi","Ekibin tercihiyle (discretionary) oluşan bir gecikme","Bir fırsattı (opportunity)"],w:"Kaynağı proje dışı (devlet kurumu) olduğu için external. Gerçekleşen risk artık bir issue'dur; planlı yanıt (contingency) ya da plansız çözüm (workaround) gerekir."},
+ {q:"R1 için <b>trigger</b> (riskin olmak üzere olduğunu gösteren sinyal) hangisi olabilir?",o:["Günlük kontrolde bir günün kayıtlarının eksik ya da boş çıkması","Final raporun yazılmaya başlanması","Danışmanın formülü onaylaması","Haftalık toplantının yapılması"],w:"Trigger'lar Monitor and Control Risks'te izlenir. Günlük kontrolün amacı tam da bu sinyali aynı gün yakalamak."}]);
+
+/* ================= KARIŞIK TEST ================= */
+mcq($('mc8'),[
+ {q:"Kritik yolumuzda kaç aktivite var?",o:["20","19","48","8"],w:"19'u zincir hâlinde, artı 3.2.2'ye paralel 3.3.2: toplam 20 aktivite float 0.",x:{1:"3.3.2'yi unuttun: 3.2.2 ile aynı tarihlerde, o da float 0."}},
+ {q:"Proje 30 Ekim 2026'da başlıyor ve 160 iş günü sürüyor. Bu hangi belgede, hangi sütunlardan hesaplandı?",o:["Activity list'te (sheet 4) süreler ve predecessor'lardan ES/EF/LS/LF formülleriyle","Charter'daki özet bütçeden","CBS'teki kişi-saatlerden","Risk tablosundan"],w:"Süre + bağımlılık → CPM → proje süresi. Kişi-saat (efor) takvimi belirlemez."},
+ {q:"Excel modelimizde 5.3.2'yi (kritik) <b>3 gün</b> crash edersek proje kaçıncı günde biter?",o:["Gün 158: ilk 2 gün kazanılır, sonra float'ı 2 olan 1.2.2 (gün 158'de biter) sınırlar","Gün 157","Gün 160","Gün 155"],w:"Kritik yolu kısaltınca başka bir yol kritik olabilir. 1.2.2 gün 158'de bittiği için proje 158'den kısa olamaz. Ders: crashing'te kazanç azalır (diminishing returns), her adımda kritik yolu yeniden kontrol et.",x:{1:"Saf kritik yol hesabı 157 der, ama 1.2.2'nin EF'i 158: o artık en uzun yol."}},
+ {q:"Cost baseline'ımız kaç kişi-saat ve neyi içerir?",o:["867,4: 848 planlanan iş + 19,4 contingency reserve","848: yalnızca planlanan iş","19,4: yalnızca rezerv","932,8: EAC"],w:"Cost baseline = planned work (BAC 848) + contingency reserve (19,4)."},
+ {q:"Cost performance baseline'ı neden aylık değil haftalık kurduk?",o:["Aylık dağıtımda Mart–Nisan'daki analiz yoğunluğu yalnızca iki noktaydı; haftalıkta zirve (W22, 51 sa) görünüyor","Hoca aylığı yasakladığı için","Haftalık olunca toplam efor değişiyor","Rezervi haftalara dağıtmak için"],w:"Daha ince zaman dilimi, izleme (EVM) için daha çok kontrol noktası demek. Toplam aynı: 848."},
+ {q:"Sponsorumuz (danışman) hangisini yapmaz?",o:["Her aktiviteyi kendisi yapar ve günlük kayıtları alır","Charter'ı onaylar","Kapsam değişikliklerine karar verir","Teslimatların kabulüne karar verir"],w:"Sponsor yetki ve onay verir, projeyi destekler; işi ekip yapar."},
+ {q:"“3.2.1, 3.1.3'e external bağımlılıkla bağlı.” Bu okun ilişki türü (FS/SS/FF/SF) nedir?",o:["FS: bütün bağlarımız finish-to-start","SS","FF","SF"],w:"İlişki türü sıranın NASIL olduğunu (FS), bağımlılık türü NEDEN olduğunu (external) söyler. Aynı okta ikisi birden var."},
+ {q:"Scope statement'taki “non-significant results are accepted as findings” cümlesi hangi parçaya aittir?",o:["Product acceptance criteria","Out of scope","Constraints","Summary budget"],w:"Kabul kriteri: sonuç anlamsız çıksa bile doğru raporlanırsa teslimat kabul edilir. Başarı sonucun yönüne bağlı değil."},
+ {q:"R2 için hangi strateji seçildi ve neden?",o:["Accept (aktif): olasılık düşük (0,1); olursa 16,2 saatlik rezerv ve elle kayıt planı hazır","Avoid: risk tamamen kaldırıldı","Transfer: sigorta yapıldı","Mitigate: olasılık sıfırlandı"],w:"Active acceptance = rezerv (contingency reserve) ve yedek plan ayırarak kabul."},
+ {q:"WBS'imizdeki “3.2 Main recording (12 weeks)” için hangisi doğru?",o:["Bir work package: altında 3.2.1, 3.2.2, 3.2.3 aktiviteleri var ve eforu 100 kişi-saat","Bir milestone: süresi 0","Bir ana teslimat (1. seviye)","Bir activity: tek kişi yapar"],w:"2. seviye = work package. Eforu aktivitelerinin toplamı: 16 + 60 + 24 = 100."}]);
+</script>
+</body>
+</html>
