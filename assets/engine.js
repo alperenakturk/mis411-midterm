@@ -23,7 +23,7 @@ function mcq(el,list){list.forEach(it=>{const id='q'+(++qn);reg(id);
   shuffle(it.o.map((t,i)=>({t,i}))).forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML=o.t;
     b.onclick=()=>{if(done)return;
       if(o.i===0){b.classList.add('ok');done=true;why.className='why show ok';why.innerHTML='✅ Doğru. '+(it.w||'');win(id);opts.querySelectorAll('button').forEach(x=>x.disabled=true)}
-      else{b.classList.add('bad');b.disabled=true;why.className='why show bad';why.innerHTML='❌ '+((it.x&&it.x[o.i])||'Bu değil, tekrar dene.')}};
+      else{b.classList.add('bad');b.disabled=true;why.className='why show bad';why.innerHTML='❌ '+((it.x&&it.x[o.i])||'Bu değil, tekrar dene.');mistake(why,'Soru: '+txt(it.q)+'\nBenim cevabım: '+txt(o.t)+'\nDoğru cevap: '+txt(it.o[0]))}};
     opts.appendChild(b)});
   el.appendChild(d)})}
 
@@ -40,9 +40,9 @@ function buckets(el,cfg){reg(cfg.id);
     z.onclick=put;z.ondragover=e=>{e.preventDefault();z.classList.add('hover')};z.ondragleave=()=>z.classList.remove('hover');
     z.ondrop=e=>{e.preventDefault();z.classList.remove('hover');put()}});
   el.querySelector('.chk').onclick=()=>{const wrong=[];const left=pool.children.length;
-    el.querySelectorAll('.drop').forEach(z=>[...z.children].forEach(c=>{const ok=c.dataset.b===z.dataset.b;c.classList.toggle('ok',ok);c.classList.toggle('bad',!ok);if(!ok)wrong.push(c)}));
+    const bn=i=>txt(cfg.buckets[i]);const wl=[];el.querySelectorAll('.drop').forEach(z=>[...z.children].forEach(c=>{const ok=c.dataset.b===z.dataset.b;c.classList.toggle('ok',ok);c.classList.toggle('bad',!ok);if(!ok){wrong.push(c);wl.push('“'+c.textContent+'” kartını “'+bn(z.dataset.b)+'” kutusuna koydum; doğrusu “'+bn(c.dataset.b)+'”')}}));
     if(!wrong.length&&!left){msg.className='msg ok';msg.innerHTML='✅ Hepsi doğru! '+(cfg.explain||'');win(cfg.id)}
-    else{msg.className='msg bad';msg.innerHTML=(wrong.length?wrong.length+' kart yanlış kutuda':'')+(wrong.length&&left?', ':'')+(left?left+' kart yerleştirilmedi':'')+'.'+(wrong.length?'<ul>'+wrong.map(c=>'<li><b>'+c.textContent+'</b>: '+c._h+'</li>').join('')+'</ul>':'')}};
+    else{msg.className='msg bad';if(wl.length)mistake(msg,'Kutulara yerleştirme alıştırması (kutular: '+cfg.buckets.map((b,i)=>bn(i)).join(' / ')+')\n'+wl.join('\n'));msg.innerHTML=(wrong.length?wrong.length+' kart yanlış kutuda':'')+(wrong.length&&left?', ':'')+(left?left+' kart yerleştirilmedi':'')+'.'+(wrong.length?'<ul>'+wrong.map(c=>'<li><b>'+c.textContent+'</b>: '+c._h+'</li>').join('')+'</ul>':'')}};
   el.querySelector('.rst').onclick=()=>{chips.forEach(c=>{c.classList.remove('ok','bad','sel');pool.appendChild(c)});sel=null;msg.textContent=''}}
 
 /* ---------- sıralama ---------- */
@@ -55,14 +55,15 @@ function order(el,cfg){reg(cfg.id);
     li.append(mk('↑',()=>{if(k>0){[items[k-1],items[k]]=[items[k],items[k-1]];draw()}}),mk('↓',()=>{if(k<items.length-1){[items[k+1],items[k]]=[items[k],items[k+1]];draw()}}));ol.appendChild(li)})}
   draw();
   el.querySelector('.chk').onclick=()=>{let bad=0;[...ol.children].forEach((li,k)=>{const ok=items[k].i===k;li.classList.toggle('ok',ok);li.classList.toggle('bad',!ok);if(!ok)bad++});
-    if(!bad){msg.className='msg ok';msg.innerHTML='✅ Doğru sıra! '+(cfg.explain||'');win(cfg.id)}else{msg.className='msg bad';msg.textContent='❌ '+bad+' adım yanlış yerde. '+(cfg.hint||'')}}}
+    if(!bad){msg.className='msg ok';msg.innerHTML='✅ Doğru sıra! '+(cfg.explain||'');win(cfg.id)}else{msg.className='msg bad';msg.textContent='❌ '+bad+' adım yanlış yerde. '+(cfg.hint||'');mistake(msg,'Sıralama alıştırması\nBenim sıram: '+items.map((x,k)=>(k+1)+') '+txt(x.t)).join('  ')+'\nDoğru sıra: '+cfg.items.map((t,k)=>(k+1)+') '+txt(t)).join('  '))}}}
 
 /* ---------- açılır listeden eşleştirme ---------- */
 function selects(el,cfg){reg(cfg.id);const rows=shuffle(cfg.rows);
   el.innerHTML='<table class="t">'+rows.map((r,i)=>'<tr><td>'+r.t+'</td><td style="width:110px"><select data-i="'+i+'"><option value="">seç…</option>'+cfg.choices.map(c=>'<option>'+c+'</option>').join('')+'</select></td></tr>').join('')+'</table><div class="row"><button class="btn primary chk">Kontrol et</button></div><div class="msg"></div>';
   const msg=el.querySelector('.msg');
   el.querySelectorAll('select').forEach(s=>s.onchange=()=>s.classList.remove('ok','bad'));
-  el.querySelector('.chk').onclick=()=>{const wrong=[];let empty=0;el.querySelectorAll('select').forEach(s=>{const r=rows[s.dataset.i];if(!s.value){empty++;return}const ok=s.value===r.a;s.classList.toggle('ok',ok);s.classList.toggle('bad',!ok);if(!ok)wrong.push(r)});
+  el.querySelector('.chk').onclick=()=>{const wrong=[];let empty=0;el.querySelectorAll('select').forEach(s=>{const r=rows[s.dataset.i];if(!s.value){empty++;return}const ok=s.value===r.a;s.classList.toggle('ok',ok);s.classList.toggle('bad',!ok);if(!ok){wrong.push(r);r._c=s.value}});
+    if(wrong.length)mistake(msg,'Eşleştirme alıştırması (seçenekler: '+cfg.choices.join(', ')+')\n'+wrong.map(r=>'“'+txt(r.t)+'” için '+r._c+' seçtim; doğrusu '+r.a).join('\n'));
     if(!wrong.length&&!empty){msg.className='msg ok';msg.textContent='✅ Hepsi doğru!';win(cfg.id)}
     else{msg.className='msg bad';msg.innerHTML=(empty?empty+' satır boş. ':'')+(wrong.length?wrong.length+' yanlış:<ul>'+wrong.map(r=>'<li>'+r.h+'</li>').join('')+'</ul>':'')}}}
 
@@ -70,7 +71,7 @@ function selects(el,cfg){reg(cfg.id);const rows=shuffle(cfg.rows);
 function calc(el,cfg){cfg.items.forEach((it,k)=>{const id=cfg.id+'_'+k;reg(id);const d=document.createElement('div');d.className='calc';
   d.innerHTML='<div class="t">'+it.t+'</div><input type="number"><button class="btn primary">Kontrol</button><div class="msg"></div>';
   const inp=d.querySelector('input'),m=d.querySelector('.msg');
-  const go=()=>{if(inp.value!==''&&Number(inp.value)===it.a){inp.className='ok';m.className='msg ok';m.innerHTML='✅ '+it.w;win(id)}else{inp.className='bad';m.className='msg bad';m.innerHTML='❌ Tekrar dene. İpucu: '+it.h}};
+  const go=()=>{if(inp.value!==''&&Number(inp.value)===it.a){inp.className='ok';m.className='msg ok';m.innerHTML='✅ '+it.w;win(id)}else{inp.className='bad';m.className='msg bad';m.innerHTML='❌ Tekrar dene. İpucu: '+it.h;mistake(m,'Hesap sorusu: '+txt(it.t)+'\nBenim cevabım: '+(inp.value===''?'(boş)':inp.value)+'\nDoğru cevap: '+it.a)}};
   d.querySelector('button').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};el.appendChild(d)})}
 
 /* ---------- diyagram kurma ---------- */
@@ -99,7 +100,7 @@ function diagram(el,cfg){reg(cfg.id);const W=cfg.nw||80,H=44;
   el.querySelector('.chk').onclick=()=>{marks={};user.forEach(k=>marks[k]=sol.includes(k)?'ok':'bad');edges();
     const extra=user.filter(k=>!sol.includes(k)).length,miss=sol.filter(k=>!user.includes(k)).length;
     if(!extra&&!miss){msg.className='msg ok';msg.innerHTML='✅ Diyagram doğru! '+(cfg.explain||'');win(cfg.id)}
-    else{msg.className='msg bad';msg.innerHTML='❌ '+(extra?extra+' ok fazla/yanlış (kesikli kırmızı). ':'')+(miss?miss+' ok eksik. ':'')+'Yeşiller doğru. Yanlış oku silmek için aynı iki kutuya sırayla yeniden tıkla.'}};
+    else{const ar=k=>k.split('>').map(x=>N[x].label||x).join(' → ');mistake(msg,'Tablodan network diagram çizme alıştırması\nYanlış çizdiğim oklar: '+(user.filter(k=>!sol.includes(k)).map(ar).join(', ')||'yok')+'\nEksik bıraktığım oklar: '+(sol.filter(k=>!user.includes(k)).map(ar).join(', ')||'yok')+'\nDoğru oklar: '+sol.map(ar).join(', '));msg.className='msg bad';msg.innerHTML='❌ '+(extra?extra+' ok fazla/yanlış (kesikli kırmızı). ':'')+(miss?miss+' ok eksik. ':'')+'Yeşiller doğru. Yanlış oku silmek için aynı iki kutuya sırayla yeniden tıkla.'}};
   el.querySelector('.und').onclick=()=>{user.pop();marks={};edges();msg.textContent=''};
   el.querySelector('.rst').onclick=()=>{user=[];marks={};edges();msg.textContent=''};
   el.querySelector('.sol').onclick=()=>{user=sol.slice();marks={};sol.forEach(k=>marks[k]='ok');edges();msg.className='msg';msg.innerHTML='Çözüm gösterildi. “Temizle” deyip kendin bir daha çizersen puanı alırsın. '+(cfg.explain||'')}}
@@ -114,3 +115,33 @@ function wasNote(id,el){if(!el||!solved.has(id)||!SAVED.has(id))return;const n=d
 {const _c=calc;calc=function(el,cfg){const before=el.querySelectorAll(':scope > .calc').length;_c(el,cfg);const cs=el.querySelectorAll(':scope > .calc');cfg.items.forEach((it,k)=>wasNote(cfg.id+'_'+k,cs[before+k]))}}
 (function(){const pr=document.querySelector('.prog');if(!pr)return;const b=document.createElement('button');b.className='reset';b.textContent='Sıfırla';b.title='Bu dersteki ilerlemeni sil';
   b.onclick=()=>{if(confirm('Bu dersteki ilerlemen silinsin mi?')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};pr.appendChild(b)})();
+
+/* ---------- hata defteri: yanlışlar kaydedilir, bölüm sonunda AI'a sorulacak metin olur ---------- */
+function txt(h){const d=document.createElement('div');d.innerHTML=String(h);return d.textContent.replace(/\s+/g,' ').trim()}
+const HKEY='mis411:hata:'+PAGE;
+function loadH(){try{return JSON.parse(localStorage.getItem(HKEY)||'[]')}catch(e){return[]}}
+function saveH(a){try{localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
+function ctxOf(el){const sec=el.closest('section'),card=el.closest('.card'),h3=card&&card.querySelector('h3'),h2=sec&&sec.querySelector('h2');
+  return{sec:sec?sec.id:'',secT:h2?txt(h2.innerHTML):'',ex:h3?txt(h3.innerHTML):''}}
+/* Sayfa içi özel alıştırmalar da kullanabilir: mistake(yanındaki öğe, 'açıklama metni') */
+function mistake(anchor,body){if(!anchor)return;let b=anchor._sv;
+  if(!b){b=document.createElement('button');b.className='savebtn';anchor.after(b);anchor._sv=b}
+  b.textContent='📌 Hatanı kaydet';b.disabled=false;
+  b.onclick=()=>{const c=ctxOf(anchor);const a=loadH();a.push({sec:c.sec,secT:c.secT,ex:c.ex,body,t:Date.now()});saveH(a);b.textContent='✓ Hata defterine kaydedildi (bölümün en altında)';b.disabled=true;renderNotes(c.sec)}}
+function promptFor(list,secT){return 'MIS411 IT Project Management (PMBOK tabanlı, hoca Ebru Dilan) midterm sınavına çalışıyorum. Çalışma sitesinde aşağıdaki hataları yaptım. Her biri için:\n'+
+  '1) Doğru cevabın neden doğru, benim cevabımın neden yanlış olduğunu basit Türkçeyle açıkla (teknik terimlerin İngilizcesini parantezde yaz).\n2) Aklımda kalması için kısa bir ipucu ver.\n3) Bana benzer 1 yeni soru sor, cevabımı bekle.\n\n'+
+  'Ders: '+txt(document.title.replace('MIS411 · ',''))+'\nBölüm: '+secT+'\n\n'+list.map((x,k)=>(k+1)+') '+(x.ex?'['+x.ex+'] ':'')+x.body).join('\n\n')}
+function renderNotes(secId){const box=document.querySelector('.notes[data-sec="'+secId+'"]');if(!box)return;
+  const all=loadH(),list=all.map((x,i)=>Object.assign({i},x)).filter(x=>x.sec===secId);
+  if(!list.length){box.innerHTML='<h4>📒 Bu bölümün hata defteri</h4><p class="nmuted">Henüz kayıt yok. Bir yanlış yaptığında yanında çıkan <b>📌 Hatanı kaydet</b> düğmesine bas; kayıt buraya gelir. Sonra hepsini tek tıkla kopyalayıp istediğin AI\'a yapıştırarak açıklatabilirsin.</p>';return}
+  const secT=list[0].secT;
+  box.innerHTML='<h4>📒 Bu bölümün hata defteri ('+list.length+')</h4><ol class="nlist">'+list.map(x=>'<li><pre>'+x.body.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre><button class="ndel" data-i="'+x.i+'" title="Bu kaydı sil">✕</button></li>').join('')+'</ol>'+
+   '<p class="nmuted">👇 Bu metni kopyalayıp istediğin AI\'a (ChatGPT, Claude, Gemini…) yapıştır; hatalarını açıklasın ve sana benzer soru sorsun.</p><textarea readonly rows="8"></textarea>'+
+   '<div class="row"><button class="btn primary ncopy">📋 AI\'a sormak için kopyala</button><button class="btn nclear">Bu bölümün kayıtlarını sil</button><span class="ncopied"></span></div>';
+  const ta=box.querySelector('textarea');ta.value=promptFor(list,secT);
+  box.querySelector('.ncopy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){ta.select();try{ok=document.execCommand('copy')}catch(e2){}}box.querySelector('.ncopied').textContent=ok?'✓ Kopyalandı':'Metni seçip elle kopyala'};
+  box.querySelectorAll('.ndel').forEach(b=>b.onclick=()=>{const a=loadH();a.splice(+b.dataset.i,1);saveH(a);renderNotes(secId)});
+  box.querySelector('.nclear').onclick=()=>{if(confirm('Bu bölümdeki kayıtlı hatalar silinsin mi?')){saveH(loadH().filter(x=>x.sec!==secId));renderNotes(secId)}}}
+(function(){document.querySelectorAll('main > section').forEach(sec=>{if(!sec.id||!sec.querySelector('.card.ex'))return;
+  const box=document.createElement('div');box.className='notes';box.dataset.sec=sec.id;const pg=sec.querySelector(':scope > .pager');
+  if(pg)sec.insertBefore(box,pg);else sec.appendChild(box);renderNotes(sec.id)})})();
