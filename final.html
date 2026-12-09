@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIS411 · Final testi (karışık)</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.rules li{margin:4px 0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sec-h a{font-size:13px;color:var(--accent);text-decoration:none}
+.case{background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0 4px;font-size:15px}
+.case table{border-collapse:collapse;font-size:14px;margin-top:6px}
+.case td,.case th{border:1px solid var(--line);padding:4px 10px;text-align:center;background:#fff}
+#result table{width:100%}
+#result .bar2{height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:120px}
+#result .bar2 i{display:block;height:100%}
+.big{font-size:30px;font-weight:700;margin:4px 0}
+</style>
+</head>
+<body data-page="final">
+<header class="top"><div class="in">
+  <h1><a class="home" href="index.html">← Ana sayfa</a>Final testi: hepsi karışık</h1>
+  <nav><a href="#s0">Başla</a><a href="#fa">A Giriş</a><a href="#fb">B Scope</a><a href="#fc">C Time</a><a href="#fd">D Cost</a><a href="#fe">E Risk</a><a href="#ff">F Proje</a><a href="#res">Sonuç</a></nav>
+  <div class="prog"><div class="bar"><i id="pb"></i></div><span id="pn">0 / 0</span></div>
+</div></header>
+
+<main>
+<section id="s0">
+  <div class="card lesson intro">
+    <div class="kicker">Son prova 🎯</div>
+    <h2>Sınav gibi çöz</h2>
+    <p>Altı dersin hepsinden sorular burada: önce sözel konular, sonra hesaplar. Hocanın dediği gibi ezber değil, <b>kavramı kullanabilmek</b> ölçülüyor.</p>
+    <ul class="rules">
+      <li>⏱️ Önerilen süre: <b>40 dakika</b>. Bir soruda takılırsan atla, sonra dön.</li>
+      <li>🧠 Önce kendin düşün, sonra şıkka bas. Yanlış yaparsan açıklamayı oku, doğruyu bul.</li>
+      <li>🧮 Hesap sorularında kâğıt kalem kullan, sınavda da öyle olacak.</li>
+      <li>📊 En sonda <b>“Sonucu göster”</b>e bas: her bölüm için ilk denemede kaç doğru yaptığını ve hangi derse dönmen gerektiğini görürsün.</li>
+    </ul>
+    <div class="tip">💡 Daha önce çözdüğün sorular “✓ daha önce çözdün” diye işaretli gelir. Sınav provası için en üstteki <b>Sıfırla</b> ile baştan başla.</div>
+  </div>
+</section>
+
+<section id="fa">
+  <div class="sec-h"><div><div class="kicker">Bölüm A</div><h2>Giriş: proje yönetiminin temelleri</h2></div><a href="ders6.html">↺ 6. derse dön</a></div>
+  <div class="card ex"><div id="qa"></div></div>
+</section>
+
+<section id="fb">
+  <div class="sec-h"><div><div class="kicker">Bölüm B</div><h2>Integration ve Scope</h2></div><a href="ders5.html">↺ 5. derse dön</a></div>
+  <div class="card ex"><div id="qb"></div></div>
+</section>
+
+<section id="fc">
+  <div class="sec-h"><div><div class="kicker">Bölüm C</div><h2>Time: network diagram ve CPM</h2></div><a href="ders1.html">↺ 1. ders</a> <a href="ders2.html">↺ 2. ders</a></div>
+  <div class="card ex"><div id="qc"></div></div>
+  <div class="card ex"><span class="tag">Hesap</span><h3>Mini CPM</h3>
+    <div class="case">Gün sayımı hocanın kuralıyla: START = 0, bir işin ES'i predecessor'ının EF'ine eşit. Bütün ilişkiler FS.
+      <table><tr><th>Activity</th><th>Süre</th><th>Predecessor</th></tr>
+      <tr><td>A</td><td>3</td><td>Start</td></tr><tr><td>B</td><td>4</td><td>Start</td></tr><tr><td>C</td><td>5</td><td>A</td></tr><tr><td>D</td><td>2</td><td>A, B</td></tr><tr><td>E</td><td>3</td><td>C, D</td></tr></table></div>
+    <div id="cc"></div><div id="qc2"></div>
+  </div>
+</section>
+
+<section id="fd">
+  <div class="sec-h"><div><div class="kicker">Bölüm D</div><h2>Cost Management ve earned value</h2></div><a href="ders3.html">↺ 3. derse dön</a></div>
+  <div class="card ex"><div id="qd"></div></div>
+  <div class="card ex"><span class="tag">Hesap</span><h3>Earned value durumu</h3>
+    <div class="case">Bir projenin toplam bütçesi <b>BAC = 10.000 $</b>. Bugün itibarıyla: <b>PV = 5.000 $</b>, <b>EV = 4.000 $</b>, <b>AC = 5.000 $</b>. (Formüller hocanın slaytındaki gibi.)</div>
+    <div id="cd"></div><div id="qd2"></div>
+  </div>
+</section>
+
+<section id="fe">
+  <div class="sec-h"><div><div class="kicker">Bölüm E</div><h2>Risk Management ve EMV</h2></div><a href="ders4.html">↺ 4. derse dön</a></div>
+  <div class="card ex"><div id="qe"></div></div>
+  <div class="card ex"><span class="tag">Hesap</span><h3>EMV ve risk skoru</h3><div id="ce"></div></div>
+</section>
+
+<section id="ff">
+  <div class="sec-h"><div><div class="kicker">Bölüm F</div><h2>Kendi projemizle bağlantı</h2></div><a href="index.html">↺ Ana sayfa</a></div>
+  <div class="card ex"><div id="qf"></div></div>
+</section>
+
+<section id="res">
+  <div class="card lesson">
+    <h2 style="margin-top:0">📊 Sonuç</h2>
+    <p>Bitirdiğinde bas. Yalnızca <b>bu oturumda</b> cevapladıkların sayılır; “ilk denemede doğru” = hiç yanlış şık seçmeden bulduğun.</p>
+    <button class="btn primary" id="showres">Sonucu göster</button>
+    <div id="result" style="margin-top:14px"></div>
+  </div>
+  <div class="pager"><a href="ders6.html"><small>←</small>6. ders</a><a class="next" href="index.html"><small>→</small>Ana sayfa</a></div>
+</section>
+</main>
+
+<script src="assets/engine.js"></script>
+<script>
+const SECS=[
+ {id:'fa',t:'A · Giriş',link:'ders6.html',els:['qa']},
+ {id:'fb',t:'B · Integration ve Scope',link:'ders5.html',els:['qb']},
+ {id:'fc',t:'C · Time ve CPM',link:'ders2.html',els:['qc','cc','qc2']},
+ {id:'fd',t:'D · Cost ve EVM',link:'ders3.html',els:['qd','cd','qd2']},
+ {id:'fe',t:'E · Risk ve EMV',link:'ders4.html',els:['qe','ce']},
+ {id:'ff',t:'F · Proje',link:'index.html',els:['qf']}];
+
+mcq($('qa'),[
+ {q:'Hangisi bir <b>proje</b>dir?',o:['Bir bankanın yeni mobil bankacılık uygulamasını geliştirmesi','Bankanın her gün kredi başvurularını değerlendirmesi','Fabrikada her gün aynı ürünün üretilmesi','Muhasebenin her ay bordro hazırlaması'],w:'Proje geçici (temporary) ve benzersizdir (unique). Diğerleri sürekli ve tekrarlayan işler, yani operations.'},
+ {q:'Projeyi operasyondan ayıran iki temel özellik nedir?',o:['Geçici (temporary) ve benzersiz (unique) olması','Büyük bütçeli ve uzun olması','Çok kişiyle yapılması','Riskli olması'],w:'Belli bir başı ve sonu var, ortaya benzersiz bir ürün ya da hizmet çıkıyor.'},
+ {q:'Proje yöneticisinin (PM) yetkisinin <b>en yüksek</b> olduğu organizasyon yapısı hangisidir?',o:['Projectized','Functional','Weak matrix','Balanced matrix'],w:'Projectized yapıda ekip doğrudan PM\'e bağlıdır, bütçeyi de PM kontrol eder.',x:{1:'Functional yapıda PM\'in yetkisi yok denecek kadar azdır; söz functional manager\'dadır.'}},
+ {q:'<b>Weak matrix</b> yapıda proje bütçesini genelde kim kontrol eder?',o:['Functional manager','Project manager','PMO','Müşteri'],w:'Weak matrix\'te güç hâlâ fonksiyonel yöneticidedir; PM daha çok koordinatör gibidir.'},
+ {q:'Birbiriyle ilişkili projelerin, tek tek yönetilseydi elde edilemeyecek fayda için birlikte yönetilmesine ne denir?',o:['Program','Portfolio','Subproject','Operation'],w:'Portfolio ise stratejik hedefe hizmet eden, birbiriyle ilişkili olmak zorunda olmayan proje ve programların toplamıdır.'},
+ {q:'Şirketin geçmiş proje şablonları, prosedürleri ve “lessons learned” kayıtları neyin örneğidir?',o:['OPA (organizational process assets)','EEF (enterprise environmental factors)','Scope baseline','Project charter'],w:'OPA şirketin kendi birikimidir. EEF ise projenin içinde çalıştığı çevre koşullarıdır: yasalar, piyasa, kültür gibi.'},
+ {q:'Ülkedeki yasal düzenlemeler ve piyasa koşulları neyin örneğidir?',o:['EEF (enterprise environmental factors)','OPA (organizational process assets)','Assumption','Work package'],w:'Projenin kontrol edemediği çevre koşulları EEF\'tir.'},
+ {q:'Proje boyunca sürekli çalışan, gerçekleşeni planla karşılaştırıp gerekirse düzeltme isteyen süreç grubu hangisidir?',o:['Monitoring & Controlling','Initiating','Executing','Closing'],w:'Hoca: “control means measure against the plan”.'}]);
+
+mcq($('qb'),[
+ {q:'Project charter\'ı kim <b>yayınlar</b> (issue)?',o:['Sponsor','Project manager','Proje ekibi','PMO'],w:'Charter\'ı PM hazırlar (created by the PM), sponsor yayınlar (issued by the sponsor).',x:{1:'PM charter\'ı hazırlar ama resmi olarak yayınlayan sponsordur.'}},
+ {q:'Project charter\'ın temel işlevi nedir?',o:['Projeyi resmi olarak başlatır (authorize) ve PM\'e para ile kaynak kullanma yetkisi verir','Bütün aktivitelerin tarihlerini verir','Ayrıntılı WBS\'i içerir','Risk register\'ın yerini tutar'],w:'Charter yüksek seviyeli bir belgedir: amaç, ölçülebilir hedefler, özet bütçe, özet milestone\'lar, yüksek seviyeli riskler, atanan PM ve yetkisi.'},
+ {q:'Scope baseline hangilerinden oluşur?',o:['Scope statement + WBS + WBS dictionary','Charter + WBS','WBS + schedule','Scope statement + bütçe'],w:'Baseline = onaylanmış plan + onaylanmış değişiklikler. Değişiklikler ancak resmi yolla yapılır.'},
+ {q:'Ekip, müşterinin istemediği ekstra bir özelliği “güzel olur” diyerek ürüne ekliyor. Bu nedir?',o:['Gold plating: hocaya göre yasak','İyi bir müşteri yönetimi','Fast tracking','Progressive elaboration'],w:'Scope management: “all the work and only the work”. Fazlası da kapsam dışıdır.'},
+ {q:'Product scope ile project scope arasındaki fark nedir?',o:['Product scope ürünün özellikleri (gereksinimleri), project scope o ürünü ortaya çıkarmak için yapılacak iştir','Project scope ürünün özellikleridir, product scope yapılacak iştir','İkisi aynı şeydir','Product scope yalnızca bütçeyi kapsar'],w:'Hocanın araç örneği: azami hız ve yakıt tüketimi product scope; tasarım, prototip ve testler project scope. Product scope gereksinimlere göre, project scope PM plana göre ölçülür.'},
+ {q:'WBS\'te decomposition hangi seviyeye kadar sürer?',o:['Work package seviyesine','Activity seviyesine','Milestone seviyesine','Bütçe kalemlerine'],w:'WBS teslimata dayalı (deliverable-oriented) bir hiyerarşidir. İş paketlerini aktivitelere bölmek Time Management\'ta (Define Activities) yapılır.'},
+ {q:'Project management plan için hangisi doğrudur?',o:['Bütün alt planları ve baseline\'ları birleştirir ve aşamalı olarak geliştirilir (progressively elaborated)','Yalnızca proje takviminden oluşur','Bir kere yazılır, sonra hiç değişmez','Sadece sponsor için hazırlanır'],w:'Hoca: PM plan bir takvim değil, “a series of plans and baselines”.'},
+ {q:'“Proje en geç 10 Haziran\'da bitmeli.” Bu ifade nedir?',o:['Constraint (zaman kısıtı)','Assumption (varsayım)','Risk','Milestone'],w:'Kısıt (constraint) projeyi sınırlar. Varsayım (assumption) ise doğru kabul edilen ama emin olunmayan şeydir, örneğin “veriye erişim olacak”.'}]);
+
+mcq($('qc'),[
+ {q:'Network diagram hangi sürecin çıktısıdır?',o:['Sequence Activities','Define Activities','Develop Schedule','Estimate Activity Durations'],w:'Network diagram takvim değildir; üzerinde tarih yoktur.'},
+ {q:'“Testing bitmeden documentation bitemez.” Bu hangi ilişkidir?',o:['FF (finish-to-finish)','FS (finish-to-start)','SS (start-to-start)','SF (start-to-finish)'],w:'Bağ iki işin bitişleri arasında.'},
+ {q:'Fast tracking hangi bağımlılık türünde yapılabilir?',o:['Discretionary (soft logic)','Mandatory (hard logic)','External','Hiçbirinde'],w:'Yalnızca tercihe bağlı sıralar paralele alınabilir.'},
+ {q:'Critical path için hangisi doğrudur?',o:['En uzun yoldur, float\'ı 0\'dır ve projenin en kısa bitiş süresini belirler','En kısa yoldur','En çok kaynak kullanan yoldur','Bir projede yalnızca bir tane olabilir'],w:'Birden fazla critical path olabilir. Bu durumda takvim riski artar.'},
+ {q:'Crashing için hangisi doğrudur?',o:['Kritik aktiviteye kaynak ekleyerek süreyi kısaltmaktır; neredeyse her zaman maliyeti artırır','İki işi paralel yapmaktır','Kapsamı küçültmektir','Kaynakları dengelemek için projeyi uzatmaktır'],w:'Kaynak eklemek süreyi doğrusal olarak kısaltmaz (diminishing returns).',x:{1:'Bu fast tracking. Riski ve yeniden iş (rework) ihtimalini artırır.',3:'Bu resource leveling. Projeyi uzatabilir.'}},
+ {q:'Beton döküldükten sonra 2 gün kuruması bekleniyor. Bu nasıl gösterilir?',o:['FS + 2 (lag)','FS − 2 (lead)','SS − 2','FF − 2'],w:'Bekleme süresi lag\'dir, successor\'ın başlangıcına eklenir.'}]);
+
+calc($('cc'),{id:'fcpm',items:[
+ {t:'Projenin süresi kaç gün?',a:11,w:'İleri geçiş: A 0–3, B 0–4, C 3–8, D 4–6 (max(3,4)=4), E 8–11 (max(8,6)=8). Süre 11.',h:'Her işin ES\'i, predecessor\'larının EF\'lerinin en büyüğüdür.'},
+ {t:'D\'nin ES\'i (en erken başlangıç) kaç?',a:4,w:'D\'nin predecessor\'ları A (EF 3) ve B (EF 4). En büyüğü 4.',h:'İleri geçişte en büyüğü al.'},
+ {t:'D\'nin LS\'i (en geç başlangıç) kaç?',a:6,w:'E\'nin LS\'i 8 olduğu için D\'nin LF\'i 8, LS = 8 − 2 = 6.',h:'Geri geçiş: LF = successor\'ların LS\'lerinin en küçüğü, LS = LF − süre.'},
+ {t:'B\'nin total float\'ı kaç?',a:2,w:'B: ES 0, LS 2 (LF = D\'nin LS\'i 6, 6 − 4 = 2). Float = LS − ES = 2.',h:'Float = LS − ES ya da LF − EF.'}]});
+mcq($('qc2'),[
+ {q:'Bu projenin critical path\'i hangisidir?',o:['A – C – E','B – D – E','A – D – E','A – C – D – E'],w:'A–C–E = 3 + 5 + 3 = 11 gün, float 0. B–D–E = 9 ve A–D–E = 8 gün olduğu için float\'ları var.'}]);
+
+mcq($('qd'),[
+ {q:'Hocanın felsefesine göre ayrıntılı planlamada sıra nasıldır?',o:['Önce scope, sonra schedule, en son budget','Önce budget, sonra scope','Önce schedule, sonra scope','Hepsi aynı anda'],w:'Maliyet aktivitelere ve kaynaklara bağlanır, aşağıdan yukarıya (bottom-up) kurulur.'},
+ {q:'Proje başında, çok az bilgiyle yapılan ve gerçekleşenden ±%50 sapabilen tahmin hangisidir?',o:['ROM (rough order of magnitude)','Definitive estimate','Bottom-up estimate','Three-point estimate'],w:'ROM initiation\'da yapılır. Bilgi arttıkça tahmin daralır, örneğin definitive tahmin ±%10.'},
+ {q:'Daha önce yapılmış benzer bir projenin gerçek maliyetini temel alan tahmin yöntemi hangisidir?',o:['Analogous (top-down) estimating','Bottom-up estimating','Three-point estimating','Reserve analysis'],w:'Hızlı ve ucuzdur ama daha az doğrudur. Bilgi azken, özellikle başlangıçta kullanılır.'},
+ {q:'EV (earned value) nedir?',o:['Yapılan işin bütçelenmiş değeri (BCWP)','Harcanan gerçek para (ACWP)','Bugüne kadar planlanan işin bütçesi (BCWS)','Toplam bütçe (BAC)'],w:'PV = BCWS (planlanan), EV = BCWP (yapılan işin bütçe değeri), AC = ACWP (gerçek harcama).'},
+ {q:'SPI = 1,2 ve CPI = 0,9 ne anlama gelir?',o:['Takvimin önündeyiz ama bütçeyi aşıyoruz','Takvimin gerisindeyiz ama bütçenin altındayız','Hem takvim hem bütçe iyi','Hem takvim hem bütçe kötü'],w:'Endeks 1\'den büyükse iyi, küçükse kötü. SPI takvimi, CPI maliyeti ölçer.'}]);
+calc($('cd'),{id:'fevm',items:[
+ {t:'SV (schedule variance) kaç $?',a:-1000,w:'SV = EV − PV = 4.000 − 5.000 = −1.000. Eksi: takvimin gerisindeyiz.',h:'SV = EV − PV'},
+ {t:'CPI (cost performance index) kaç?',a:0.8,w:'CPI = EV / AC = 4.000 / 5.000 = 0,8. Harcanan her 1 $ için 0,80 $\'lık iş yapılmış.',h:'CPI = EV / AC (ondalık yaz, örn. 0.8)'},
+ {t:'Sorun devam edecekse (typical) EAC kaç $?',a:12500,w:'EAC = BAC / CPI = 10.000 / 0,8 = 12.500.',h:'“Problem is going on”: EAC = BAC / CPI'},
+ {t:'Sorun bitti sayılırsa (atypical) EAC kaç $?',a:11000,w:'EAC = (BAC + AC) − EV = (10.000 + 5.000) − 4.000 = 11.000.',h:'“Problem is over”: EAC = (BAC + AC) − EV'},
+ {t:'Typical EAC\'ye göre ETC (bitirmek için daha ne kadar lazım) kaç $?',a:7500,w:'ETC = EAC − AC = 12.500 − 5.000 = 7.500.',h:'ETC = EAC − AC'}]});
+mcq($('qd2'),[
+ {q:'Bu projenin durumu nedir?',o:['Takvimin gerisinde ve bütçeyi aşmış','Takvimin önünde ve bütçenin altında','Takvimde ama bütçeyi aşmış','Her şey plana uygun'],w:'SV < 0 ve SPI = 0,8 < 1 → geride. CV = −1.000 ve CPI = 0,8 < 1 → bütçe aşılmış.'}]);
+
+mcq($('qe'),[
+ {q:'Bir riskin projeye etkisini başkasına devretmek, örneğin sigorta yaptırmak, hangi stratejidir?',o:['Transfer','Avoid','Mitigate','Accept'],w:'Risk ortadan kalkmaz, sorumluluğu ve parasal etkisi başka bir tarafa geçer.'},
+ {q:'Riskli bir özelliği projeden tamamen çıkararak riskin olasılığını sıfıra indirmek hangi stratejidir?',o:['Avoid','Mitigate','Transfer','Exploit'],w:'Avoid planı değiştirerek tehdidi ortadan kaldırır.'},
+ {q:'Bir fırsatın kesin gerçekleşmesini sağlamak için adım atmak hangi stratejidir?',o:['Exploit','Enhance','Share','Mitigate'],w:'Fırsatlar için: exploit (kesinleştir), enhance (olasılığı veya etkiyi artır), share (ortakla paylaş), accept.'},
+ {q:'Contingency response ile workaround arasındaki fark nedir?',o:['Contingency önceden planlanır; workaround beklenmedik bir olay için sonradan bulunan plansız çözümdür','İkisi aynı şeydir','Workaround önceden planlanır','Contingency yalnızca fırsatlar içindir'],w:'Hoca: “contingency responses are developed in advance, workarounds are unplanned responses”.'},
+ {q:'Yangın riskine karşı sigorta yaptırmak için gereken para, nakit sıkıntısı olan bir dönemde yeni bir finansal risk yaratıyor. Bu yeni risk nedir?',o:['Secondary risk','Residual risk','Known-known','Workaround'],w:'Secondary risk, seçilen yanıtın kendisinin yarattığı yeni risktir. Residual risk ise yanıttan sonra geriye kalan risktir.'},
+ {q:'Qualitative risk analysis\'in amacı nedir?',o:['Riskleri olasılık ve etkiye göre hızlıca sıralayıp önceliklendirmek','Her riskin parasal değerini (EMV) hesaplamak','Riskleri ilk kez tespit etmek','Yanıt stratejisi seçmek'],w:'Sıralama: Identify → Qualitative (önceliklendir) → Quantitative (sayıyla ölç) → Plan Responses.'},
+ {q:'Risk register için hangisi doğrudur?',o:['Tüm risklerin, nedenlerinin, kategorilerinin ve yanıtlarının tutulduğu, proje boyunca güncellenen tek belgedir','Yalnızca proje başında bir kez yazılır','Yalnızca yüksek riskleri içerir','Bütçe belgesinin bir parçasıdır'],w:'Identify Risks ile oluşturulur, sonraki bütün risk süreçlerinde güncellenir.'}]);
+calc($('ce'),{id:'femv',items:[
+ {t:'Bir riskin olasılığı %30, gerçekleşirse kaybı 40.000 $. EMV kaç $?',a:12000,w:'EMV = olasılık × amount at stake = 0,3 × 40.000 = 12.000.',h:'EMV = probability × amount at stake'},
+ {t:'Bir iş paketinde iki risk var: %25 olasılıkla 100.000 $ ve %40 olasılıkla 10.000 $. Toplam EMV kaç $?',a:29000,w:'0,25 × 100.000 + 0,40 × 10.000 = 25.000 + 4.000 = 29.000.',h:'Her riskin EMV\'sini ayrı hesapla, sonra topla.'},
+ {t:'Olasılık 0,3, etki 0,4. Risk skoru kaç? (ondalık yaz)',a:0.12,w:'0,3 × 0,4 = 0,12. Hocanın eşiklerine göre Medium (0,06–0,17).',h:'Skor = olasılık × etki'}]});
+
+mcq($('qf'),[
+ {q:'Team 9 projesinde maliyet neyle planlandı?',o:['Kişi-saatle: 848 saat iş + 19,4 saat contingency reserve = 867,4 saat cost baseline','Türk lirasıyla, aylık','Sadece toplam bütçeyle, aktivitelere bölünmeden','Dolarla, risk rezervi olmadan'],w:'Para gerektiren bir kalem olmadığı için maliyet zamanla planlandı, aktivitelerden yukarıya toplandı (bottom-up, cost aggregation) ve haftalara dağıtıldı.'},
+ {q:'Projemizde EPDK\'nın veri izni cevabına bağlı olan sıra hangi bağımlılık türüdür?',o:['External','Mandatory','Discretionary','Lead'],w:'Cevabı veren proje dışındaki bir kurum. İzin çıkmayınca elle kayda geçme planı, bir contingency plan örneğidir.'},
+ {q:'Projemizdeki 19,4 kişi-saatlik rezerv nasıl bulundu?',o:['Her riskin olasılığı × etkisi (EMV mantığı) hesaplanıp toplandı','Toplamın %10\'u eklendi','Danışman bir sayı verdi','Kritik yoldaki aktivitelerin süresi toplandı'],w:'R1: 0,4 × 8 = 3,2 ve R2: 0,1 × 162 = 16,2. Toplam 19,4. Para yerine saatle yapılmış bir EMV hesabı.'}]);
+
+/* ---------- sonuç: ilk denemede doğru sayısı ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('.calc button');if(b)setTimeout(()=>{const i=b.parentElement.querySelector('input');if(i.classList.contains('bad'))b.parentElement.dataset.miss='1'},0)},true);
+document.addEventListener('keydown',e=>{const i=e.target.closest&&e.target.closest('.calc input');if(i&&e.key==='Enter')setTimeout(()=>{if(i.classList.contains('bad'))i.parentElement.dataset.miss='1'},0)},true);
+function stat(sec){let tot=0,ans=0,first=0;sec.els.forEach(id=>{const el=$(id);
+  el.querySelectorAll('.q').forEach(q=>{tot++;if(q.querySelector('.opt.ok')){ans++;if(!q.querySelector('.opt.bad'))first++}});
+  el.querySelectorAll('.calc').forEach(c=>{tot++;if(c.querySelector('input.ok')){ans++;if(!c.dataset.miss)first++}})});return{tot,ans,first}}
+$('showres').onclick=()=>{let T=0,A=0,F=0;const rows=SECS.map(s=>{const r=stat(s);T+=r.tot;A+=r.ans;F+=r.first;const p=r.tot?Math.round(100*r.first/r.tot):0;
+    const col=p>=80?'var(--ok)':p>=50?'#e0a800':'var(--bad)';
+    return '<tr><td><b>'+s.t+'</b></td><td>'+r.first+' / '+r.tot+'</td><td><div class="bar2"><i style="width:'+p+'%;background:'+col+'"></i></div></td><td>'+(r.ans<r.tot?'<small>'+(r.tot-r.ans)+' cevapsız</small> ':'')+(p<80?'<a href="'+s.link+'">↺ tekrar et</a>':'👍')+'</td></tr>'}).join('');
+  const P=T?Math.round(100*F/T):0;
+  $('result').innerHTML='<div class="big">'+F+' / '+T+' ilk denemede doğru (%'+P+')</div><p>'+(P>=80?'Çok iyi, sınava hazırsın. Kırmızı ya da sarı bölüm varsa o derse kısa bir göz at.':P>=50?'Fena değil. %80\'in altındaki bölümlerin derslerine dön, alıştırmaları bir daha yap.':'Önce derslere dön: her dersin alıştırmalarını bitir, sonra bu testi Sıfırla ile tekrar çöz.')+'</p><table class="t"><tr><th>Bölüm</th><th>İlk denemede doğru</th><th></th><th></th></tr>'+rows+'</table>'};
+</script>
+</body>
+</html>
