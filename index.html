@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIS411 · Midterm Çalışma Sitesi</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.hero{padding:34px 0 10px}
+.hero h1{font-size:32px;margin:4px 0 8px;line-height:1.2}
+.hero p{color:var(--muted);margin:4px 0;max-width:680px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.facts span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+a.lc{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s;min-height:190px}
+a.lc:hover{transform:translateY(-2px);border-color:var(--accent)}
+a.lc.soon{pointer-events:none;opacity:.6;background:#fafbfc}
+.lc .no{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.lc h3{margin:0;font-size:18px;line-height:1.3}
+.lc p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.lc .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.lc .pill{font-size:12px;font-weight:600;padding:2px 9px;border-radius:10px;background:var(--ok-soft);color:var(--ok)}
+.lc .pill.wait{background:#eef0f4;color:var(--muted)}
+.lc .mini-bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.lc .mini-bar i{display:block;height:100%;background:var(--ok)}
+h2.sec{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:34px 0 0}
+.howto{margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="kicker">MIS411 · IT Project Management · Ebru Dilan</div>
+    <h1>Midterm çalışma sitesi</h1>
+    <p>Her ders aynı düzende: önce basit bir hikâyeyle anlatım, sonra hocanın resmi terimleri, bizim projede (Team 9, EV şarj) nerede kullandığımız ve sınavda nasıl çıktığı. Ardından eşleştirme, diyagram kurma ve şıklı sorular.</p>
+    <div class="facts"><span>📅 Perşembe 10 Aralık, 13:45</span><span>⚖️ %35</span><span>🎯 Ezber değil: kavramı anlayıp kullanabilmek</span></div>
+  </div>
+
+  <h2 class="sec">Önce sayısal konular</h2>
+  <div class="grid" id="g1"></div>
+  <h2 class="sec">Sonra sözel konular</h2>
+  <div class="grid" id="g2"></div>
+  <h2 class="sec">En son</h2>
+  <div class="grid" id="g3"></div>
+
+  <div class="card howto lesson">
+    <h3 style="margin-top:0">Nasıl çalışmalı?</h3>
+    <p>1) Bir derse gir, en üstteki “Hoş geldin” kartından o dersin süresine ve yol haritasına bak. 2) Durakları sırayla oku, her duraktan sonra alıştırmaları yap. 3) Üstteki çubuk o dersteki alıştırmaların kaçını bitirdiğini gösterir; buradaki kartlarda en iyi sonucun görünür.</p>
+  </div>
+</main>
+<script>
+const L=[
+ {g:'g1',id:'ders1',no:'1. ders',t:'Network diagram ve bağımlılıklar',d:'Time Management 1. yarı: activity, milestone, AON çizimi, FS/SS/FF/SF, mandatory/discretionary/external, lead ve lag.',m:'~40 dk'},
+ {g:'g1',id:'ders2',no:'2. ders',t:'CPM: kritik yol ve float',d:'Time Management 2. yarı: süre tahmini (PERT), ES/EF/LS/LF, float, critical path, crashing, fast tracking, schedule baseline.',m:'~55 dk'},
+ {g:'g1',id:'ders3',no:'3. ders',t:'Cost Management ve earned value',d:'Tahmin yöntemleri, bütçe ve cost baseline, PV/EV/AC, SV/CV, SPI/CPI, EAC/ETC/VAC.',m:'~45 dk'},
+ {g:'g1',id:'ders4',no:'4. ders',t:'Risk Management ve EMV',d:'Risk register, olasılık-etki matrisi, EMV hesabı, yanıt stratejileri, residual/secondary risk, contingency ve workaround.',m:'~40 dk'},
+ {g:'g2',id:'ders5',no:'5. ders',t:'Integration ve Scope Management',d:'Project charter, PM plan, kısıt ve varsayımlar, product/project scope, scope statement, WBS ve WBS dictionary, baseline, gold plating.',m:'~40 dk'},
+ {g:'g2',id:'ders6',no:'6. ders',t:'Giriş: proje yönetiminin temelleri',d:'Proje, operasyon, program, portfolyo; organizasyon yapıları; PMO; süreç grupları ve bilgi alanları; temel terimler.',m:'~35 dk'},
+ {g:'g3',id:'final',no:'Final',t:'Karışık final testi',d:'Altı dersin hepsinden karışık sorular ve hesaplar.',m:'',soon:1},
+ {g:'g3',id:'proje',no:'Proje',t:'Projemiz: Team 9 EV şarj',d:'Bütün kavramlar bizim belgelerimizde: charter, WBS, network, CBS, baseline, rezerv. Jüri soruları.',m:'',soon:1}];
+async function exists(u){try{const r=await fetch(u,{method:'HEAD'});return r.ok}catch(e){return false}}
+L.forEach(async x=>{const a=document.createElement('a');a.className='lc';a.href=x.id+'.html';document.getElementById(x.g).appendChild(a);
+  const ok=!x.soon&&await exists(x.id+'.html');if(!ok)a.classList.add('soon');
+  let p={};try{p=JSON.parse(localStorage.getItem('mis411:'+x.id)||'{}')}catch(e){}
+  const pct=p.t?Math.round(100*p.best/p.t):0;
+  a.innerHTML='<div class="no">'+x.no+'</div><h3>'+x.t+'</h3><p>'+x.d+'</p>'+
+   (ok&&p.t?'<div class="mini-bar"><i style="width:'+pct+'%"></i></div>':'')+
+   '<div class="meta"><span>'+(x.m||'')+'</span><span class="pill'+(ok?'':' wait')+'">'+(ok?(p.t?'en iyi: '+p.best+' / '+p.t:'hazır'):'hazırlanıyor')+'</span></div>'});
+</script>
+</body>
+</html>

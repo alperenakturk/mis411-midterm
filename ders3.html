@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIS411 · 3. Ders: Cost Management ve Earned Value</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.fx{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#f3f5f9;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}
+@media (max-width:760px){.pg{grid-template-columns:1fr}}
+.sl{margin:4px 0 10px}
+.sl label{display:flex;justify-content:space-between;font-size:14px;max-width:420px}
+.sl label b{font-variant-numeric:tabular-nums}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.presets button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:3px 10px;font-size:13px}
+.presets button:hover{border-color:var(--accent)}
+.presets button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font-size:13px;color:var(--muted);background:#fff}
+.kpi b{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi small{display:block;font-size:11px}
+.kpi.g{background:var(--ok-soft);border-color:var(--ok)} .kpi.r{background:var(--bad-soft);border-color:var(--bad)}
+.verdict{padding:10px 14px;border-radius:8px;background:#f4f1ff;border-left:4px solid #7a5af8;font-size:15px;margin-top:8px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:6px 0}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.ftab td:first-child{font-weight:700;white-space:nowrap}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+@media (max-width:620px){.big3{grid-template-columns:1fr}}
+.big3 div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;font-size:14px}
+.big3 div>b:first-child{display:block;font-size:16px;margin-bottom:4px}
+.big3 .pv{border-top:4px solid #2f5bd3}.big3 .ev{border-top:4px solid #1f8a4c}.big3 .ac{border-top:4px solid #c0392b}
+.wk rect.wb{fill:#f0b45a;cursor:pointer}.wk rect.wb:hover,.wk rect.wb.on{fill:#d9822b}
+</style>
+</head>
+<body data-page="ders3">
+<header class="top"><div class="in">
+  <h1><a class="home" href="index.html">← Ana sayfa</a>3. Ders: Cost Management ve Earned Value</h1>
+  <nav><a href="#s0">Başla</a><a href="#s1">1 Büyük resim</a><a href="#s2">2 Tahmin</a><a href="#s3">3 Bütçe</a><a href="#s4">4 PV-EV-AC</a><a href="#s5">5 SV-CV-SPI-CPI</a><a href="#s6">6 EAC</a><a href="#s7">Test</a></nav>
+  <div class="prog"><div class="bar"><i id="pb"></i></div><span id="pn">0 / 0</span></div>
+</div></header>
+
+<main>
+
+<section id="s0">
+  <div class="card lesson intro">
+    <div class="kicker">Hoş geldin 👋</div>
+    <h2>Bugünkü ders: Para planı ve “işler yolunda mı?” hesabı</h2>
+    <p><b>Hangi slayt?</b> Hocanın <b>“04 – Cost Management”</b> slaytının tamamı: önce tahmin ve bütçe, sonra <b>Earned Value</b> formülleri ve hocanın 11 örneği.</p>
+    <p><b>Ne kadar sürer?</b> Yaklaşık <b>45 dakika</b>: 18 dakika okuma, 27 dakika alıştırma.</p>
+    <p><b>Bu konu sınav için neden önemli? Üç sebep:</b></p>
+    <div class="step"><b class="n">1</b><div><b>Hoca bunu derste çözdürdü.</b> Slaytta açıkça “Make sure that you know: key formulas &amp; how to apply them” yazıyor ve arkasından 11 örnek geliyor (PV, EV, AC verilip SV, CV, SPI, CPI soruluyor). Sınavda bunun benzeri bir hesap sorusu gelmesi çok olası.</div></div>
+    <div class="step"><b class="n">2</b><div><b>Sınavda sık yapılan hatalar burada.</b> EV ile AC'yi karıştırmak, SV'de ters çıkarma yapıp işareti yanlış bulmak, SPI'yı ters bölmek. Bugün her formülü bir hikâyeye bağlayacağız ki işareti ezberlemeden bulabilesin.</div></div>
+    <div class="step"><b class="n">3</b><div><b>Kendi projenden örnek verebilirsin.</b> “Bottom-up estimating”, “cost aggregation” ya da “cost performance baseline” sorulursa, kendi CBS'imizden ve haftalık baseline'ımızdan kısa bir örnek yazmak cevabı güçlendirir.</div></div>
+    <p style="margin-top:12px"><b>Yol haritası: 6 durak + test</b></p>
+    <table class="t road">
+      <tr><td>Durak 1</td><td>Büyük resim: önce kapsam, sonra takvim, en son bütçe. Üç süreç.</td><td>~5 dk</td></tr>
+      <tr><td>Durak 2</td><td>Maliyeti tahmin etmek: analogous, bottom-up, three-point; ROM ve definitive</td><td>~7 dk</td></tr>
+      <tr><td>Durak 3</td><td>Bütçeyi kurmak: cost aggregation, reserve, cost performance baseline (S-eğrisi)</td><td>~6 dk</td></tr>
+      <tr><td>Durak 4</td><td>EVM'nin üç sayısı: PV, EV, AC (ve BAC)</td><td>~7 dk</td></tr>
+      <tr><td>Durak 5</td><td>Sapmalar ve endeksler: SV, CV, SPI, CPI ve 4 bölge</td><td>~9 dk</td></tr>
+      <tr><td>Durak 6</td><td>Sonunu tahmin etmek: EAC, ETC, VAC</td><td>~6 dk</td></tr>
+      <tr><td>Test</td><td>Karışık test</td><td>~5 dk</td></tr>
+    </table>
+    <div class="story"><h4>📖 Ders boyunca tek bir hikâye kullanacağız</h4>
+      Evini <b>boyatıyorsun</b>. <b>4 oda</b> var. Usta her gün bir oda boyayacak: Pazartesi 1. oda, Salı 2. oda, Çarşamba 3. oda, Perşembe 4. oda. Her oda <b>1000 TL</b>, toplam <b>4000 TL</b>. Bu küçük bir proje: başı ve sonu belli, bütçesi belli. Her yeni kavramı önce bu boya işiyle anlatacağım, sonra hocanın resmi adını vereceğim. (Sürpriz: bu hikâye aslında hocanın derste “Let's calculate all together” diye çözdürdüğü örneğin ta kendisi.)</div>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="kicker">Durak 1 / 6 · ~5 dk</div>
+  <h2>Büyük resim: önce kapsam, sonra takvim, en son bütçe</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Bütçe neden en sona yapılır, maliyet yönetiminin üç süreci hangileri ve hangi süreç grubunda?</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Boya işinde sıra</h4>
+      <div class="step"><b class="n">1</b><div>Önce <b>ne boyanacak?</b> 4 oda, tavanlar hariç. Bu kapsam.</div></div>
+      <div class="step"><b class="n">2</b><div>Sonra <b>hangi gün hangi oda?</b> Pazartesi 1. oda, Salı 2. oda… Bu takvim.</div></div>
+      <div class="step"><b class="n">3</b><div>En son <b>ne kadar para?</b> Ne boyanacağını ve kaç gün süreceğini bilmeden fiyat söyleyemezsin.</div></div>
+      <div class="step"><b class="n">4</b><div>Usta “hepsi 4000” dese bile sen <b>oda oda</b> hesaplarsın: boya, işçilik, malzeme. Sonra toplarsın. Bu daha güvenilir.</div></div>
+      <div class="step"><b class="n">5</b><div>İş başlayınca <b>harcamayı izlersin</b>: “plana göre neredeyiz, para yetecek mi?”</div></div>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><b>Hocanın felsefesi</b> (<span class="en">philosophy</span>): Maliyet planlanır, sayıyla ölçülür. Ayrıntılı planlamada sıra şöyledir: <b>scope first, schedule second, budget third</b>. Bunun için WBS, kaynak ve süre tahmini olan bir aktivite listesi ve bir takvim gerekir. Proje yöneticisi maliyeti <b>aktivitelere ve kaynaklara bağlar</b> ve tahmini <b>aşağıdan yukarı</b> (<span class="en">bottom-up</span>) kurar.</p>
+    <p><b>Üç süreç, iki süreç grubu:</b></p>
+    <table class="t">
+      <tr><th style="width:190px">Süreç</th><th style="width:150px">Süreç grubu</th><th>Ne yapar? (boya örneği)</th></tr>
+      <tr><td><b>Estimate Costs</b></td><td>Planning</td><td>Her aktivitenin maliyetini tahmin eder (“1. oda 1000 TL”).</td></tr>
+      <tr><td><b>Determine Budget</b></td><td>Planning</td><td>Tahminleri toplar ve zamana yayar, ölçüm için bir temel çizgi kurar (“Pazartesi sonu 1000, Salı sonu 2000…”).</td></tr>
+      <tr><td><b>Control Costs</b></td><td>Monitoring &amp; Controlling</td><td>Gerçekleşeni bu temel çizgiyle karşılaştırır (“Çarşamba akşamı neredeyiz?”).</td></tr>
+    </table>
+    <div class="tip">💡 Slayttaki küçük bir ayrım: <b>cost estimating</b> = “bu iş bize kaça mal olur?”, <b>pricing</b> = “müşteriden kaç para isteriz?”. Bu derste konu ilki.</div>
+    </div>
+    <div class="proj">📁 <b>Sınavda kendi projenden örnek vermek istersen:</b> Biz de bu sırayı izledik: önce WBS, sonra Activity List ve network diagram, en son maliyet (Cost Breakdown Structure ve Cost Performance Baseline). Para gerektiren bir şey olmadığı için (ücretsiz yazılım, açık veri) maliyeti <b>TL yerine kişi-saat</b> (<span class="en">person-hours</span>) ile planladık.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Ayrıntılı planlamada doğru sıra?” (scope → schedule → budget) · “Control Costs hangi süreç grubunda?” (Monitoring &amp; Controlling) · “PM maliyet tahminini nasıl kurmalı?” (aktivitelere bağlı, bottom-up)</div>
+  </div>
+  <div class="card ex"><span class="tag">Sıralama</span>
+    <h3>Bütçe nasıl kurulur ve izlenir? Adımları sıraya koy</h3>
+    <div class="how">Oklarla yukarı ve aşağı taşı, sonra “Kontrol et”e bas.</div>
+    <div id="ord1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc1"></div></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="kicker">Durak 2 / 6 · ~7 dk</div>
+  <h2>Maliyeti tahmin etmek: üç teknik, iki tahmin türü</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Analogous, bottom-up ve three-point tahmini ayırt etmek, three-point formülüyle hesap yapmak, ROM ile definitive tahminin farkını bilmek.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Boya işinin fiyatını nasıl tahmin edersin?</h4>
+      <p>🏠 Komşun geçen yıl <b>aynı büyüklükteki dairesini 4000 TL'ye</b> boyatmış. “Benimki de aşağı yukarı o kadar tutar” dersin. Hızlıdır ama kabadır. → <b>Analogous</b> (benzer işe bakarak, yukarıdan aşağı)</p>
+      <p>🧮 Usta eve gelir, <b>oda oda</b> bakar: “1. oda: 2 kova boya + 1 günlük işçilik = 1000 TL”. Dört odayı tek tek hesaplar, sonra toplar. Yavaştır ama sağlamdır. → <b>Bottom-up</b> (aşağıdan yukarı)</p>
+      <p>🎲 Usta emin değil: “<b>İyi giderse 3000</b>, <b>normalde 4000</b>, duvarlar kötü çıkarsa <b>6200</b>.” Üçünü birleştirip tek bir sayı bulursun. → <b>Three-point</b> (üç noktalı tahmin)</p>
+      <p>📞 İlk telefonda usta “<b>2 ile 6 bin arası</b> tutar” der. Çok geniş bir aralık. Eve gelip baktıktan sonra “<b>3600 ile 4400 arası</b>” der. Tahmin bilgi arttıkça daralır. → <b>ROM</b> sonra <b>definitive</b></p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <table class="t">
+      <tr><th style="width:200px">Teknik</th><th>Ne demek?</th><th style="width:170px">Ne zaman?</th></tr>
+      <tr><td><b>Analogous estimating</b><br><small>(top-down)</small></td><td>Daha önceki <b>benzer projelerin gerçek maliyetini</b> temel alır. Tarihsel bilgi (<span class="en">historical information</span>) ve uzman görüşü (<span class="en">expert judgment</span>) kullanır.</td><td>Bilgi az iken, projenin <b>başında</b></td></tr>
+      <tr><td><b>Bottom-up estimating</b></td><td>Her aktivitenin (ya da work package'ın) ayrıntılı maliyeti tahmin edilir, sonra <b>yukarı toplanır</b> (<span class="en">rolled up</span>). Doğruluğu, tek tek aktivitelerin büyüklüğüne ve karmaşıklığına bağlıdır.</td><td>Ayrıntılı bilgi varken; daha doğru ama daha zahmetli</td></tr>
+      <tr><td><b>Three-point estimate</b><br><small>(PERT'ten gelir)</small></td><td>Belirsizliği ve riski hesaba katar. Üç tahmin: iyimser <b>C<sub>O</sub></b> (<span class="en">optimistic</span>), en olası <b>C<sub>M</sub></b> (<span class="en">most likely</span>), kötümser <b>C<sub>P</sub></b> (<span class="en">pessimistic</span>).</td><td>Tek bir sayıya güvenemediğinde</td></tr>
+    </table>
+    <div class="tip">🧮 <b>Three-point formülü (hocanın slaytı):</b> &nbsp;<span class="fx">C<sub>E</sub> = (C<sub>O</sub> + 4·C<sub>M</sub> + C<sub>P</sub>) / 6</span><br>
+      En olası değer <b>4 kat ağırlık</b> alır, toplam ağırlık 1 + 4 + 1 = <b>6</b>.<br>
+      Boya örneği: (3000 + 4·4000 + 6200) / 6 = 25200 / 6 = <b>4200 TL</b>.</div>
+    <p><b>Tahmin türleri</b> (<span class="en">types of estimates</span>, hocanın slaytında iki tane var):</p>
+    <table class="t">
+      <tr><th style="width:240px">Tür</th><th style="width:110px">Aralık</th><th>Ne zaman?</th></tr>
+      <tr><td><b>Rough Order of Magnitude (ROM)</b><br><small>“kabaca büyüklük” tahmini</small></td><td><b>±%50</b></td><td>Genelde <b>initiation</b> (başlangıç) sürecinde. Proje hakkında az şey biliniyor.</td></tr>
+      <tr><td><b>Definitive estimate</b><br><small>“kesinleşmiş” tahmin</small></td><td><b>±%10</b></td><td>Projenin <b>ilerleyen</b> aşamalarında, tahmin inceldikçe.</td></tr>
+    </table>
+    <p>Estimate Costs sürecinin çıktısı <b>Activity Cost Estimates</b>'tir: her aktivitenin kaynaklarının olası maliyetinin sayısal değerlendirmesi. Slayta göre maliyet <b>bütün kaynaklar</b> için tahmin edilir: işgücü, malzeme, ekipman, hizmet, tesis, ayrıca enflasyon payı ya da yedek (<span class="en">contingency</span>) gibi özel kalemler.</p>
+    </div>
+    <div class="proj">📁 <b>Sınavda kendi projenden örnek vermek istersen:</b> Biz <b>bottom-up</b> tahmin yaptık. 48 aktivitenin her biri için kişi-saat tahmin edildi, sonra toplandı. Örnek: haftalık ilerleme toplantıları (1.2.2) = 28 salı × 1 saat × 4 kişi = <b>112 kişi-saat</b>.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Projenin başında, bilgi azken hangi teknik?” (analogous) · “ROM'un aralığı?” (±%50) · “C<sub>O</sub>=…, C<sub>M</sub>=…, C<sub>P</sub>=… ise C<sub>E</sub>?” (formül)</div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Hangi tahmin tekniği?</h3>
+    <div class="how">Bir karta tıkla, sonra kutuya tıkla. Sürükleyip bırakmak da olur.</div>
+    <div id="bk1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Hesap</span>
+    <h3>Sayıyı yaz, Enter'a bas</h3>
+    <div id="calc1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc2"></div></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="kicker">Durak 3 / 6 · ~6 dk</div>
+  <h2>Bütçeyi kurmak: topla, yedek koy, zamana yay</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Cost aggregation (toplama), contingency reserve (yedek) ve cost performance baseline (zamana yayılmış bütçe, S-eğrisi).</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Boya bütçesini kuruyorsun</h4>
+      <div class="step"><b class="n">1</b><div><b>Topla:</b> 1000 + 1000 + 1000 + 1000 = <b>4000 TL</b>. Odaların fiyatı birleşip evin toplam fiyatı oldu.</div></div>
+      <div class="step"><b class="n">2</b><div><b>Yedek koy:</b> “Bir duvar çatlak çıkarsa?” diye kenara biraz para ayırırsın. Bu para bir odaya ait değil, bir riske karşı bekler.</div></div>
+      <div class="step"><b class="n">3</b><div><b>Günlere yay:</b> Pazartesi sonunda 1000 TL'lik iş bitmiş olmalı, Salı sonunda toplam 2000, Çarşamba sonunda 3000, Perşembe sonunda 4000.</div></div>
+      <div class="flow"><span>Pzt sonu: 1000</span><b>→</b><span>Salı sonu: 2000</span><b>→</b><span>Çarş sonu: 3000</span><b>→</b><span class="hl">Perş sonu: 4000</span></div>
+      <p>Bu birikimli (kümülatif) liste, ileride “Çarşamba akşamı nerede olmalıydık?” sorusunun cevabını verecek. İşte bütçenin <b>ölçü çizgisi</b> bu.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><b>Determine Budget:</b> tek tek aktivitelerin ya da work package'ların tahminlerini <b>toplayıp</b>, proje performansını ölçmek için bir <b>cost baseline</b> kurmak.</p>
+    <table class="t">
+      <tr><th style="width:210px">Terim</th><th>Ne demek?</th></tr>
+      <tr><td><b>Cost aggregation</b><br><small>(tool &amp; technique)</small></td><td>Aktivite tahminleri WBS'e göre <b>work package</b>'larda toplanır, work package'lar WBS'in üst seviyelerinde, en sonunda <b>tüm proje</b> için toplanır.</td></tr>
+      <tr><td><b>Cost Breakdown Structure (CBS)</b></td><td>Maliyetin WBS gibi kırılımı: her satırda kalem, birim (ör. <span class="en">man-hour</span>), miktar, birim maliyet, toplam.</td></tr>
+      <tr><td><b>Contingency reserve</b></td><td>Riskler için ayrılan yedek. Hocanın slayt 18 örneğinde work package'ların üstüne ayrı bir satır olarak eklenir.</td></tr>
+      <tr><td><b>Cost performance baseline</b><br><small>(output)</small></td><td><b>Zamana yayılmış bütçe</b> (<span class="en">time-phased budget</span>). Maliyet performansını ölçmek, izlemek ve kontrol etmek için temel. WBS öğelerinin maliyetleri <b>zaman dilimlerine göre</b> toplanarak kurulur: <b>Project Schedule + Activity Cost Estimates</b>.</td></tr>
+      <tr><td><b>S-eğrisi</b> (<span class="en">S-curve</span>)</td><td>Baseline'ın kümülatif grafiği. Başta yavaş, ortada hızlı, sonda yine yavaş yükselir, S harfine benzer. Hocanın slayt 33'ündeki 11 haftalık grafik böyle.</td></tr>
+    </table>
+    <div class="tip">🧾 <b>Hocanın slayt 18 örneği (Project XYZ, $120,000):</b><br>
+      WP1: 4,000 + 9,000 + 7,000 = 20,000 · WP2: 12,000 + 19,000 + 9,000 = 40,000 · WP3: 6,000 + 11,000 + 8,000 = 25,000 · WP4: 4,000 + 6,000 + 5,000 = 15,000<br>
+      Work package'lar: 100,000 + Contingency reserve 20,000 = <b>Proje: 120,000</b></div>
+    </div>
+    <div class="proj">📁 <b>Sınavda kendi projenden örnek vermek istersen:</b> CBS'imizde (sheet 6) kişi-saatler aktiviteden yukarı toplanıyor. Örnek: 2.1 Station inventory = 6 + 14 = <b>20</b>, 2.2 GIS layers = 16 + 12 = <b>28</b>, deliverable 2 = 20 + 28 = <b>48</b>, bütün proje = <b>848 kişi-saat</b>. Kayıt riski için <b>19,4 kişi-saat</b> contingency reserve koyduk; cost baseline = 848 + 19,4 = <b>867,4 kişi-saat</b>. Baseline (sheet 7) <b>haftalık</b>: aylık yayınca Mart–Nisan'daki analiz yoğunluğu görünmüyordu.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Cost performance baseline nedir?” (zamana yayılmış bütçe) · “Hangi iki şeyden kurulur?” (schedule + activity cost estimates) · Bir WBS ağacı verilip “proje toplamı kaç?” (aggregation)</div>
+  </div>
+  <div class="card ex"><span class="tag">Şekille gör</span>
+    <h3>Bizim projenin haftalık baseline'ı (kişi-saat)</h3>
+    <div class="how">Turuncu çubuklar her haftanın planlanan işi, mavi çizgi birikimli toplam (S-eğrisi). Bir çubuğa tıkla.</div>
+    <svg class="viz wk" id="wksvg" viewBox="0 0 600 270"></svg>
+    <div class="vizt" id="wktxt">Bir çubuğa tıkla.</div>
+  </div>
+  <div class="card ex"><span class="tag">Hesap</span>
+    <h3>Toplama (cost aggregation) hesapları</h3>
+    <div id="calc2"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc3"></div></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="kicker">Durak 4 / 6 · ~7 dk</div>
+  <h2>EVM'nin üç sayısı: PV, EV, AC</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Earned Value Management'ın üç temel sayısını bir hikâyeden çıkarmak ve hocanın tablosunda okumak.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Çarşamba akşamı eve uğradın</h4>
+      <svg class="mini" viewBox="0 0 600 205">
+        <g font-size="12" font-family="system-ui" fill="#5d6675" text-anchor="middle">
+          <text x="140" y="16">Pzt</text><text x="240" y="16">Salı</text><text x="340" y="16">Çarş</text><text x="440" y="16">Perş</text>
+          <text x="545" y="16">Plan / Gerçek</text></g>
+        <g stroke="#eceff3"><line x1="90" y1="22" x2="90" y2="178"/><line x1="190" y1="22" x2="190" y2="178"/><line x1="290" y1="22" x2="290" y2="178"/><line x1="390" y1="22" x2="390" y2="178"/><line x1="490" y1="22" x2="490" y2="178"/></g>
+        <g font-size="13" font-family="system-ui" font-weight="700"><text x="8" y="47">1. oda</text><text x="8" y="86">2. oda</text><text x="8" y="125">3. oda</text><text x="8" y="164">4. oda</text></g>
+        <g fill="#f0b45a"><rect x="90" y="30" width="100" height="12" rx="3"/><rect x="190" y="69" width="100" height="12" rx="3"/><rect x="290" y="108" width="100" height="12" rx="3"/><rect x="390" y="147" width="100" height="12" rx="3"/></g>
+        <g fill="#5b6fd6"><rect x="90" y="44" width="100" height="12" rx="3"/><rect x="190" y="83" width="150" height="12" rx="3"/><rect x="340" y="122" width="50" height="12" rx="3"/></g>
+        <g font-size="12" font-family="system-ui" text-anchor="middle"><text x="545" y="50">1000 / 1000 ✓</text><text x="545" y="89">1000 / 1250 ✓</text><text x="545" y="128">1000 / 500 (yarım)</text><text x="545" y="167">1000 / –</text></g>
+        <line x1="390" y1="22" x2="390" y2="185" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <text x="390" y="200" font-size="12" font-family="system-ui" fill="#c0392b" text-anchor="middle" font-weight="700">Bugün: Çarşamba akşamı</text>
+        <g font-size="11" font-family="system-ui"><rect x="8" y="186" width="14" height="8" fill="#f0b45a"/><text x="26" y="194">plan</text><rect x="62" y="186" width="14" height="8" fill="#5b6fd6"/><text x="80" y="194">gerçek</text></g>
+      </svg>
+      <p>Çarşamba akşamı durum şöyle: 1. oda Pazartesi bitti, 1000 TL tuttu. 2. odada duvar sorunlu çıktı, Çarşamba öğlene kadar sürdü ve <b>1250 TL</b> tuttu. 3. odaya öğleden sonra başlandı, <b>yarısı</b> boyandı, 500 TL harcandı. Kafanda üç soru var:</p>
+      <div class="big3">
+        <div class="pv"><b>1) Plana göre ne kadar iş bitmiş olmalıydı?</b>3 oda → <b>3000 TL</b>'lik iş. Bu <b>PV</b>.</div>
+        <div class="ev"><b>2) Gerçekte ne kadar iş bitti? (plandaki fiyatıyla)</b>1 + 1 + yarım oda → 1000 + 1000 + 500 = <b>2500 TL</b>'lik iş. Bu <b>EV</b>.</div>
+        <div class="ac"><b>3) Bu iş için cebinden ne çıktı?</b>1000 + 1250 + 500 = <b>2750 TL</b>. Bu <b>AC</b>.</div>
+      </div>
+      <p>Dikkat: <b>EV hesaplanırken gerçek harcama değil, plandaki fiyat kullanılır.</b> 2. oda 1250 TL'ye mal oldu ama “kazanılan değer”i yine 1000 TL. Çünkü EV = “yaptığım iş, bütçede kaç para ediyordu?”</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><b>Control Costs</b> sürecinin en önemli aracı <b>Earned Value Management (EVM)</b>'dir. Girdisi <b>work performance information</b>: hangi işlerin bitip hangilerinin bitmediği, ne kadar harcandığı. EVM, <b>Project Schedule + Cost performance baseline</b> üzerine kurulur. (Control Costs'un diğer araçları: <b>forecasting</b>, <b>performance reviews</b>, <b>variance analysis</b>, <b>project management software</b>. Slayta göre iş ilerledikçe sapma miktarı azalma eğilimindedir.)</p>
+    <table class="t ftab">
+      <tr><th style="width:110px">Kısaltma</th><th style="width:250px">Açık adı (hocanın tablosu)</th><th>Basit anlamı</th></tr>
+      <tr><td style="color:#2f5bd3">PV = BCWS</td><td>Planned Value = <span class="en">Budgeted Cost of Work Scheduled</span></td><td>Bugüne kadar yapılması <b>planlanan</b> işin bütçesi.</td></tr>
+      <tr><td style="color:#1f8a4c">EV = BCWP</td><td>Earned Value = <span class="en">Budgeted Cost of Work Performed</span></td><td>Bugüne kadar <b>gerçekten yapılan</b> işin <b>bütçedeki</b> değeri.</td></tr>
+      <tr><td style="color:#c0392b">AC = ACWP</td><td>Actual Cost = <span class="en">Actual Cost of Work Performed</span></td><td>Yapılan iş için <b>gerçekten harcanan</b> para.</td></tr>
+      <tr><td>BAC</td><td><span class="en">Budget at Completion</span></td><td>Projenin <b>tamamı</b> için planlanan bütçe. Boyada 4000 TL.</td></tr>
+    </table>
+    <div class="tip">🔑 <b>Ezber hilesi (açık adlardan):</b> “<b>Budgeted</b>” ile başlayanlar bütçe fiyatıyla hesaplanır (PV, EV). “<b>Scheduled</b>” = planlanan iş (PV), “<b>Performed</b>” = yapılan iş (EV, AC). Yalnızca AC “<b>Actual</b>”, yani gerçek para.</div>
+    <p><b>Hocanın aylık tablosu</b> (slayt 47–51; “CURRENT” çizgisi Mayıs sonunda):</p>
+    <table class="t data">
+      <tr><th></th><th>Oca</th><th>Şub</th><th>Mar</th><th>Nis</th><th>May</th><th>Haz</th><th>Tem</th></tr>
+      <tr><td style="color:#2f5bd3"><b>BCWS (PV)</b></td><td>0</td><td>2500</td><td>8000</td><td>13000</td><td>42000</td><td>62000</td><td>70700</td></tr>
+      <tr><td style="color:#1f8a4c"><b>BCWP (EV)</b></td><td>0</td><td>3600</td><td>8000</td><td>10000</td><td>38000</td><td>–</td><td>–</td></tr>
+      <tr><td style="color:#c0392b"><b>ACWP (AC)</b></td><td>0</td><td>6000</td><td>8000</td><td>8000</td><td>48000</td><td>–</td><td>–</td></tr>
+    </table>
+    <p>PV çizgisi Temmuz'a kadar gider (plan baştan bellidir) ve son değeri <b>BAC = 70700</b>'dür. EV ve AC ise yalnızca <b>bugüne kadar</b> bilinir.</p>
+    </div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “BCWP'nin diğer adı?” (EV) · “EV ile AC farkı?” · Hocanın Ex2 dersi: PV = 1900, AC = 1700 olunca “bütçenin altındayız” sanılır, ama <b>EV olmadan</b> bu yorum yanıltıcıdır; EV = 1500 gelince hem geride hem bütçeyi aşmış olduğumuz ortaya çıkar.</div>
+  </div>
+  <div class="card ex"><span class="tag">Şekille gör</span>
+    <h3>Hocanın grafiği: “bugün”ü değiştir, üç çizgiyi izle</h3>
+    <div class="how">Ay seç: o ayın sonu “bugün” olsun. Kesikli mavi çizgi PV'nin geleceği (plan zaten belli).</div>
+    <div class="seg" id="scbtn"></div>
+    <div class="legend"><span><i style="background:#2f5bd3"></i>PV (BCWS)</span><span><i style="background:#1f8a4c"></i>EV (BCWP)</span><span><i style="background:#c0392b"></i>AC (ACWP)</span></div>
+    <svg class="viz" id="scsvg" viewBox="0 0 600 300"></svg>
+    <div class="vizt" id="sctxt"></div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Hangi tanım hangi sayı?</h3>
+    <div id="sel1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Hesap</span>
+    <h3>Üç sayıyı bul</h3>
+    <div id="calc3"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc4"></div></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="kicker">Durak 5 / 6 · ~9 dk</div>
+  <h2>Sapmalar ve endeksler: SV, CV, SPI, CPI</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Dört formül, işaretlerin anlamı ve her projeyi “takvim × bütçe” 4 bölgesinden birine yerleştirmek.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Çarşamba akşamı karar veriyorsun</h4>
+      <p>📅 <b>Takvim sorusu:</b> “Yapılan iş, planlanan işin neresinde?” Yapılan 2500, planlanan 3000. 2500 − 3000 = <b>−500</b>. Eksi çıktı: <b>geridesin</b>. Oranla: 2500 / 3000 = <b>0.83</b>. Planlanan her 1 TL'lik işin 83 kuruşluk kısmı yapılmış.</p>
+      <p>💸 <b>Para sorusu:</b> “Yapılan iş, harcanan paranın neresinde?” Yapılan 2500, harcanan 2750. 2500 − 2750 = <b>−250</b>. Eksi çıktı: <b>bütçeyi aşmışsın</b>. Oranla: 2500 / 2750 = <b>0.91</b>. Harcadığın her 1 TL'ye 91 kuruşluk iş almışsın.</p>
+      <p>Fark ettin mi? <b>İki sorunun da ilk sayısı EV.</b> Her formül EV ile başlar: <b>“yaptığım iş” neyle karşılaştırılıyor?</b> Planla (PV) karşılaştırırsan takvim, harcamayla (AC) karşılaştırırsan para.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <table class="t ftab">
+      <tr><th style="width:120px">Ad</th><th style="width:150px">Formül</th><th>Nasıl okunur?</th></tr>
+      <tr><td>Schedule Variance</td><td><span class="fx">SV = EV − PV</span></td><td>Eksi → <b>behind schedule</b> (takvimin gerisinde). Artı → <b>ahead of schedule</b>. 0 → on schedule.</td></tr>
+      <tr><td>Cost Variance</td><td><span class="fx">CV = EV − AC</span></td><td>Eksi → <b>over budget</b> (bütçeyi aşmış). Artı → <b>under budget</b>. 0 → on budget.</td></tr>
+      <tr><td>Schedule Performance Index</td><td><span class="fx">SPI = EV / PV</span></td><td><b>SPI &lt; 1</b> → behind schedule. SPI &gt; 1 → ahead. SPI = 1 → tam planda.</td></tr>
+      <tr><td>Cost Performance Index</td><td><span class="fx">CPI = EV / AC</span></td><td><b>CPI &lt; 1</b> → over budget. Hocanın cümlesi: <b>CPI = 0.79 → “for each 1.00 $ spent, 0.79 $ earned value”</b> (harcanan her 1 $'a 0.79 $'lık iş).</td></tr>
+    </table>
+    <div class="tip">🧠 <b>Kural tek cümle:</b> Her zaman <b>EV başta</b>. Fark (variance) <b>eksi</b> ya da endeks (index) <b>1'den küçük</b> ise <b>kötü</b> haber.<br>
+    Hoca bazen yüzde de söylüyor: Ex2'de “behind schedule 400 $ or %21” (400 / 1900) ve “over budget 200 $ or %13” (200 / 1500).</div>
+    <p><b>Hocanın 4 bölgesi</b> (slayt 54–55): SV/SPI takvimi, CV/CPI bütçeyi gösterir. İkisini birleştirince her proje dört bölgeden birine düşer:</p>
+    <table class="t">
+      <tr><th></th><th>Under budget (CV &gt; 0, CPI &gt; 1)</th><th>Over budget (CV &lt; 0, CPI &lt; 1)</th></tr>
+      <tr><td><b>Ahead of schedule</b><br><small>SV &gt; 0, SPI &gt; 1</small></td><td style="background:var(--ok-soft)">😀 En iyi durum. Hocanın Ex5'i (1400 / 1600 / 1400). Hoca uyarıyor: “Yoksa planlarken fazla mı kötümserdik?”</td><td>Hızlıyız ama pahalı. Ex6 (2000 / 2200 / 2400)</td></tr>
+      <tr><td><b>Behind schedule</b><br><small>SV &lt; 0, SPI &lt; 1</small></td><td>Ucuz ama yavaş. Ex3 (2600 / 2400 / 2200)</td><td style="background:var(--bad-soft)">😟 En kötü durum (“the worst scenario”). Ex2 (1900 / 1500 / 1700), boya işi</td></tr>
+    </table>
+    <p style="font-size:14px;color:var(--muted)">(Sayılar PV / EV / AC sırasıyla.)</p>
+    </div>
+    <div class="proj">📁 <b>Sınavda kendi projenden örnek vermek istersen</b> (sayılar uydurma bir örnektir, gerçek ölçüm değil): Bizde para yerine kişi-saat var, formüller aynı. Haftalık baseline'a göre 10 Aralık 2026 haftasının sonunda PV = <b>262 kişi-saat</b>. Diyelim ki yapılan işin plandaki değeri EV = 240, gerçekten harcanan saat AC = 270. O zaman SV = 240 − 262 = <b>−22</b>, CV = 240 − 270 = <b>−30</b>, SPI = 0.92, CPI = 0.89: hem gerideyiz hem planladığımızdan fazla saat harcamışız.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> Hocanın 11 örneği gibi: “PV = …, EV = …, AC = … verildi. SV, CV, SPI, CPI'yı bul ve yorumla.” Yorum her zaman iki parçalı: <b>takvim</b> (ahead/behind) + <b>bütçe</b> (under/over).</div>
+  </div>
+  <div class="card ex"><span class="tag">Oyun alanı</span>
+    <h3>EVM oyun alanı: kaydırıcıları oynat, sonucu canlı gör</h3>
+    <div class="how">Hocanın örneklerinden birini seç ya da kaydırıcılarla kendi sayılarını dene. Sağdaki noktanın hangi bölgeye düştüğüne bak.</div>
+    <div class="presets" id="pgpre"></div>
+    <div class="pg">
+      <div>
+        <div class="sl"><label><span style="color:#2f5bd3">PV (planlanan iş)</span><b id="pgpvv"></b></label><input type="range" id="pgpv" min="0" max="3000" step="10"></div>
+        <div class="sl"><label><span style="color:#1f8a4c">EV (yapılan işin değeri)</span><b id="pgevv"></b></label><input type="range" id="pgev" min="0" max="3000" step="10"></div>
+        <div class="sl"><label><span style="color:#c0392b">AC (harcanan)</span><b id="pgacv"></b></label><input type="range" id="pgac" min="0" max="3000" step="10"></div>
+        <div class="kpis" id="pgk"></div>
+        <div class="verdict" id="pgv"></div>
+      </div>
+      <svg class="viz" id="pgq" viewBox="0 0 250 250"></svg>
+    </div>
+  </div>
+  <div class="card ex"><span class="tag">4 bölge</span>
+    <h3>Her durumu doğru bölgeye koy</h3>
+    <div class="how">Sayılar PV / EV / AC sırasıyla. Önce SV'ye (EV − PV), sonra CV'ye (EV − AC) bak.</div>
+    <div id="bk2"></div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Hocanın slayt 55 tablosu: “on” durumları</h3>
+    <div class="how">Sapma 0 ise “on schedule” ya da “on budget” denir. Her satır için iki yorumu birlikte seç.</div>
+    <div id="sel2"></div>
+  </div>
+  <div class="card ex"><span class="tag">Hesap</span>
+    <h3>Hocanın örnekleriyle hesap</h3>
+    <div class="how">Eksi sayıları eksi işaretiyle yaz (−400 için <b>-400</b>). Endekslerde 2 basamak ve nokta kullan (0.79).</div>
+    <div id="calc4"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc5"></div></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="kicker">Durak 6 / 6 · ~6 dk</div>
+  <h2>Sonunu tahmin etmek: EAC, ETC, VAC</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> “Proje bitince toplam kaça mal olacak?” sorusunun iki cevabı (EAC1 ve EAC2), hangisinin ne zaman kullanıldığı, ETC ve VAC.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Perşembe akşamı toplam ne tutacak?</h4>
+      <p>Bütçe 4000 TL'ydi. Şu ana kadar 2750 TL harcandı, 2500 TL'lik iş yapıldı. Geriye 4000 − 2500 = 1500 TL'lik iş kaldı. Bu kalan iş kaça mal olur? İki farklı bakış var:</p>
+      <p>🙂 <b>“Sorun bitti.”</b> 2. odadaki çatlak duvar tek seferlik bir talihsizlikti. Kalan odalar normal, yani <b>plandaki fiyatına</b> boyanır. Toplam = harcanan 2750 + kalan iş 1500 = <b>4250 TL</b>.</p>
+      <p>😟 <b>“Sorun devam ediyor.”</b> Bu usta hep böyle: her 1 TL'ye 0.91 TL'lik iş çıkarıyor. Bütün iş aynı verimle gider. Toplam = 4000 / 0.909 = <b>4400 TL</b>.</p>
+      <p>Sonra iki küçük soru daha: “<b>Bundan sonra</b> daha ne kadar ödeyeceğim?” (4400 − 2750 = 1650) ve “Sonunda bütçeden <b>ne kadar sapacağım</b>?” (4400 − 4000 = 400 TL fazla).</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla (hocanın formülleri)</h4>
+    <table class="t ftab">
+      <tr><th style="width:230px">Ad ve soru</th><th style="width:210px">Formül</th><th>Ne zaman / nasıl okunur?</th></tr>
+      <tr><td>Estimate at Completion<br><small>Bugün itibarıyla projenin TOPLAM maliyeti ne olacak? (forecast)</small></td><td><span class="fx">EAC1 = (BAC + AC) − EV</span></td><td><b>“Problem is over”</b>: sapmalar <b>atypical</b> (tek seferlik), geleceğin plana göre gideceği varsayılır.</td></tr>
+      <tr><td></td><td><span class="fx">EAC2 = BAC / CPI</span></td><td><b>“Problem is going on”</b>: sapmalar <b>typical</b>, şimdiki verim (CPI) sonuna kadar sürecek.</td></tr>
+      <tr><td>Estimate to Complete<br><small>Bundan sonra daha ne kadar harcanacak?</small></td><td><span class="fx">ETC = EAC − AC</span></td><td>Kalan işin tahmini maliyeti.</td></tr>
+      <tr><td>Variance at Completion<br><small>Sonunda bütçenin ne kadar üstünde/altında olacağız?</small></td><td><span class="fx">VAC = EAC − BAC</span></td><td><b>Hocanın yazışıyla:</b> artı → bütçeyi <b>aşacağız</b>, eksi → bütçenin <b>altında</b> kalacağız.</td></tr>
+    </table>
+    <div class="tip">⚠️ <b>VAC'ta işarete dikkat:</b> Hocanın slaytında <b>VAC = EAC − BAC</b>. PMBOK ve birçok kitap ise <b>VAC = BAC − EAC</b> yazar (orada eksi = aşım). Sayı aynı, sadece işaret ters. <b>Sınavda hocanın formülünü kullan</b>, cevabın yanına bir kelimeyle anlamını da yaz (“400 over budget” gibi). O zaman hangi tanımı kullanırsan kullan yanlış anlaşılmaz.</div>
+    <div class="tip">🧠 <b>EAC1'i akılda tutmanın yolu:</b> (BAC + AC) − EV = AC + (BAC − EV) = “harcanan + kalan işin plandaki fiyatı”.<br>
+    Boya: (4000 + 2750) − 2500 = <b>4250</b> · EAC2 = 4000 / (2500 / 2750) = 4000 × 2750 / 2500 = <b>4400</b>.</div>
+    </div>
+    <div class="proj">📁 <b>Sınavda kendi projenden örnek vermek istersen</b> (önceki duraktaki uydurma sayılarla): BAC = 848, AC = 270, EV = 240. EAC1 = (848 + 270) − 240 = <b>878 kişi-saat</b>; EAC2 = 848 / (240 / 270) = <b>954 kişi-saat</b>. Kayıt script'i bir kez bozulduysa (tek seferlik) EAC1 daha mantıklı; ekip sürekli yavaşsa EAC2.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> Hocanın “Let's calculate all together” sorusu: “BAC, PV, EV, AC, CV, SV, CPI, SPI, EAC'yi hesaplayın.” Bir de yorum: “Bu sapma tek seferlikse hangi EAC?” (EAC1) · “Devam edecekse?” (EAC2)</div>
+  </div>
+  <div class="card ex"><span class="tag">Hesap</span>
+    <h3>Boya işi = hocanın “Let's calculate all together” örneği</h3>
+    <div class="how">BAC = 4000, PV = 3000, EV = 2500, AC = 2750. (Hocanın tablosunda: 4 aktivite, her biri 1 gün ve 1000; Çarşamba sonunda AC'ler 1000, 1250, 500.)</div>
+    <div id="calc5"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc6"></div></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="kicker">Son</div>
+  <h2>Karışık test</h2>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Hangi araç hangi süreçte?</h3>
+    <div class="how">Üç süreci birbirinden ayır: tahmin et, topla ve yay, izle.</div>
+    <div id="bk3"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><div id="mc7"></div></div>
+
+  <div class="card lesson summary">
+    <h3 style="margin-top:0">🏁 Bugün öğrendiklerimiz (tek ekranda)</h3>
+    <ul>
+      <li><b>Felsefe:</b> scope first, schedule second, budget third. Maliyet aktivitelere bağlanır, bottom-up kurulur.</li>
+      <li><b>3 süreç:</b> Estimate Costs ve Determine Budget (Planning), Control Costs (Monitoring &amp; Controlling).</li>
+      <li><b>Tahmin:</b> analogous (top-down, başta), bottom-up (ayrıntılı, toplanır), three-point <span class="fx">C<sub>E</sub> = (C<sub>O</sub> + 4C<sub>M</sub> + C<sub>P</sub>)/6</span>. ROM ±%50 (initiation), definitive ±%10.</li>
+      <li><b>Bütçe:</b> cost aggregation (aktivite → work package → proje) + contingency reserve. Cost performance baseline = zamana yayılmış bütçe, S-eğrisi.</li>
+      <li><b>EVM:</b> PV = BCWS (planlanan), EV = BCWP (yapılanın bütçe değeri), AC = ACWP (harcanan), BAC = toplam bütçe.</li>
+      <li><b>Formüller:</b> SV = EV − PV, CV = EV − AC, SPI = EV/PV, CPI = EV/AC. Eksi ya da 1'den küçük = kötü.</li>
+      <li><b>Gelecek:</b> EAC1 = (BAC + AC) − EV (problem is over, atypical) · EAC2 = BAC/CPI (problem is going on, typical) · ETC = EAC − AC · VAC = EAC − BAC (hocanın işaretiyle).</li>
+    </ul>
+    <p>👏 3. ders bitti. Sınavdan önce son bir kez Durak 5'teki oyun alanında hocanın 11 örneğine tıklayıp yorumları sesli söylemeyi dene.</p>
+  </div>
+</section>
+<div class="pager"><a href="ders2.html"><small>← Önceki ders</small>2. CPM, kritik yol ve float</a><a href="index.html" style="text-align:center"><small>⌂</small>Ana sayfa</a><a class="next" href="ders4.html"><small>Sonraki ders →</small>4. Risk Management ve EMV</a></div>
+</main>
+
+<script src="assets/engine.js"></script>
+<script>
+/* ---------- yardımcılar ---------- */
+const fmt=v=>(v<0?"−":"")+String(Math.abs(Math.round(v))).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const sgn=v=>(v>0?"+":"")+fmt(v);
+function evmText(pv,ev,ac){
+  const sv=ev-pv,cv=ev-ac;
+  const t=sv>0?"<b>takvimin önünde</b> (ahead of schedule)":sv<0?"<b>takvimin gerisinde</b> (behind schedule)":"<b>tam takviminde</b> (on schedule)";
+  const b=cv>0?"<b>bütçenin altında</b> (under budget)":cv<0?"<b>bütçeyi aşmış</b> (over budget)":"<b>tam bütçesinde</b> (on budget)";
+  let extra="";
+  if(pv===0&&ev>0)extra+=" PV = 0 ama EV &gt; 0: iş plandan <b>erken başlamış</b> (hocanın Ex11'i). SPI hesaplanamaz (0'a bölünmez).";
+  if(ac===0)extra+=" AC = 0 olduğu için CPI hesaplanamaz.";
+  if(ev===0&&pv>0)extra+=" EV = 0: planlanan işin hiçbiri yapılmamış (hocanın Ex10'u).";
+  return "Proje "+t+" ve "+b+"."+extra;
+}
+
+/* ---------- Durak 1 ---------- */
+order($("ord1"),{id:"ord1",items:["Kapsamı belirle: WBS (ne yapılacak?)","Takvimi kur: aktiviteler, süreler, schedule","Estimate Costs: her aktivitenin maliyetini tahmin et","Determine Budget: tahminleri topla ve zamana yay (baseline)","Control Costs: gerçekleşeni baseline ile karşılaştır (EVM)"],
+  explain:"Scope first, schedule second, budget third. Bütçe kurulduktan sonra da izlenir.",hint:"İpucu: hocanın sırası “scope, schedule, budget”; izleme en sonda."});
+
+mcq($("mc1"),[
+ {q:"Hocaya göre ayrıntılı planlamada doğru sıra hangisidir?",o:["Scope → schedule → budget","Budget → scope → schedule","Schedule → budget → scope","Budget → schedule → scope"],w:"Gerçek hayatta önce özet bir bütçe konuşulabilir, ama ayrıntılı planlamada sıra: scope first, schedule second, budget third.",x:{1:"Özet bütçe bazen ilk konuşulan şeydir, ama ayrıntılı bütçe ne yapılacağı ve ne zaman yapılacağı bilinmeden kurulamaz."}},
+ {q:"Control Costs hangi süreç grubundadır?",o:["Monitoring & Controlling","Planning","Initiating","Executing"],w:"Estimate Costs ve Determine Budget Planning'de, Control Costs ise Monitoring & Controlling'de.",x:{1:"Planning'de olanlar Estimate Costs ve Determine Budget."}}]);
+
+/* ---------- Durak 2 ---------- */
+buckets($("bk1"),{id:"bk1",buckets:["Analogous <small>(top-down)</small>","Bottom-up","Three-point"],items:[
+  {t:"Komşunun dairesi 4000 TL'ye boyandı, bizimki de o kadar tutar",b:"0",h:"Benzer bir işin gerçek maliyetine bakılıyor: analogous."},
+  {t:"Geçen yılki benzer projenin gerçek maliyetini temel alırız",b:"0",h:"Önceki benzer projenin gerçek maliyeti = analogous."},
+  {t:"Projenin başı, ayrıntı yok, tarihsel bilgi ve uzman görüşüyle hızlı tahmin",b:"0",h:"Bilgi azken, tarihsel bilgi + uzman görüşü: analogous."},
+  {t:"Her aktivitenin maliyeti tek tek tahmin edilip yukarı toplanır",b:"1",h:"Aşağıdan yukarı toplama (rolled up) = bottom-up."},
+  {t:"Team 9: 48 aktivitenin kişi-saati tek tek tahmin edilip toplandı",b:"1",h:"Aktivite aktivite tahmin + toplama: bottom-up."},
+  {t:"Doğruluğu, aktivitelerin büyüklüğüne ve karmaşıklığına bağlıdır",b:"1",h:"Slayt bunu bottom-up için söylüyor."},
+  {t:"İyimser, en olası ve kötümser değer birleştirilir",b:"2",h:"C_O, C_M, C_P = three-point."},
+  {t:"PERT'ten gelir, belirsizliği ve riski hesaba katar",b:"2",h:"Slayt: “This concept originated with PERT.” Three-point."}]});
+
+calc($("calc1"),{id:"c1",items:[
+ {t:"Bir aktivite için C<sub>O</sub> = 600, C<sub>M</sub> = 900, C<sub>P</sub> = 1500. Three-point tahmini C<sub>E</sub> kaç?",a:950,w:"(600 + 4·900 + 1500) / 6 = 5700 / 6 = 950.",h:"C_E = (C_O + 4·C_M + C_P) / 6. En olasıyı 4 ile çarpmayı unutma."},
+ {t:"İlk telefonda usta “yaklaşık 4000 TL” dedi. Bu bir ROM tahmini (±%50). Gerçek maliyet en fazla kaç TL olabilir?",a:6000,w:"4000 × 1.5 = 6000. (En az 4000 × 0.5 = 2000.) Definitive (±%10) olsaydı 3600–4400 olurdu.",h:"ROM: ±%50. Üst sınır = tahmin × 1.5"}]});
+
+mcq($("mc2"),[
+ {q:"Projenin başında, ayrıntılı bilgi azken en uygun tahmin tekniği hangisidir?",o:["Analogous (top-down) estimating","Bottom-up estimating","Earned value management","Cost aggregation"],w:"Slayt: analogous “is frequently used … when there is a limited amount of detailed information about the project, for example, in the early phases.”",x:{1:"Bottom-up için her aktivitenin ayrıntısını bilmen gerekir; başta bu bilgi yok."}},
+ {q:"Rough Order of Magnitude (ROM) tahmini için hangisi doğrudur?",o:["Genelde initiation sürecinde yapılır, aralığı ±%50'dir","Projenin sonunda yapılır, aralığı ±%10'dur","Aralığı her zaman ±%5'tir","Yalnızca EVM'de kullanılır"],w:"ROM: initiation, ±%50. Definitive: ilerleyen aşamalar, ±%10.",x:{1:"Bu definitive estimate'in tarifi (±%10, ilerleyen aşamalar)."}}]);
+
+/* ---------- Durak 3: haftalık baseline ---------- */
+(function(){const W=[26,77,39,31,59,30,12,26.5,20.5,11.5,11.5,11.5,11.5,11.5,11.5,11.5,11.5,11.5,11.5,20.67,17.33,28.47,51.03,45,41.75,33,12.75,28,48.76,38.74,26.5,20];
+  const ST=["30 Eki","6 Kas","13 Kas","20 Kas","27 Kas","4 Ara","11 Ara","18 Ara","25 Ara","1 Oca","8 Oca","15 Oca","22 Oca","29 Oca","5 Şub","12 Şub","19 Şub","26 Şub","5 Mar","12 Mar","19 Mar","26 Mar","2 Nis","9 Nis","16 Nis","23 Nis","30 Nis","7 May","14 May","21 May","28 May","4 Haz"];
+  const svg=$("wksvg"),X=i=>48+i*16.5,Yb=v=>230-v*2.2,Yc=v=>230-v/900*200;
+  for(let v=0;v<=80;v+=20){svg.appendChild(S("line",{x1:42,x2:575,y1:Yb(v),y2:Yb(v),stroke:"#eceff3"}));svg.appendChild(S("text",{x:38,y:Yb(v)+4,"font-size":10,fill:"#b07020","text-anchor":"end"},v))}
+  for(let v=0;v<=900;v+=300)svg.appendChild(S("text",{x:580,y:Yc(v)+4,"font-size":10,fill:"#2f5bd3"},v));
+  svg.appendChild(S("text",{x:8,y:14,"font-size":11,fill:"#b07020"},"haftalık (kişi-saat)"));
+  svg.appendChild(S("text",{x:592,y:14,"font-size":11,fill:"#2f5bd3","text-anchor":"end"},"birikimli"));
+  let c=0;const pts=[],bars=[];
+  W.forEach((v,i)=>{c+=v;pts.push([X(i)+6.5,Yc(c)]);
+    const r=S("rect",{class:"wb",x:X(i),y:Yb(v),width:13,height:230-Yb(v),rx:2});const cc=c;
+    r.onclick=()=>{bars.forEach(b=>b.classList.remove("on"));r.classList.add("on");
+      $("wktxt").innerHTML="<b>W"+i+"</b> ("+ST[i]+" haftası): bu hafta planlanan iş <b>"+String(v).replace(".",",")+"</b> kişi-saat, o haftanın sonunda birikimli plan (PV) <b>"+String(Math.round(cc*100)/100).replace(".",",")+"</b> kişi-saat."+(i===22?" Mart–Nisan analiz yoğunluğunun zirvesi.":"")+(i===31?" Son hafta: birikimli toplam = 848 = BAC (yedek hariç).":"")};
+    bars.push(r);svg.appendChild(r);
+    if(i%4===0)svg.appendChild(S("text",{x:X(i)+6.5,y:247,"font-size":10,fill:"#8a93a1","text-anchor":"middle"},ST[i]))});
+  svg.appendChild(S("path",{d:pts.map((p,i)=>(i?"L":"M")+p[0]+","+p[1]).join(" "),fill:"none",stroke:"#2f5bd3","stroke-width":2.5}));
+  svg.appendChild(S("text",{x:300,y:264,"font-size":11,fill:"#5d6675","text-anchor":"middle"},"W0 (30 Eki 2026) … W31 (4–10 Haz 2027)"))})();
+
+calc($("calc2"),{id:"c2",items:[
+ {t:"Hocanın slayt 18'i: Work package 2'nin aktiviteleri 12,000 $, 19,000 $ ve 9,000 $. WP2'nin toplamı kaç $?",a:40000,w:"12,000 + 19,000 + 9,000 = 40,000. Bu, cost aggregation'ın ilk adımı: aktiviteler work package'ta toplanır.",h:"Aktivite tahminlerini topla."},
+ {t:"Slayt 18: WP1 = 20,000, WP2 = 40,000, WP3 = 25,000, WP4 = 15,000 ve contingency reserve = 20,000. Proje toplamı kaç $?",a:120000,w:"100,000 (work package'lar) + 20,000 (reserve) = 120,000. Slayttaki Project XYZ'nin rakamı.",h:"Dört work package'ı topla, sonra yedeği ekle."},
+ {t:"Bizim CBS'imiz: 2.1.1 = 6, 2.1.2 = 14, 2.2.1 = 16, 2.2.2 = 12 kişi-saat. Deliverable 2 (Data Foundation) kaç kişi-saat?",a:48,w:"2.1 = 6 + 14 = 20, 2.2 = 16 + 12 = 28, toplam 48. Sheet 6'daki değer de 48.",h:"Önce work package'ları (2.1, 2.2), sonra deliverable'ı topla."}]});
+
+mcq($("mc3"),[
+ {q:"Cost performance baseline için hangisi doğrudur?",o:["Zamana yayılmış bir bütçedir (time-phased budget); maliyet performansı buna göre ölçülür","Projenin tek bir toplam rakamıdır, zamanla ilgisi yoktur","Gerçekleşen harcamaların listesidir","Müşteriye verilen fiyat teklifidir"],w:"Baseline, maliyetlerin zaman dilimlerine göre toplanmasıyla kurulur (project schedule + activity cost estimates). Grafiği S-eğrisidir.",x:{2:"Gerçekleşen harcama AC'dir; baseline ise plandır."}},
+ {q:"Cost aggregation (maliyet toplama) hangi sırayla ilerler?",o:["Aktivite → work package → WBS'in üst seviyeleri → tüm proje","Tüm proje → work package → aktivite","Aylar → haftalar → günler","Riskler → reserve → aktivite"],w:"Slayt: activity cost estimates are aggregated by work packages, then for the higher component levels of the WBS, and ultimately for the entire project.",x:{1:"Bu yukarıdan aşağı bölmek; aggregation ise aşağıdan yukarı toplamaktır."}}]);
+
+/* ---------- Durak 4: hocanın S-eğrisi ---------- */
+(function(){const M=["Oca","Şub","Mar","Nis","May","Haz","Tem"],PV=[0,2500,8000,13000,42000,62000,70700],EV=[0,3600,8000,10000,38000],AC=[0,6000,8000,8000,48000];
+  const svg=$("scsvg"),X=i=>80+i*80,Y=v=>262-v/80000*235;
+  for(let v=0;v<=80000;v+=20000){svg.appendChild(S("line",{x1:70,x2:580,y1:Y(v),y2:Y(v),stroke:"#eceff3"}));svg.appendChild(S("text",{x:64,y:Y(v)+4,"font-size":11,fill:"#8a93a1","text-anchor":"end"},fmt(v)))}
+  M.forEach((m,i)=>svg.appendChild(S("text",{x:X(i),y:285,"font-size":12,fill:"#5d6675","text-anchor":"middle"},m)));
+  svg.appendChild(S("text",{x:X(6)-4,y:Y(70700)-10,"font-size":12,fill:"#2f5bd3","text-anchor":"end","font-weight":700},"BAC = 70 700"));
+  const g=S("g",{});svg.appendChild(g);
+  const P=(a,n)=>a.slice(0,n+1).map((v,i)=>(i?"L":"M")+X(i)+","+Y(v)).join(" ");
+  function draw(t){g.innerHTML="";
+    g.appendChild(S("line",{x1:X(t),x2:X(t),y1:18,y2:265,stroke:"#7a5af8","stroke-width":2,"stroke-dasharray":"5 4"}));
+    g.appendChild(S("text",{x:X(t),y:13,"font-size":12,fill:"#7a5af8","text-anchor":"middle","font-weight":700},"BUGÜN (CURRENT)"));
+    g.appendChild(S("path",{d:P(PV,6),fill:"none",stroke:"#2f5bd3","stroke-width":2,"stroke-dasharray":"6 5",opacity:.45}));
+    [[PV,"#2f5bd3"],[EV,"#1f8a4c"],[AC,"#c0392b"]].forEach(([a,c])=>{g.appendChild(S("path",{d:P(a,t),fill:"none",stroke:c,"stroke-width":3}));
+      for(let i=0;i<=t;i++)g.appendChild(S("circle",{cx:X(i),cy:Y(a[i]),r:i===t?5:3,fill:c}))});
+    const pv=PV[t],ev=EV[t],ac=AC[t];
+    $("sctxt").innerHTML="<b>"+M[t]+" sonu:</b> PV = "+fmt(pv)+", EV = "+fmt(ev)+", AC = "+fmt(ac)+" → SV = "+sgn(ev-pv)+", CV = "+sgn(ev-ac)+", SPI = "+(ev/pv).toFixed(2)+", CPI = "+(ev/ac).toFixed(2)+".<br>"+evmText(pv,ev,ac)+(t===4?" <i>(CPI = 0.79: hocanın “for each 1.00 $ spent, 0.79 $ earned value” cümlesindeki sayı.)</i>":"")+(t===2?" <i>(Üç çizgi aynı noktada: her şey planda.)</i>":"");
+    $("scbtn").querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i+1===t))}
+  [1,2,3,4].forEach(t=>{const b=document.createElement("button");b.textContent=M[t];b.onclick=()=>draw(t);$("scbtn").appendChild(b)});draw(4)})();
+
+selects($("sel1"),{id:"sel1",choices:["PV","EV","AC","BAC"],rows:[
+ {t:"Bugüne kadar yapılması <b>planlanan</b> işin bütçesi",a:"PV",h:"Planlanan iş = PV (BCWS)."},
+ {t:"Bugüne kadar <b>gerçekten yapılan</b> işin <b>bütçedeki</b> değeri",a:"EV",h:"Yapılan işin plandaki fiyatı = EV (BCWP)."},
+ {t:"Yapılan iş için <b>gerçekten harcanan</b> para",a:"AC",h:"Gerçek harcama = AC (ACWP)."},
+ {t:"Projenin <b>tamamı</b> için planlanan toplam bütçe",a:"BAC",h:"Budget at Completion."},
+ {t:"Budgeted Cost of Work Scheduled (BCWS)",a:"PV",h:"Scheduled = planlanan → PV."},
+ {t:"Budgeted Cost of Work Performed (BCWP)",a:"EV",h:"Budgeted + Performed → EV."},
+ {t:"Actual Cost of Work Performed (ACWP)",a:"AC",h:"Actual → AC."}]});
+
+calc($("calc3"),{id:"c3",items:[
+ {t:"Boya işi, Çarşamba akşamı: 1. ve 2. oda bitti, 3. oda yarım. Her odanın planlanan fiyatı 1000 TL. <b>EV</b> kaç TL?",a:2500,w:"1000 + 1000 + 500 = 2500. 2. oda 1250'ye mal olsa da EV'de plandaki fiyatı (1000) sayılır.",h:"EV = yapılan işin PLANDAKİ fiyatı. Yarım oda = 500."},
+ {t:"Bir aktivitenin bütçesi 8000 $. Bugün işin %40'ı bitti, şimdiye kadar 4000 $ harcandı. Bu aktivitenin <b>EV</b>'si kaç $?",a:3200,w:"EV = bütçe × tamamlanma oranı = 8000 × 0.40 = 3200. Harcanan 4000 ise AC'dir.",h:"EV, harcanan para değil: bütçe × yüzde."}]});
+
+mcq($("mc4"),[
+ {q:"Hocanın tablosunda Nisan sonu: PV = 13000, EV = 10000. Bu iki sayı neyi söyler?",o:["Planlanandan daha az iş yapılmış: takvimin gerisindeyiz","Bütçeyi aşmışız","Planlanandan fazla iş yapılmış","Hiçbir şey söylemez; AC olmadan yorum yapılamaz"],w:"PV ile EV'yi karşılaştırmak takvim sorusudur. EV < PV → geride. Bütçe sorusu için EV'yi AC ile karşılaştırırız (Nisan'da AC = 8000).",x:{1:"Bütçe yorumu için EV'yi AC ile karşılaştırmak gerekir. Nisan'da AC = 8000 < EV = 10000, yani aslında bütçenin altındayız."}},
+ {q:"Hocanın Ex2'si: PV = 1900, AC = 1700. EV bilinmeden “harcama planın altında, her şey yolunda” denebilir mi?",o:["Hayır; EV olmadan yanıltıcı. EV = 1500 çıkınca hem geride hem bütçeyi aşmış olduğumuz görülür","Evet; AC < PV olduğu için bütçenin altındayız","Evet; PV ve AC yeterlidir","Hayır; çünkü BAC bilinmiyor"],w:"Hocanın vurgusu tam bu: “It seems ok without an EV value…” ama EV ile bakınca SV = −400, CV = −200, en kötü senaryo.",x:{1:"Bu tam hocanın gösterdiği tuzak. Az harcamışız ama az iş de yapmışız; EV olmadan bunu göremeyiz."}},
+ {q:"EV (Earned Value) için hangisi doğrudur?",o:["Yapılan işin bütçedeki (planlanan) değeridir; gerçek harcama değildir","Bugüne kadar harcanan gerçek paradır","Projenin toplam bütçesidir","Gelecekte harcanacak paradır"],w:"EV = BCWP = Budgeted Cost of Work Performed. Gerçek harcama AC'dir.",x:{1:"Bu AC (ACWP).",2:"Bu BAC.",3:"Bu ETC (Durak 6)."}}]);
+
+/* ---------- Durak 5: oyun alanı ---------- */
+(function(){const PR=[["Ex1",1860,1860,1860],["Ex2",1900,1500,1700],["Ex3",2600,2400,2200],["Ex4",1700,1500,1500],["Ex5",1400,1600,1400],["Ex6",2000,2200,2400],["Ex7",2200,2400,2400],["Ex8",2000,2000,2200],["Ex9",1700,1500,1900],["Ex10",1000,0,800],["Ex11",0,700,900],["Boya işi",3000,2500,2750]];
+  const pv=$("pgpv"),ev=$("pgev"),ac=$("pgac"),pre=$("pgpre"),q=$("pgq");
+  /* çeyrek grafiği: x = SPI, y = CPI, 0.5..1.5 */
+  const QX=v=>25+(Math.max(.5,Math.min(1.5,v))-.5)*200,QY=v=>225-(Math.max(.5,Math.min(1.5,v))-.5)*200;
+  q.appendChild(S("rect",{x:125,y:25,width:100,height:100,fill:"#e5f5ec"}));q.appendChild(S("rect",{x:25,y:125,width:100,height:100,fill:"#fbe9e7"}));
+  q.appendChild(S("rect",{x:25,y:25,width:100,height:100,fill:"#fff6e0"}));q.appendChild(S("rect",{x:125,y:125,width:100,height:100,fill:"#fff6e0"}));
+  q.appendChild(S("line",{x1:125,x2:125,y1:25,y2:225,stroke:"#55606f"}));q.appendChild(S("line",{x1:25,x2:225,y1:125,y2:125,stroke:"#55606f"}));
+  [[175,62,"Önde"],[175,76,"Bütçe altı"],[75,62,"Geride"],[75,76,"Bütçe altı"],[175,172,"Önde"],[175,186,"Bütçe aşımı"],[75,172,"Geride"],[75,186,"Bütçe aşımı"]].forEach(a=>q.appendChild(S("text",{x:a[0],y:a[1],"font-size":11,"text-anchor":"middle",fill:"#55606f"},a[2])));
+  q.appendChild(S("text",{x:125,y:243,"font-size":11,"text-anchor":"middle",fill:"#5d6675"},"SPI → (1 ortada)"));
+  q.appendChild(S("text",{x:12,y:125,"font-size":11,"text-anchor":"middle",fill:"#5d6675",transform:"rotate(-90 12 125)"},"CPI → (1 ortada)"));
+  q.appendChild(S("text",{x:125,y:16,"font-size":11,"text-anchor":"middle",fill:"#5d6675"},"x = SPI, y = CPI"));
+  const dot=S("circle",{r:8,fill:"#7a5af8",stroke:"#fff","stroke-width":2});q.appendChild(dot);
+  function up(){const P=+pv.value,E=+ev.value,A=+ac.value;$("pgpvv").textContent=fmt(P);$("pgevv").textContent=fmt(E);$("pgacv").textContent=fmt(A);
+    const sv=E-P,cv=E-A,spi=P?E/P:null,cpi=A?E/A:null;
+    const k=(n,v,f,cls)=>'<div class="kpi '+cls+'">'+n+"<b>"+v+"</b><small>"+f+"</small></div>";
+    const c=v=>v>0?"g":v<0?"r":"";
+    $("pgk").innerHTML=k("SV",sgn(sv),"EV − PV",c(sv))+k("CV",sgn(cv),"EV − AC",c(cv))+k("SPI",spi===null?"—":spi.toFixed(2),"EV / PV",spi===null?"":c(spi-1))+k("CPI",cpi===null?"—":cpi.toFixed(2),"EV / AC",cpi===null?"":c(cpi-1));
+    let v=evmText(P,E,A);
+    if(cpi!==null&&cpi>0)v+=" Harcanan her 1.00'a <b>"+cpi.toFixed(2)+"</b>'lik iş (earned value) karşılık geliyor.";
+    $("pgv").innerHTML="🧭 "+v;
+    const sx=spi===null?(E>0?1.5:1):spi,cy=cpi===null?1:cpi;dot.setAttribute("cx",QX(sx));dot.setAttribute("cy",QY(cy))}
+  function set(p){pv.value=p[1];ev.value=p[2];ac.value=p[3];pre.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.textContent===p[0]));up()}
+  PR.forEach(p=>{const b=document.createElement("button");b.textContent=p[0];b.onclick=()=>set(p);pre.appendChild(b)});
+  [pv,ev,ac].forEach(x=>x.oninput=()=>{pre.querySelectorAll("button").forEach(b=>b.classList.remove("on"));up()});
+  set(PR[1])})();
+
+buckets($("bk2"),{id:"bk2",buckets:["Ahead + under budget <small>(en iyi)</small>","Ahead + over budget","Behind + under budget","Behind + over budget <small>(en kötü)</small>"],items:[
+  {t:"Ex2: 1900 / 1500 / 1700",b:"3",h:"SV = 1500 − 1900 = −400 (geride), CV = 1500 − 1700 = −200 (aşmış). Hocanın “worst scenario”su."},
+  {t:"Ex3: 2600 / 2400 / 2200",b:"2",h:"SV = −200 (geride), CV = +200 (bütçe altı). “Some good news and bad news.”"},
+  {t:"Ex5: 1400 / 1600 / 1400",b:"0",h:"SV = +200, CV = +200. İkisi de artı: en iyi bölge."},
+  {t:"Ex6: 2000 / 2200 / 2400",b:"1",h:"SV = +200 (önde), CV = −200 (aşmış)."},
+  {t:"Ex9: 1700 / 1500 / 1900",b:"3",h:"SV = −200, CV = −400: geride ve aşmış."},
+  {t:"Ex10: 1000 / 0 / 800",b:"3",h:"SV = −1000, CV = −800. Hiç iş yapılmamış ama 800 harcanmış."},
+  {t:"Ex11: 0 / 700 / 900",b:"1",h:"SV = +700 (iş erken başlamış), CV = −200 (aşmış)."},
+  {t:"Hocanın tablosu, Şubat: 2500 / 3600 / 6000",b:"1",h:"SV = +1100 (önde), CV = −2400 (aşmış)."},
+  {t:"Hocanın tablosu, Nisan: 13000 / 10000 / 8000",b:"2",h:"SV = −3000 (geride), CV = +2000 (bütçe altı)."},
+  {t:"Boya işi, Çarşamba: 3000 / 2500 / 2750",b:"3",h:"SV = −500, CV = −250: geride ve aşmış."}]});
+
+const C9=["On schedule · On budget","On schedule · Under budget","On schedule · Over budget","Ahead · On budget","Ahead · Under budget","Ahead · Over budget","Behind · On budget","Behind · Under budget","Behind · Over budget"];
+selects($("sel2"),{id:"sel2",choices:C9,rows:[
+ {t:"PV 10 · EV 10 · AC 10",a:C9[0],h:"PV 10 · EV 10 · AC 10: SV = 0 ve CV = 0 → on schedule, on budget (Ex1 gibi ideal durum)."},
+ {t:"PV 20 · EV 20 · AC 15",a:C9[1],h:"PV 20 · EV 20 · AC 15: SV = 0 (on schedule), CV = +5 (under budget)."},
+ {t:"PV 10 · EV 10 · AC 15",a:C9[2],h:"PV 10 · EV 10 · AC 15: SV = 0 (on schedule), CV = −5 (over budget). Ex8 gibi."},
+ {t:"PV 15 · EV 20 · AC 20",a:C9[3],h:"PV 15 · EV 20 · AC 20: SV = +5 (ahead), CV = 0 (on budget). Ex7 gibi."},
+ {t:"PV 20 · EV 15 · AC 15",a:C9[6],h:"PV 20 · EV 15 · AC 15: SV = −5 (behind), CV = 0 (on budget). Ex4 gibi."},
+ {t:"PV 25 · EV 20 · AC 15",a:C9[7],h:"PV 25 · EV 20 · AC 15: SV = −5 (behind), CV = +5 (under budget)."}]});
+
+calc($("calc4"),{id:"c4",items:[
+ {t:"Ex2 (PV = 1900, EV = 1500, AC = 1700): <b>SV</b> kaç?",a:-400,w:"SV = EV − PV = 1500 − 1900 = −400 → behind schedule.",h:"SV = EV − PV. EV başta!"},
+ {t:"Ex2: <b>CV</b> kaç?",a:-200,w:"CV = EV − AC = 1500 − 1700 = −200 → over budget.",h:"CV = EV − AC."},
+ {t:"Ex2: <b>SPI</b> kaç? (2 basamak)",a:0.79,w:"SPI = 1500 / 1900 = 0.79 < 1 → behind schedule.",h:"SPI = EV / PV. Nokta ile yaz: 0.79"},
+ {t:"Ex2: <b>CPI</b> kaç? (2 basamak)",a:0.88,w:"CPI = 1500 / 1700 = 0.88 → “for each 1.00 $ spent, 0.88 $ earned value.”",h:"CPI = EV / AC."},
+ {t:"Ex9 (PV = 1700, EV = 1500, AC = 1900): <b>CV</b> kaç?",a:-400,w:"CV = 1500 − 1900 = −400. Hoca: “over budget (%27)” (400 / 1500).",h:"CV = EV − AC."},
+ {t:"Ex11 (PV = 0, EV = 700, AC = 900): <b>SV</b> kaç?",a:700,w:"SV = 700 − 0 = +700: iş plandan erken başlamış, takvimin önündeyiz. (CV = −200, yani bütçeyi aşmışız.)",h:"SV = EV − PV; PV = 0."}]});
+
+mcq($("mc5"),[
+ {q:"CPI = 0.88 ne anlama gelir?",o:["Harcanan her 1.00 $'a 0.88 $'lık iş (earned value) karşılık geliyor: bütçe aşılmış","Planlanan işin %88'i yapılmış: takvimin gerisindeyiz","Bütçenin %12'si henüz harcanmamış","Proje %88 oranında tamamlanmış"],w:"CPI = EV / AC: verim, para tarafı. 1'den küçük → over budget.",x:{1:"Bu SPI'ın yorumu (EV / PV): takvim tarafı."}},
+ {q:"Hocanın Ex8'i: PV = 2000, EV = 2000, AC = 2200. Doğru yorum hangisi?",o:["Tam takviminde (SV = 0) ama bütçeyi 200 aşmış (CPI = 0.91)","Takvimin gerisinde ve bütçeyi aşmış","Takvimin önünde ve bütçenin altında","Tam takviminde ve tam bütçesinde"],w:"SV = 2000 − 2000 = 0, CV = 2000 − 2200 = −200, CPI = 0.91.",x:{1:"SV = EV − PV = 0: takvimde bir sapma yok."}}]);
+
+/* ---------- Durak 6 ---------- */
+calc($("calc5"),{id:"c5",items:[
+ {t:"<b>EAC1</b> (problem is over) kaç?",a:4250,w:"EAC1 = (BAC + AC) − EV = (4000 + 2750) − 2500 = 4250.",h:"EAC1 = (BAC + AC) − EV"},
+ {t:"<b>EAC2</b> (problem is going on) kaç?",a:4400,w:"CPI = 2500 / 2750 ≈ 0.909. EAC2 = 4000 / 0.909 = 4000 × 2750 / 2500 = 4400.",h:"EAC2 = BAC / CPI. Kolay yol: BAC × AC / EV"},
+ {t:"EAC2'ye göre <b>ETC</b> kaç? (bundan sonra daha ne kadar harcanacak)",a:1650,w:"ETC2 = EAC2 − AC = 4400 − 2750 = 1650.",h:"ETC = EAC − AC"},
+ {t:"EAC2'ye göre <b>VAC</b> kaç? (hocanın formülüyle)",a:400,w:"VAC2 = EAC2 − BAC = 4400 − 4000 = +400 → sonunda bütçeyi 400 aşmış olacağız.",h:"Hocanın slaytı: VAC = EAC − BAC"},
+ {t:"Hocanın aylık tablosu, Mayıs sonu: BAC = 70700, EV = 38000, AC = 48000. <b>EAC1</b> kaç?",a:80700,w:"(70700 + 48000) − 38000 = 80700. (Sorun devam ederse EAC2 = 70700 / 0.79 ≈ 89 305 olurdu.)",h:"EAC1 = (BAC + AC) − EV"}]});
+
+mcq($("mc6"),[
+ {q:"Proje yöneticisi bugünkü sapmanın tek seferlik olduğunu (atypical) ve bir daha olmayacağını düşünüyor. Hangi EAC formülünü kullanmalı?",o:["EAC1 = (BAC + AC) − EV (“problem is over”)","EAC2 = BAC / CPI (“problem is going on”)","ETC = EAC − AC","VAC = EAC − BAC"],w:"Atypical variance → kalan iş plana göre gider → EAC1. Typical (devam eden) → EAC2.",x:{1:"EAC2, şimdiki verimin sonuna kadar süreceğini varsayar (typical variance)."}},
+ {q:"ETC (Estimate to Complete) hangi soruya cevap verir?",o:["Bundan sonra projeyi bitirmek için daha ne kadar harcayacağız?","Projenin toplamı kaça mal olacak?","Sonunda bütçeden ne kadar sapacağız?","Bugüne kadar ne kadar harcadık?"],w:"ETC = EAC − AC: kalan kısım. Toplam = EAC, sondaki sapma = VAC, bugüne kadarki harcama = AC.",x:{1:"Bu EAC.",2:"Bu VAC.",3:"Bu AC."}}]);
+
+/* ---------- Test ---------- */
+buckets($("bk3"),{id:"bk3",buckets:["Estimate Costs","Determine Budget","Control Costs"],items:[
+  {t:"Analogous estimating",b:"0",h:"Maliyet tahmin tekniği: Estimate Costs."},
+  {t:"Three-point estimate",b:"0",h:"Tahmin tekniği: Estimate Costs."},
+  {t:"Activity cost estimates (çıktı)",b:"0",h:"Estimate Costs'un çıktısı."},
+  {t:"ROM ve definitive estimate",b:"0",h:"Tahmin türleri: Estimate Costs çıktıları."},
+  {t:"Cost aggregation",b:"1",h:"Tahminleri toplama: Determine Budget'ın aracı."},
+  {t:"Cost performance baseline (çıktı)",b:"1",h:"Zamana yayılmış bütçe: Determine Budget'ın çıktısı."},
+  {t:"Earned value management",b:"2",h:"Control Costs'un aracı."},
+  {t:"Forecasting (EAC, ETC)",b:"2",h:"Geleceği tahmin etmek: Control Costs."},
+  {t:"Variance analysis",b:"2",h:"Sapma analizi: Control Costs."},
+  {t:"Work performance information (girdi)",b:"2",h:"Hangi işin bitip ne harcandığı bilgisi: Control Costs'un girdisi."}]});
+
+mcq($("mc7"),[
+ {q:"Hocanın büyük örneği (slayt 60–61): PV = 376,200, EV = 362,000, AC = 351,350. Proje nerede?",o:["Takvimin gerisinde ama bütçenin altında (SPI ≈ 0.96, CPI ≈ 1.03)","Takvimin önünde ve bütçenin altında","Takvimin gerisinde ve bütçeyi aşmış","Takvimin önünde ama bütçeyi aşmış"],w:"SV = 362,000 − 376,200 = −14,200 (geride), CV = 362,000 − 351,350 = +10,650 (bütçe altı). Slayttaki çözüm: SPI = 0.96, CPI = 1.03."},
+ {q:"Aynı örnekte BAC = 500,000 ve CPI ≈ 1.03. EAC2 = BAC / CPI yaklaşık kaçtır?",o:["≈ 485,000","≈ 515,000","≈ 500,000","≈ 362,000"],w:"500,000 / 1.03 ≈ 485,000 (slayttaki çözümde de EAC = 485,000). CPI > 1 olduğu için toplam maliyet bütçenin altında tahmin ediliyor.",x:{1:"CPI ile çarpmadın mı? EAC2 = BAC / CPI; CPI > 1 ise EAC, BAC'den küçük çıkar."}},
+ {q:"Earned Value Management hangi sürecin aracıdır (tool & technique)?",o:["Control Costs","Estimate Costs","Determine Budget","Develop Schedule"],w:"EVM, Control Costs'un en önemli aracıdır; Project Schedule ve Cost performance baseline üzerine kurulur."},
+ {q:"Hocanın Ex10'u: PV = 1000, EV = 0, AC = 800. Doğru yorum?",o:["1000'lik iş planlanmış, hiç iş yapılmamış ama 800 harcanmış: SV = −1000, CV = −800","Bütçenin altındayız çünkü AC < PV","Takvimdeyiz çünkü henüz iş başlamadı","SPI = 1, CPI = 0"],w:"Hoca: “Tough!!! We have planned to perform work of 1,000 $, but we could achieve nothing. Besides, we have spent 800 $.”",x:{1:"AC'yi PV ile karşılaştırmak yanıltır (Ex2 tuzağı). EV = 0: hiçbir şey kazanılmamış."}},
+ {q:"Hocanın Ex11'inde PV = 0, EV = 700, AC = 900. Bu nasıl olabilir?",o:["İş plandan erken başlamış: SV = +700 (önde), CV = −200 (aşmış)","Hesap hatası; PV hiçbir zaman 0 olamaz","Proje bitmiş","İş hiç başlamamış"],w:"Hoca: “Work started earlier than we planned.” PV = 0 olduğu için SPI hesaplanamaz (0'a bölünmez)."},
+ {q:"Cost performance baseline hangi ikisinin birleşimiyle kurulur?",o:["Project schedule + activity cost estimates","WBS + risk register","Actual cost + earned value","Contracts + pricing"],w:"Slayt 31: Project Schedule + Activity Cost Estimates → zamana yayılmış bütçe."},
+ {q:"Hocanın formülüyle VAC = EAC − BAC = +400 çıktı. Anlamı nedir?",o:["Proje bittiğinde bütçeyi yaklaşık 400 aşmış olmayı bekliyoruz","Proje bittiğinde bütçenin 400 altında kalacağız","Bundan sonra daha 400 harcayacağız","Bugüne kadar 400 fazla harcadık"],w:"Hocanın yazışında EAC − BAC artıysa tahmini toplam, bütçeden büyük: aşım. (PMBOK BAC − EAC yazar, orada aynı durum −400 olur.)",x:{2:"Bu ETC'nin sorusu (EAC − AC).",3:"Bugüne kadarki sapma CV'dir (EV − AC)."}},
+ {q:"Bütçesi 8000 $ olan bir işin %50'si bitti ve şimdiye kadar 5000 $ harcandı. Planlanan değer (PV) 6000 $. Hangisi doğru?",o:["EV = 4000; SV = −2000 ve CV = −1000: geride ve aşmış","EV = 5000; proje bütçede","EV = 6000; proje planda","EV = 4000; SV = +2000: önde"],w:"EV = 8000 × 0.5 = 4000. SV = 4000 − 6000 = −2000, CV = 4000 − 5000 = −1000.",x:{1:"5000 harcanan para, yani AC. EV = bütçe × tamamlanma oranı."}}]);
+</script>
+</body>
+</html>

@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIS411 · 6. Ders: Giriş – proje yönetiminin temelleri</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+/* organizasyon yapısı görseli */
+.orgsl{display:flex;flex-direction:column;gap:4px;margin:6px 0 10px}
+.orgsl input[type=range]{max-width:100%}
+.orglab{display:grid;grid-template-columns:repeat(5,1fr);font-size:12px;color:var(--muted);text-align:center}
+.orglab span{cursor:pointer}
+.orglab span.on{color:var(--accent);font-weight:700}
+.meters{display:grid;gap:8px;margin-top:12px}
+.meter{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;font-size:14px}
+.meter .mb{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.meter .mb i{display:block;height:100%;background:var(--accent);transition:width .45s}
+.meter .lv{font-size:13px;color:var(--muted)}
+.meter .pill{display:inline-block;padding:2px 10px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:13px}
+@media (max-width:640px){.meter{grid-template-columns:1fr}}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;font-size:14px}
+.pc div{border-radius:8px;padding:8px 12px}
+.pc .plus{background:var(--ok-soft)} .pc .minus{background:var(--bad-soft)}
+.pc ul{margin:4px 0 0;padding-left:18px}
+@media (max-width:640px){.pc{grid-template-columns:1fr}}
+#orgsvg text{font-family:system-ui}
+/* süreç grubu × bilgi alanı ızgarası */
+.gridwrap{overflow-x:auto}
+table.pg{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+table.pg th,table.pg td{border:1px solid var(--line);padding:4px 5px;vertical-align:top}
+table.pg th{background:#f1f3f7;font-size:12px;color:var(--muted);font-weight:600}
+table.pg td.c{cursor:pointer;min-width:92px;height:38px;background:#fff}
+table.pg td.c:hover{background:var(--accent-soft)}
+table.pg td.c.no{background:var(--bad-soft);transition:background .3s}
+table.pg td.ka{font-weight:600;white-space:nowrap}
+table.pg td.ka small{display:block;font-weight:400;color:var(--muted)}
+table.pg .pz{display:block;background:var(--ok-soft);border:1px solid var(--ok);border-radius:6px;padding:1px 5px;margin:2px 0;font-size:12px;line-height:1.3}
+table.pg .gh{display:block;color:#8a93a1;font-size:11.5px;line-height:1.3;margin:2px 0}
+.cur{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding:10px 12px;border:2px solid var(--accent);border-radius:10px;background:var(--accent-soft)}
+.cur b.pn{font-size:17px}
+.cur small{color:var(--muted)}
+</style>
+</head>
+<body data-page="ders6">
+<header class="top"><div class="in">
+  <h1><a class="home" href="index.html">← Ana sayfa</a>6. Ders: Giriş – proje yönetiminin temelleri</h1>
+  <nav><a href="#s0">Başla</a><a href="#s1">1 Proje nedir</a><a href="#s2">2 Proje yönetimi</a><a href="#s3">3 Paydaşlar</a><a href="#s4">4 Organizasyon</a><a href="#s5">5 Süreçler</a><a href="#s6">6 Temel terimler</a><a href="#s7">Test</a></nav>
+  <div class="prog"><div class="bar"><i id="pb"></i></div><span id="pn">0 / 0</span></div>
+</div></header>
+
+<main>
+
+<section id="s0">
+  <div class="card lesson intro">
+    <div class="kicker">Hoş geldin 👋</div>
+    <h2>Bugünkü ders: Proje yönetiminin temel taşları</h2>
+    <p><b>Hangi slayt?</b> Hocanın <b>“00 – Introduction 1”</b> ve <b>“00 – Introduction 2”</b> slaytları (dönemin ilk iki dersi).</p>
+    <p><b>Ne kadar sürer?</b> Yaklaşık <b>35 dakika</b>: 15 dakika okuma, 20 dakika alıştırma.</p>
+    <p><b>Bu konu sınav için neden önemli? Üç sebep:</b></p>
+    <div class="step"><b class="n">1</b><div><b>Temel kavram soruları buradan gelir.</b> Hoca sınavda “temel prensipleri” soracağını söyledi. “Bu bir proje mi, operasyon mu?”, “Bu hangi organizasyon yapısı?”, “Bu süreç hangi süreç grubunda?” tam bu dersin soruları.</div></div>
+    <div class="step"><b class="n">2</b><div><b>Sınavda sık karışan ikililer burada.</b> Weak matrix ile strong matrix, program ile portfolio, OPA ile EEF, “monitoring & controlling sadece sonda mı?” Bu derste hepsini ayırt etmeyi öğreneceksin.</div></div>
+    <div class="step"><b class="n">3</b><div><b>Kendi projenden örnek verebilirsin.</b> Açık uçlu bir soruda “örnek ver” denirse kendi projemiz hazır bir örnek: neden bir proje, paydaşları kim, hangi belge hangi süreç grubunda.</div></div>
+    <p style="margin-top:12px"><b>Yol haritası: 6 durak</b></p>
+    <table class="t road">
+      <tr><td>Durak 1</td><td>Proje nedir? Operasyon, program, portfolio farkı</td><td>~7 dk</td></tr>
+      <tr><td>Durak 2</td><td>Proje yönetimi ve başarılı proje: 4 temel unsur</td><td>~5 dk</td></tr>
+      <tr><td>Durak 3</td><td>Paydaşlar (stakeholders)</td><td>~5 dk</td></tr>
+      <tr><td>Durak 4</td><td>Organizasyon yapıları ve PMO</td><td>~7 dk</td></tr>
+      <tr><td>Durak 5</td><td>Yaşam döngüsü, 5 süreç grubu, 9 bilgi alanı</td><td>~7 dk</td></tr>
+      <tr><td>Durak 6</td><td>Temel terimler: baseline, OPA, EEF, olgunluk</td><td>~4 dk</td></tr>
+    </table>
+    <div class="story"><h4>📖 Ders boyunca tek bir hikâye kullanacağız</h4>
+      <b>“Köşe Kahve”</b> adında bir kafe zinciri var. Şirketin bölümleri var: satınalma, pazarlama, finans, mühendislik. Sen de <b>yeni bir şube açma işini</b> üstleniyorsun. Her yeni kavramı önce bu şube açılışıyla anlatacağım. Sonra hocanın resmi adını vereceğim, en son da kendi projemizden bir örnek göstereceğim.</div>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="kicker">Durak 1 / 6 · ~7 dk</div>
+  <h2>Proje nedir? Operasyondan, programdan, portfolyodan farkı</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Bir işin proje mi operasyon mu olduğunu iki soruyla ayırt etmek. Program, portfolio ve subproject'i karıştırmamak. Projelerin neden başlatıldığını bilmek.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Şube açmak ile kahve satmak aynı şey mi?</h4>
+      <div class="step"><b class="n">1</b><div><b>Yeni şubeyi açmak</b>: Mart'ta “açalım” denir, 1 Eylül'de açılış yapılır. Bir <b>başı ve sonu</b> var. Bu adres, bu dekor, bu menü <b>bir daha aynen olmayacak</b>. Açılış günü iş biter, açılış ekibi dağılır. Bu bir <b>proje</b>.</div></div>
+      <div class="step"><b class="n">2</b><div>Ertesi sabahtan itibaren <b>her gün aynı kahveyi</b> yapıp satmak. Bitiş tarihi yok, her gün aynı iş tekrar ediyor. Amaç şirketi ayakta tutmak. Bu bir <b>operasyon</b>. Proje bitince şube operasyona <b>devredilir</b>.</div></div>
+      <div class="step"><b class="n">3</b><div>Dekor başta kafanda net değil. Mimar çizdikçe, malzeme seçtikçe <b>adım adım netleşir</b>. Buna <b>progressive elaboration</b> denir.</div></div>
+      <div class="step"><b class="n">4</b><div>Zincir bu yıl <b>İstanbul'da 5 yeni şube</b> açıyor. Bu şubeler birbirine bağlı (aynı tedarikçi, aynı tasarımcı), birlikte yönetilince daha ucuza ve daha kolay iş çıkar. Bu 5 projelik grup bir <b>program</b>.</div></div>
+      <div class="step"><b class="n">5</b><div>Patronun bütün yatırımları: şubeler, bir kavurma tesisi, bir online satış sitesi. Birbirleriyle ilgisi az, ama hepsi “büyümek” hedefine hizmet ediyor. Bu bütün bir <b>portfolio</b>.</div></div>
+      <div class="step"><b class="n">6</b><div>Şubenin mobilyalarını dışarıdan bir <b>marangoza</b> yaptırıyorsun. Projenin bu parçası dışarıya verildi: <b>subproject</b>.</div></div>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><b>Project</b>: “A temporary endeavor with a beginning and an end, that creates a unique product, service or result.” İki anahtar kelime:</p>
+    <table class="t">
+      <tr><th style="width:170px">Özellik</th><th>Ne demek?</th></tr>
+      <tr><td><span class="en">Temporary</span> (geçici)</td><td>Kesin bir başı ve sonu var, sürekli değil. Hedefe ulaşınca biter; ekip dağılır (<span class="en">team disbanded upon completion</span>).</td></tr>
+      <tr><td><span class="en">Unique</span> (benzersiz)</td><td>Ürün ya da hizmet başkalarından bir yönüyle farklı. Özellikleri <span class="en">progressively elaborated</span>: zamanla, adım adım netleşir.</td></tr>
+    </table>
+    <table class="t" style="margin-top:10px">
+      <tr><th style="width:170px"></th><th>Project</th><th>Operations</th></tr>
+      <tr><td>Süre</td><td>Geçici, bitiş tarihi var</td><td>Sürekli (<span class="en">ongoing</span>), bitiş tarihi yok</td></tr>
+      <tr><td>Sonuç</td><td>Benzersiz bir ürün, hizmet ya da sonuç</td><td>Tekrar eden (<span class="en">repetitive</span>) iş, her seferinde aynı sonuç</td></tr>
+      <tr><td>Amaç</td><td>Hedefine ulaşıp sona ermek</td><td>Organizasyonu çalışır tutmak</td></tr>
+    </table>
+    <p style="margin-top:10px"><b>Hocanın proje örnekleri:</b> Dünya Kupası düzenlemek, Everest tırmanışı, kitap yayımlamak, bina inşa etmek, reklam filmi çekmek, yeni bilgi sistemi geliştirmek, yeni bir taşıt tasarlamak, bilimsel araştırma yapmak, seçim kampanyası yürütmek.</p>
+    <table class="t" style="margin-top:6px">
+      <tr><th style="width:170px">Terim</th><th>Ne demek?</th></tr>
+      <tr><td><span class="en">Program</span></td><td>Birbiriyle <b>ilişkili</b> projelerden oluşan grup. Birlikte (koordineli) yönetilir, çünkü bu tek tek yönetince elde edilemeyen fayda ve kontrol sağlar.</td></tr>
+      <tr><td><span class="en">Portfolio</span></td><td>Belli bir <b>stratejik iş hedefine</b> ulaşmak için bir araya getirilmiş projeler ya da programlar. Birbirleriyle ilgili olmayabilirler; ortak noktaları aynı stratejik hedefe hizmet etmeleri.</td></tr>
+      <tr><td><span class="en">Subproject</span></td><td>Projenin, çoğu zaman <b>dışarıya verilen</b> (<span class="en">contracted out</span>) bir parçası.</td></tr>
+    </table>
+    <div class="tip">💡 <b>Ezber hilesi:</b> Program = <b>ilişkili</b> projeler, birlikte yönetiliyor. Portfolio = <b>strateji</b> için seçilmiş projeler, birbirleriyle ilgisiz olabilir. Program büyük bir proje gibi, portfolio ise bir yatırım sepeti gibi.</div>
+    <p><b>Projeler neden başlatılır?</b> (<span class="en">Project initiation: needs &amp; demands</span>, hocanın örnekleriyle)</p>
+    <table class="t">
+      <tr><th style="width:200px">Sebep</th><th>Hocanın örneği</th></tr>
+      <tr><td><span class="en">Market demand</span></td><td>Az yakıt tüketen araçlar</td></tr>
+      <tr><td><span class="en">Organizational need</span></td><td>Etkili bir muhasebe sistemi</td></tr>
+      <tr><td><span class="en">Customer request</span></td><td>Açık deniz yarışı için bir yat</td></tr>
+      <tr><td><span class="en">Technological advance</span></td><td>İnternet bankacılığı</td></tr>
+      <tr><td><span class="en">Legal requirement</span></td><td>Katalitik konvertör (egzoz filtresi) zorunluluğu</td></tr>
+      <tr><td><span class="en">Social need</span></td><td>Sağlık ya da kültür projeleri</td></tr>
+    </table>
+    </div>
+    <div class="proj">📁 <b>Sınavda kendi projenden örnek vermek istersen:</b> Bizim “EV Charging Station Location Efficiency” çalışmamız bir <b>proje</b>. <b>Temporary:</b> 30 Ekim 2026'da başladı, 10 Haziran 2027'deki final sunumuyla bitiyor (160 iş günü); sonra ekip dağılıyor. <b>Unique:</b> Beylikdüzü'ndeki şarj istasyonlarının ne kadar kullanıldığını ilk kez ölçüp konumla karşılaştırıyor. <b>Progressive elaboration:</b> kayıt yöntemi başta belli değildi; EPDK veri iznini vermeyince netleşti (M3, 10 Aralık: “recording method fixed”). Buna karşılık Şarj@TR uygulamasının her gün soket durumunu göstermesi, EPDK'nın <b>operasyonu</b>: bitmeyen, her gün tekrar eden bir iş.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Hangisi proje değildir?” (aylık maaş ödemesi gibi tekrar eden bir iş) · “Program ile portfolio farkı?” · “Progressive elaboration ne demek?” · “İnternet bankacılığı projesi hangi ihtiyaçtan doğar?” (technological advance)</div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Proje mi, operasyon mu?</h3>
+    <div class="how">İki soru sor: “Bir bitiş tarihi var mı?” ve “Sonuç benzersiz mi, yoksa her seferinde aynı mı?” Bir karta tıkla, sonra kutuya tıkla.</div>
+    <div id="bk1"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Project, program, portfolio, subproject?</h3>
+    <div class="how">Önce sor: “Tek bir iş mi, ilişkili işlerin grubu mu, strateji için seçilmiş bir sepet mi, yoksa dışarıya verilen bir parça mı?”</div>
+    <div id="sel1"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Bu proje neden başlatıldı?</h3>
+    <div class="how">Hocanın altı sebebinden birini seç.</div>
+    <div id="sel2"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc1"></div></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="kicker">Durak 2 / 6 · ~5 dk</div>
+  <h2>Proje yönetimi ve başarılı proje: 4 temel unsur</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Proje yönetiminin tanımı, başarılı bir projenin 4 unsuru (scope, time, cost, quality) ve bir proje yöneticisinde hangi becerilerin olması gerektiği.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Şube açılışında dört şeyi aynı anda tutman lazım</h4>
+      <p>📋 <b>Ne yapacağız?</b> 40 kişilik oturma alanı, 12 içecekli menü. → <b>Scope</b> (kapsam)</p>
+      <p>📅 <b>Ne zaman?</b> Açılış 1 Eylül. → <b>Time</b> (zaman)</p>
+      <p>💰 <b>Kaça?</b> 2 milyon TL. → <b>Cost</b> (maliyet)</p>
+      <p>⭐ <b>Ne kadar iyi?</b> Kahve doğru sıcaklıkta, hijyen belgesi tam. → <b>Quality</b> (kalite)</p>
+      <p>Patron bir gün “bir de tatlı mutfağı ekleyelim” diyor. Kapsam büyüdü. Şimdi ya açılış gecikecek, ya bütçe artacak, ya da bir yerden kaliteden kısılacak. <b>Birini oynatınca diğerleri de oynar.</b> Senin işin bu dördünü dengede tutmak.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><b>Project management</b>: “the application of knowledge, skills, tools, and techniques to project activities to meet the project requirements.” Yani bilgiyi, beceriyi, araçları ve teknikleri proje işlerine uygulayıp proje gereksinimlerini karşılamak.</p>
+    <p><b>4 Major Elements of Projects</b> (<span class="en">management triangle</span>): <span class="en">Scope</span> (hedeflenen sonuçlar), <span class="en">Time</span>, <span class="en">Cost</span>, <span class="en">Quality</span> (performans, özellikler, gereksinimler). Proje yönetimi bir <b>optimizasyon</b> işidir: kapsam; <b>en uygun süre</b>, <b>en uygun maliyet</b> ve <b>hedef kalite</b> ile tamamlanır.</p>
+    <div class="tip">✅ <b>Başarılı proje</b> (<span class="en">successful project</span>): hedeflenen <b>kapsamı</b>, <b>zamanında</b>, <b>bütçe sınırları içinde</b> ve <b>şartnameye</b> (<span class="en">specifications</span>, kalite) uygun teslim eden projedir.</div>
+    <table class="t">
+      <tr><th style="width:230px">Proje yöneticisinde olması gereken</th><th>Örnekler</th></tr>
+      <tr><td><span class="en">General management knowledge &amp; skills</span></td><td>Finansal yönetim, insan kaynakları yönetimi, planlama</td></tr>
+      <tr><td><span class="en">Interpersonal skills</span> (insan ilişkileri becerileri)</td><td>Etkili iletişim (sözlü ve yazılı), organizasyonu etkileme, liderlik, motivasyon, müzakere ve çatışma yönetimi (<span class="en">negotiation &amp; conflict management</span>), problem çözme</td></tr>
+      <tr><td><span class="en">Areas of expertise</span></td><td>O alana özgü eğitim ve beceri (ör. inşaatta mühendislik bilgisi)</td></tr>
+    </table>
+    <p style="margin-top:10px"><b>Projeler neden başarısız olur?</b> (<span class="en">Sources of project failures</span>) Hedef ve ihtiyaçların kötü tanımlanması · standart bir proje yönetimi metodolojisinin olmaması · kültürel farklılıklar · üst yönetim desteğinin olmaması · zayıf ve yetersiz planlama · risk analizinin yapılmaması · değişikliklerin iyi yönetilmemesi · yetersiz proje yönetimi ya da yöneticisi.</p>
+    <p><b>Başarı neye bağlı?</b> Şirket stratejisiyle uyumlu bir proje yönetimi <b>metodolojisi</b>, onu uygulayabilecek bir <b>proje yöneticisi</b> ve proje yönetimi felsefesiyle uyumlu bir <b>organizasyon yapısı ve kültürü</b>.</p>
+    </div>
+    <div class="proj">📁 <b>Sınavda kendi projenden örnek vermek istersen:</b> Bizim charter'daki “Project Objectives” bu dört unsuru karşılıyor. <b>Scope:</b> WBS'in 8 ana teslimatının hepsi tamamlanıp kabul edilecek. <b>Time:</b> proje 10 Haziran 2027'de bitecek. <b>Cost:</b> para bütçesi yok, maliyet zamanla planlandı: cost baseline 867,4 kişi-saat. <b>Quality:</b> kabul kriterleri, ör. pilottan sonra en az 12 haftalık günlük kayıt.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Başarılı bir projenin unsurları nelerdir?” · “Hangisi bir interpersonal skill'dir?” (müzakere, liderlik; finansal yönetim değil) · “Projeler neden başarısız olur? İki sebep yazın.”</div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Hangi unsur? Scope, time, cost, quality</h3>
+    <div class="how">Her cümle 4 unsurdan hangisiyle ilgili? Kendine sor: “ne / ne zaman / kaça / ne kadar iyi?”</div>
+    <div id="sel3"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc2"></div></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="kicker">Durak 3 / 6 · ~5 dk</div>
+  <h2>Paydaşlar (stakeholders)</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Paydaş kimdir, kilit paydaşlar (sponsor, müşteri, performing organization, PM) ne yapar, paydaşların etkisi zamanla nasıl değişir.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Şube açılışında kimler var?</h4>
+      <p>👷 <b>İşin içinde olanlar:</b> sen (açılış yöneticisi), ekibin (barista şefi, usta), parayı veren patron, kahve çekirdeği tedarikçisi, mobilyaları yapan marangoz, ruhsatı veren belediye.</p>
+      <p>🏠 <b>İşin içinde olmayan ama etkilenenler:</b> şubeye gelecek müşteriler (olumlu), üst kattaki komşular (gürültüden <b>olumsuz</b>), yan dükkândaki rakip kafe (<b>olumsuz</b>).</p>
+      <p>Hepsi <b>paydaş</b>. Etkisi olumlu da olabilir, olumsuz da.</p>
+      <p>⏳ Patron en başta “dekor şöyle olsun” derse, değiştirmek kolaydır. Duvarlar boyandıktan sonra söylerse çok zordur. Paydaşların etkisi <b>başta yüksek, zamanla azalır</b>.</p>
+      <p>🔄 Açılışa bir ay kala apartman yöneticisi şikâyet etti: listende olmayan yeni bir paydaş çıktı. Paydaşları belirlemek <b>bir kerelik iş değildir</b>.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><b>Stakeholders</b>: projede aktif olarak yer alan ya da çıkarları projenin yürütülmesinden veya tamamlanmasından <b>olumlu ya da olumsuz</b> etkilenebilen kişi veya kurumlar (ör. müşteriler, sponsorlar, performing organization, halk).</p>
+    <table class="t">
+      <tr><th style="width:210px">Kilit paydaş (<span class="en">key stakeholder</span>)</th><th>Ne yapar?</th><th style="width:150px">Kafede</th></tr>
+      <tr><td><span class="en">Project manager</span></td><td>Projeyi yönetir</td><td>Sen</td></tr>
+      <tr><td><span class="en">Customer</span></td><td>Ürünü ya da hizmeti kullanır</td><td>Müşteriler</td></tr>
+      <tr><td><span class="en">Performing organization</span></td><td>Proje işini yapan kurum</td><td>Köşe Kahve şirketi</td></tr>
+      <tr><td><span class="en">Sponsor</span></td><td>Finansal kaynağı sağlar (projeye parayı ve desteği verir, onaylar)</td><td>Patron</td></tr>
+    </table>
+    <p style="margin-top:10px">Hocanın şeklinde en içte <b>çekirdek paydaşlar = proje takımı</b> (<span class="en">project team</span>: project manager, project management team, diğer takım üyeleri) var. Dışında sponsor, müşteri/son kullanıcı, tedarikçi/partner, fonksiyonel müdürler, operasyon yönetimi, PMO, program ve portfolio yöneticisi, diğer paydaşlar.</p>
+    <svg class="mini" viewBox="0 0 560 160">
+      <defs><marker id="mk6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#55606f"/></marker></defs>
+      <g font-family="system-ui" font-size="12" fill="#5d6675">
+      <line x1="60" y1="130" x2="540" y2="130" stroke="#55606f" stroke-width="1.5" marker-end="url(#mk6a)"/>
+      <line x1="60" y1="130" x2="60" y2="15" stroke="#55606f" stroke-width="1.5" marker-end="url(#mk6a)"/>
+      <text x="300" y="150" text-anchor="middle">Proje süresi (başlangıç → bitiş)</text>
+      <text x="12" y="80" transform="rotate(-90 22 80)" text-anchor="middle">Etki</text>
+      <path d="M62,30 C180,40 300,95 530,118" fill="none" stroke="#7a5af8" stroke-width="4"/>
+      <text x="140" y="28" fill="#7a5af8" font-weight="700">Paydaşların etkisi: başta yüksek</text>
+      <text x="420" y="100" fill="#7a5af8" font-weight="700">sonda düşük</text>
+      </g>
+    </svg>
+    <div class="tip">💡 <b>İki altın kural:</b> 1) <span class="en">Stakeholder identification is not a one-time process!</span> (Paydaşlar proje boyunca yeniden gözden geçirilir.) 2) İyi bir PM paydaşları belirler, ihtiyaçlarını anlar ve onların <b>ortak ve gerçekçi hedefler</b> etrafında birlikte çalışmasına yardım eder.</div>
+    </div>
+    <div class="proj">📁 <b>Sınavda kendi projenden örnek vermek istersen:</b> <b>Proje takımı:</b> Ahmet Alperen Aktürk (PM), Tecem Öztürk, Nevin Senem Kanar, Feyza Hacıalioğlu. <b>Sponsor:</b> Doç. Dr. Oğuzhan Ceylan (danışman; charter'ı ve kapsam değişikliklerini onaylıyor). <b>Diğer paydaşlar:</b> haftalık ilerlemeyi takip eden Arş. Gör. Mert İlhan Ecevit, ders hocası ve asistanı, bitirme jürisi, Şarj@TR'nin sahibi <b>EPDK</b> (veri iznini reddetti, kayıt yöntemimiz değişti: projeyi olumsuz etkileyen bir paydaş), sonuçtan faydalanacak şarj istasyonu işletmecileri, Beylikdüzü Belediyesi ve İBB, elektrikli araç kullanıcıları.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Sponsor'un rolü nedir?” (finansal kaynak sağlar) · “Paydaşların etkisi ne zaman en yüksektir?” (başlangıçta) · “Projeden olumsuz etkilenen biri paydaş mıdır?” (evet)</div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Bizim projede kim nerede? Paydaşları ayır</h3>
+    <div class="how">Üç kutu var: proje takımı (çekirdek), takım dışındaki paydaşlar, paydaş olmayanlar. Paydaş = projede yer alan ya da projeden olumlu veya olumsuz etkilenen kişi veya kurum.</div>
+    <div id="bk2"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc3"></div></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="kicker">Durak 4 / 6 · ~7 dk</div>
+  <h2>Organizasyon yapıları ve PMO</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Beş yapıyı (functional, weak/balanced/strong matrix, projectized) PM'in yetkisine, bütçeyi kimin kontrol ettiğine ve artı/eksilerine göre ayırt etmek. Bir de PMO'nun ne olduğu.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Şube açılışını şirkette kim yönetecek?</h4>
+      <p>Aynı şube açılışını beş farklı şirkette düşün. Fark, <b>açılış yöneticisinin (PM) ne kadar güçlü olduğu</b>:</p>
+      <p>🏢 <b>Functional:</b> İş satınalma müdürüne verilir. O hem kendi bölümünü yönetir hem açılışı. Kendi bölümünün işi hep önce gelir; pazarlamadan birine ihtiyaç olunca rica eder.</p>
+      <p>🧩 <b>Weak matrix:</b> Bir çalışan yarı zamanlı “koordinatör” olur. Bütçe yok, adam yok; her şey için bölüm müdürüne gider.</p>
+      <p>⚖️ <b>Balanced matrix:</b> Tam zamanlı bir açılış yöneticisi var. Yetkiyi ve bütçeyi bölüm müdürleriyle <b>paylaşıyor</b>.</p>
+      <p>💪 <b>Strong matrix:</b> Proje ofisinden tam zamanlı güçlü bir PM. Bütçe onda. Ekip hâlâ bölümlerden ödünç geliyor.</p>
+      <p>🚀 <b>Projectized:</b> Şirket proje proje örgütlenmiş. Açılış ekibi tamamen bu işe ayrılmış, PM'in yetkisi neredeyse tam. Açılış bitince ekip “şimdi ne olacak?” diye endişeleniyor.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <table class="t">
+      <tr><th style="width:150px"></th><th>Functional</th><th>Weak matrix</th><th>Balanced matrix</th><th>Strong matrix</th><th>Projectized</th></tr>
+      <tr><td><b>PM's authority</b></td><td>Little or none</td><td>Limited</td><td>Low to moderate</td><td>Moderate to high</td><td>High to almost total</td></tr>
+      <tr><td><b>Resource availability</b></td><td>Little or none</td><td>Limited</td><td>Low to moderate</td><td>Moderate to high</td><td>High to almost total</td></tr>
+      <tr><td><b>Who controls the budget</b></td><td>Functional manager</td><td>Functional manager</td><td>Mixed</td><td>Project manager</td><td>Project manager</td></tr>
+      <tr><td><b>PM's role</b></td><td>Part-time</td><td>Part-time</td><td>Full-time</td><td>Full-time</td><td>Full-time</td></tr>
+      <tr><td><b>PM administrative staff</b></td><td>Part-time</td><td>Part-time</td><td>Part-time</td><td>Full-time</td><td>Full-time</td></tr>
+    </table>
+    <p style="margin-top:8px"><small>(<span class="en">Functional manager</span> = bölüm müdürü, ör. finans müdürü. <span class="en">Resource availability</span> = PM'in kaynaklara, özellikle insanlara ne kadar ulaşabildiği.)</small></p>
+    <p><b>Matrix'te kim neye karar verir?</b> Balanced ve strong matrix'te yetki paylaşılır:</p>
+    <table class="t">
+      <tr><th style="width:50%">Functional manager karar verir</th><th>Project manager karar verir</th></tr>
+      <tr><td><b>Kim</b> yapacak? (<span class="en">human resources</span>)<br><b>Nasıl</b> yapılacak? (<span class="en">quality</span>)</td><td><b>Ne</b> yapılacak? (<span class="en">scope</span>)<br><b>Ne zaman</b>? (<span class="en">time</span>)<br><b>Kaça</b>? (<span class="en">cost</span>)</td></tr>
+    </table>
+    <p style="margin-top:10px"><b>PMO</b> (<span class="en">Project Management Office</span>, proje yönetim ofisi): Organizasyondaki proje ve programların yönetimini gözeten, genelde merkezi bir birim. Görevleri destek vermekten (metot ve standart belirlemek, araç seçmek, eğitim vermek, proje durumunu üst yönetime raporlamaya yardım etmek, bütün PM'lerin “ev bölümü” olmak) bir projeyi doğrudan yönetmeye kadar uzanabilir. PMO modelleri hafiften güçlüye: <b>Library → Coach → Manager</b>.</p>
+    <p><small>Ek: Organizasyonlar ayrıca <span class="en">project based</span> (başkalarına proje yaparak para kazanan ya da sürekli işleri de proje gibi yöneten) ve <span class="en">non-project based</span> (projeleri destekleyecek sistemi olmayan) diye ayrılır.</small></p>
+    </div>
+    <div class="proj">📁 <b>Sınavda kendi projenden örnek vermek istersen:</b> Charter'da PM'in yetkisi yazılı: Alperen görevleri yeniden dağıtabilir ve onaylı kapsam içinde aktivitelerin sırasını değiştirebilir. Ama başlık, araştırma sorusu ya da kapsam değişikliği için <b>sponsorun onayı</b> gerekiyor. Yani PM'in yetkisi tam değil, sınırlı. “PM's authority” satırını anlatırken bunu örnek verebilirsin.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “PM'in yetkisinin en yüksek olduğu yapı?” (projectized) · “Bütçeyi PM ile functional manager'ın birlikte kontrol ettiği yapı?” (balanced matrix) · “Çalışanların iki patronu olması hangi yapının dezavantajı?” (matrix) · “Proje bitince çalışanların endişelenmesi?” (projectized)</div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şekille gör</span>
+    <h3>Kaydırıcıyı oynat: functional'dan projectized'a</h3>
+    <div class="how">Kaydırıcıyı sağa çektikçe PM güçleniyor. Şemaya, çubuklara ve artı/eksilere bak. İsimlere tıklamak da olur.</div>
+    <div class="orgsl"><input type="range" id="orgsl" min="0" max="4" step="1" value="0"><div class="orglab" id="orglab"></div></div>
+    <svg class="viz" id="orgsvg" viewBox="0 0 640 290"></svg>
+    <div class="vizt" id="orgtxt"></div>
+    <div class="meters" id="orgmeters"></div>
+    <div class="pc" id="orgpc"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Hangi organizasyon yapısı?</h3>
+    <div class="how">İpucu: önce PM'in yetkisine, sonra bütçeyi kimin tuttuğuna, sonra PM'in tam zamanlı olup olmadığına bak.</div>
+    <div id="sel4"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Matrix'te bu kararı kim verir?</h3>
+    <div class="how">Kural: functional manager “kim ve nasıl”, project manager “ne, ne zaman, kaça”.</div>
+    <div id="bk3"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc4"></div></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="kicker">Durak 5 / 6 · ~7 dk</div>
+  <h2>Yaşam döngüsü, 5 süreç grubu, 9 bilgi alanı</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Projenin yaşam döngüsü (life cycle), 5 süreç grubu (process groups) ve 9 bilgi alanı (knowledge areas). Bir sürecin tabloda hangi satıra ve sütuna düştüğünü bulmak.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Şube açılışı baştan sona</h4>
+      <div class="step"><b class="n">1</b><div><b>“Açalım mı?”</b> Semti incelersin, kira ve talebe bakarsın, ne istediğini yazarsın. Sonunda “açıyoruz” kararı (<b>Go</b>) verilir.</div></div>
+      <div class="step"><b class="n">2</b><div><b>Planlama ve tasarım:</b> mimari çizim, işler, ekip, bütçe, takvim.</div></div>
+      <div class="step"><b class="n">3</b><div><b>Yapım ve kontrol:</b> usta çalışıyor, mobilyalar geliyor. Sen her hafta plana bakıp “geride miyiz, bütçeyi aştık mı?” diye kontrol ediyorsun.</div></div>
+      <div class="step"><b class="n">4</b><div><b>Kapanış:</b> açılış yapılır, şube işletmeye teslim edilir, “bir dahakine neyi farklı yaparız?” notları yazılır, ekip dağılır.</div></div>
+      <p style="margin-top:8px">Bu dört aşama projenin <b>yaşam döngüsü</b>. Her aşamada hep aynı beş tür iş döner: <b>başlat, planla, yap, izle ve kontrol et, kapat</b>. Bir de her konunun ayrı bir dosyası var: kapsam, zaman, para, kalite, insanlar, iletişim, risk, satın alma. Hepsini birbirine bağlayan dokuzuncu dosya da “entegrasyon”.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><b>Project life cycle</b> (hocanın slaytındaki aşamalar):</p>
+    <div class="flow"><span>Feasibility (Initiation)</span><b>→</b><span>Planning &amp; Design</span><b>→</b><span>Execution &amp; Control</span><b>→</b><span>Close Down</span></div>
+    <p><b>5 process groups</b> (süreç grupları):</p>
+    <table class="t">
+      <tr><th style="width:230px">Süreç grubu</th><th>Ne yapılır?</th></tr>
+      <tr><td><span class="en">Initiating</span></td><td>Projeyi (ya da bir fazı) resmen başlatmak. Ör. project charter, paydaşları belirlemek.</td></tr>
+      <tr><td><span class="en">Planning</span></td><td>Ne, ne zaman, kaça, kim, hangi risklerle? Her bilgi alanının bir planlama süreci var. En çok süreç bu grupta.</td></tr>
+      <tr><td><span class="en">Executing</span></td><td>Planı uygulamak: işi yapmak, ekibi kurup geliştirmek, bilgi dağıtmak, satın almak. Emek ve paranın çoğu burada harcanır.</td></tr>
+      <tr><td><span class="en">Monitoring &amp; Controlling</span></td><td>Gerçekleşeni planla (baseline) karşılaştırmak, sapmaları ve değişiklikleri kontrol etmek. <b>Projenin başından sonuna kadar sürer.</b></td></tr>
+      <tr><td><span class="en">Closing</span></td><td>Projeyi ya da fazı ve satın alma sözleşmelerini resmen kapatmak.</td></tr>
+    </table>
+    <p style="margin-top:10px"><b>9 knowledge areas</b> (bilgi alanları): <span class="en">Integration</span> · <span class="en">Scope</span> · <span class="en">Time</span> · <span class="en">Cost</span> · <span class="en">Quality</span> · <span class="en">Human Resource</span> · <span class="en">Communications</span> · <span class="en">Risk</span> · <span class="en">Procurement</span> (satın alma).</p>
+    <div class="tip">⚠️ <b>Sık yapılan hata:</b> Süreç grupları <b>sırayla bir kez yapılıp biten adımlar değildir</b>; birbirinin içine geçer (<span class="en">process groups interact</span>). Özellikle monitoring &amp; controlling sadece sonda değil, baştan sona sürer. Aşağıdaki grafikte gör.</div>
+    </div>
+    <div class="proj">📁 <b>Sınavda kendi projenden örnek vermek istersen:</b> WBS'in 8 ana teslimatı yaşam döngüsünü gösteriyor. <b>1 Project initiation and planning</b> (charter, scope statement, WBS, activity list, network diagram, CBS, cost baseline) → <b>2–7</b> asıl iş: veri temeli, kullanım verisi, mekânsal değişkenler, açıklayıcı analiz, tahmin modeli, doğrulama → <b>8 Reporting and closing</b> (final rapor, final sunum). Belgelerimiz de süreç gruplarına dağılıyor: charter <b>initiating</b>, WBS / activity list / network diagram / CBS / baseline <b>planning</b>, her salı ilerlemeyi planla karşılaştırdığımız haftalık toplantılar <b>monitoring &amp; controlling</b>, final sunum <b>closing</b>.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Create WBS hangi süreç grubunda?” (planning) · “Develop Project Charter hangi bilgi alanında?” (integration) · “Hangi süreç grubu projenin tamamı boyunca sürer?” (monitoring &amp; controlling) · “Identify Stakeholders hangi süreç grubunda?” (initiating)</div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şekille gör</span>
+    <h3>Süreç grupları zamanla nasıl iç içe geçer?</h3>
+    <div class="how">Bir süreç grubuna bas, eğrisi öne çıksın. Yatay eksen zaman, dikey eksen o gruptaki iş yoğunluğu.</div>
+    <div class="seg" id="pgbtns"></div>
+    <svg class="viz" id="pgsvg" viewBox="0 0 600 230"></svg>
+    <div class="vizt" id="pgtxt"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Sıralama</span>
+    <h3>Yaşam döngüsü aşamalarını sıraya koy</h3>
+    <div class="how">Oklarla yukarı ve aşağı taşı, sonra “Kontrol et”e bas.</div>
+    <div id="ord1"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Tabloya yerleştir</span>
+    <h3>Süreç grubu × bilgi alanı tablosu</h3>
+    <div class="how">Üstteki süreç için doğru hücreye tıkla: <b>satır = bilgi alanı</b> (hangi konu?), <b>sütun = süreç grubu</b> (planlama mı, yapma mı, kontrol mü?). Yanlış hücreye basarsan ipucu çıkar.</div>
+    <div id="grid1"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Bizim projenin işleri hangi süreç grubunda?</h3>
+    <div class="how">Kendine sor: “Bu iş başlatıyor mu, plan mı yapıyor, asıl işi mi yapıyor, planla karşılaştırıyor mu, yoksa bitiriyor mu?”</div>
+    <div id="sel5"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc5"></div></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="kicker">Durak 6 / 6 · ~4 dk</div>
+  <h2>Temel terimler: baseline, OPA, EEF, olgunluk</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Baseline'ın ne olduğu, OPA ile EEF'i ayırt etmek ve proje yönetimi olgunluk seviyelerinin sırası.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Zincirin 10. şubesini açıyorsun</h4>
+      <p>📏 Patronla anlaştığınız ilk plan: “1 Eylül açılış, 2 milyon TL, bu menü.” Her hafta gerçekleşeni bununla karşılaştırıyorsun. Sonra patron tatlı mutfağını <b>onayladı</b>, plan 15 Eylül oldu. Artık karşılaştırma bu yeni plana göre. Bu ölçüt plana <b>baseline</b> denir.</p>
+      <p>📚 Elinde önceki 9 şubeden kalanlar var: açılış el kitabı, bütçe şablonu, “geçen sefer elektrik geç bağlandı” notları, tedarikçi listesi. Bunlar <b>şirketin sahip olduğu</b>, sana yardım eden şeyler → <b>OPA</b>.</p>
+      <p>🌍 Bir de senin elinde olmayan, dışarıdan projeyi etkileyen şeyler var: belediye yönetmeliği, semtteki kira fiyatları, şirketin yapısı ve kültürü, patronun ne kadar risk aldığı → <b>EEF</b>.</p>
+      <p>📈 İlk şubede her şey doğaçlamaydı. 10. şubede standart bir el kitabı ve bir proje ofisi var. Şirket proje yönetiminde <b>olgunlaştı</b>.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <table class="t">
+      <tr><th style="width:200px">Terim</th><th>Ne demek?</th></tr>
+      <tr><td><span class="en">Baseline</span></td><td><b>Orijinal plan + onaylanan değişiklikler.</b> Proje planının belirli parçaları için kullanılır: <b>scope, time, cost</b>. Performansın plandan ne kadar saptığını ölçmeye yarar. Plan (onaylı olarak) değişirse yeni plan baseline olur.</td></tr>
+      <tr><td><span class="en">Organizational Process Assets</span> (OPA)</td><td>Organizasyonun <b>sahip olduğu ya da geliştirdiği</b> ve projene yardım edebilecek her şey: şablonlar, önceki proje planlarından örnekler, politikalar, prosedürler, rehberler, yazılım araçları, veritabanları, geçmiş bilgiler (<span class="en">historical information</span>), alınan dersler (<span class="en">lessons learned</span>), bilgi bankaları.</td></tr>
+      <tr><td><span class="en">Enterprise Environmental Factors</span> (EEF)</td><td>Projenin <b>parçası olmayan ama onu etkileyen</b> her şey: şirketin organizasyon yapısı, değerleri ve iş ahlakı, yasalar ve yönetmelikler, paydaşların özellikleri, pazarın durumu, organizasyonun altyapısı, paydaşların risk iştahı (<span class="en">appetite for risk</span>), PMIS (proje yönetim bilgi sistemi).</td></tr>
+    </table>
+    <div class="tip">💡 <b>Ayırt etme sorusu:</b> “Bu, şirketin rafından alıp kullanabileceğim bir şey mi?” Evet → <b>OPA</b> (varlık: şablon, ders, kayıt). “Bu, benim kontrolümde olmayan, projeyi çevreleyen bir koşul mu?” Evet → <b>EEF</b> (çevre: yasa, pazar, kültür, yapı). Dikkat: şirketin <b>organizasyon yapısı</b> ve <b>kültürü</b> EEF'tir.</div>
+    <p><b>Project Management Maturity</b> (proje yönetimi olgunluğu), 5 seviye:</p>
+    <table class="t">
+      <tr><th style="width:150px">Seviye</th><th>Ne demek?</th></tr>
+      <tr><td>1 <span class="en">Unprompted</span></td><td>Tekrarlanamayan prosedürler, gayriresmî kurallar</td></tr>
+      <tr><td>2 <span class="en">Repeatable</span></td><td>Resmî PM prosedürleri yerel olarak (bazı birimlerde) kullanılıyor</td></tr>
+      <tr><td>3 <span class="en">Organized</span></td><td>PM süreçleri geliştirildi; organizasyon standart bir metodoloji geliştirip uygulayan bir <b>PMO kuruyor</b></td></tr>
+      <tr><td>4 <span class="en">Integrated</span></td><td>PM kültürü bütün organizasyona yayıldı, ölçülebilir performans bilgisi toplanıyor; PMO'nun önemi artıyor</td></tr>
+      <tr><td>5 <span class="en">Optimized</span></td><td>Sürekli iyileştirme (<span class="en">continuous improvement</span>)</td></tr>
+    </table>
+    <p><small>1. ve 2. seviyede PMO olmadığı varsayılır. (Slaytta “Repeatible” diye yazılmış.)</small></p>
+    </div>
+    <div class="proj">📁 <b>Sınavda kendi projenden örnek vermek istersen:</b> <b>Baseline:</b> scope baseline (scope statement + WBS), schedule baseline (network diagram'daki tarihler, bitiş 10 Haziran 2027), cost baseline 867,4 kişi-saat (848 planlı iş + 19,4 risk rezervi). Iteration III'te haftalık toplantılar eklenince maliyet planı güncellendi: onaylanan değişiklik planın içine girdi. <b>OPA:</b> hocanın Scope Statement şablonu, örnek Activity List, önceki iteration'lara gelen geri bildirimler, toplantı tutanaklarımız. <b>EEF:</b> EPDK'nın veri izni kararı ve yönetmelik, Şarj@TR'nin ne gösterdiği, üniversitenin laboratuvar bilgisayarı (altyapı).</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Hangisi OPA'dır?” (lessons learned, template) · “Hangisi EEF'tir?” (yasalar, pazar koşulları, organizasyon yapısı) · “Baseline nedir?” (orijinal plan + onaylanan değişiklikler) · “PMO hangi olgunluk seviyesinde kurulur?” (3, Organized)</div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>OPA mı, EEF mi?</h3>
+    <div class="how">“Şirketin rafında duran bir varlık mı (OPA), yoksa projeyi çevreleyen bir koşul mu (EEF)?”</div>
+    <div id="bk4"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Sıralama</span>
+    <h3>Olgunluk seviyelerini en düşükten en yükseğe sırala</h3>
+    <div class="how">1. seviye en üstte olsun.</div>
+    <div id="ord2"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc6"></div></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="kicker">Son</div>
+  <h2>Karışık test</h2>
+  <div class="card ex"><div id="mc7"></div></div>
+
+  <div class="card lesson summary">
+    <h3 style="margin-top:0">🏁 Bugün öğrendiklerimiz (tek ekranda)</h3>
+    <ul>
+      <li><b>Project</b> = geçici (başı sonu var) + benzersiz; özellikleri adım adım netleşir (<b>progressive elaboration</b>). <b>Operations</b> = sürekli, tekrar eden.</li>
+      <li><b>Program</b> = ilişkili projeler, birlikte yönetilir. <b>Portfolio</b> = stratejik hedef için projeler/programlar. <b>Subproject</b> = dışarıya verilen parça.</li>
+      <li>Projeler market demand, organizational need, customer request, technological advance, legal requirement, social need ile başlar.</li>
+      <li><b>Başarılı proje</b>: scope, time, cost, quality dördü birlikte tutulur. PM'de genel yönetim ve <b>interpersonal skills</b> (iletişim, liderlik, müzakere…) gerekir.</li>
+      <li><b>Stakeholders</b>: projede yer alan ya da olumlu/olumsuz etkilenen herkes. Sponsor parayı sağlar. Etki başta yüksektir. Belirleme bir kerelik iş değildir.</li>
+      <li><b>Organizasyon</b>: functional → weak → balanced → strong matrix → projectized yönünde PM'in yetkisi artar. Bütçe: FM, FM, mixed, PM, PM. Matrix'in derdi “iki patron”.</li>
+      <li><b>PMO</b>: projeleri merkezden destekler ya da yönetir (library → coach → manager).</li>
+      <li><b>5 süreç grubu</b> × <b>9 bilgi alanı</b>. Initiating: charter + identify stakeholders. Monitoring &amp; controlling baştan sona sürer.</li>
+      <li><b>Baseline</b> = orijinal plan + onaylı değişiklikler (scope, time, cost). <b>OPA</b> = şirketin varlıkları. <b>EEF</b> = projeyi çevreleyen koşullar.</li>
+      <li><b>Olgunluk</b>: Unprompted → Repeatable → Organized (PMO) → Integrated → Optimized.</li>
+    </ul>
+    <p>👏 6. ders bitti. Ana sayfaya dönüp eksik kalan alıştırmalara bakabilirsin.</p>
+  </div>
+</section>
+<div class="pager"><a href="ders5.html"><small>← Önceki ders</small>5. Integration ve Scope Management</a><a class="next" href="index.html"><small>Sonraki →</small>Ana sayfa: final testi ve proje sayfası yakında</a></div>
+</main>
+
+<script src="assets/engine.js"></script>
+<script>
+/* ===== Durak 1 ===== */
+buckets($("bk1"),{id:"bk1",buckets:["Project <small>(geçici, benzersiz)</small>","Operations <small>(sürekli, tekrar eden)</small>"],items:[
+  {t:"Dünya Kupası düzenlemek",b:"0",h:"Hocanın örneği: belli bir tarihte biter, her turnuva farklıdır. Proje."},
+  {t:"Everest tırmanışı",b:"0",h:"Hocanın örneği: başı sonu belli, benzersiz bir sefer. Proje."},
+  {t:"Bir kitap yayımlamak",b:"0",h:"Hocanın örneği: kitap çıkınca iş biter. Proje."},
+  {t:"Yeni bir bilgi sistemi geliştirmek",b:"0",h:"Hocanın örneği (IT projesi): sistem teslim edilince proje biter, sonra bakım operasyona geçer."},
+  {t:"Bir reklam filmi çekmek",b:"0",h:"Hocanın örneği: tek seferlik, benzersiz bir ürün. Proje."},
+  {t:"Beylikdüzü EV şarj istasyonu çalışmamız",b:"0",h:"30 Ekim 2026'da başladı, 10 Haziran 2027'de bitiyor; sonuç benzersiz. Proje."},
+  {t:"Her ay çalışanlara maaş ödemek",b:"1",h:"Her ay aynı iş, bitiş tarihi yok. Operasyon."},
+  {t:"Bankanın her gün para yatırma işlemlerini yapması",b:"1",h:"Sürekli ve tekrar eden iş. Operasyon."},
+  {t:"Kafenin her sabah kahve satması",b:"1",h:"Şube açılışı projeydi; her gün kahve satmak operasyon."},
+  {t:"Şarj@TR'nin her gün soket durumunu göstermesi",b:"1",h:"EPDK'nın bitmeyen, her gün tekrar eden işi. Operasyon."},
+  {t:"Fabrikada her gün aynı model arabayı üretmek",b:"1",h:"Aynı süreç, aynı sonuç, bitiş tarihi yok. Operasyon."}]});
+
+selects($("sel1"),{id:"sel1",choices:["Project","Program","Portfolio","Subproject"],rows:[
+  {t:"Yeni bir kafe şubesi açmak",a:"Project",h:"Tek, geçici, benzersiz bir iş: project."},
+  {t:"Zincirin aynı tedarikçi ve tasarımcıyla, birlikte yönettiği 5 yeni şube açılışı",a:"Program",h:"Birbirine bağlı projeler birlikte yönetiliyor: program."},
+  {t:"Olimpiyat için stadyum, sporcu köyü ve metro hattı projelerinin tek bir merkezden koordineli yönetilmesi",a:"Program",h:"İlişkili projeler, koordineli yönetim: program."},
+  {t:"Bir holdingin “büyüme” hedefi için seçtiği enerji, perakende ve sağlık yatırımlarının tümü",a:"Portfolio",h:"Birbiriyle ilgisiz olabilir ama aynı stratejik hedefe hizmet ediyor: portfolio."},
+  {t:"Bir bankanın “dijitalleşme” stratejisi için yürüttüğü bütün proje ve programlar",a:"Portfolio",h:"Stratejik bir iş hedefi için toplanmış projeler ve programlar: portfolio."},
+  {t:"Bina projesinde elektrik tesisatı işinin bir taşerona verilmesi",a:"Subproject",h:"Projenin dışarıya verilen parçası: subproject."},
+  {t:"Yazılım projesinde test işinin dışarıdan bir firmaya yaptırılması",a:"Subproject",h:"Contracted out: subproject."}]});
+
+selects($("sel2"),{id:"sel2",choices:["Market demand","Organizational need","Customer request","Technological advance","Legal requirement","Social need"],rows:[
+  {t:"Az yakıt tüketen araç geliştirmek",a:"Market demand",h:"Hocanın örneği: piyasa bunu istiyor. Market demand."},
+  {t:"Şirkete etkili bir muhasebe sistemi kurmak",a:"Organizational need",h:"Hocanın örneği: şirketin kendi ihtiyacı. Organizational need."},
+  {t:"Bir müşteri için açık deniz yarışına uygun yat yapmak",a:"Customer request",h:"Hocanın örneği: belirli bir müşteri istedi. Customer request."},
+  {t:"İnternet bankacılığı başlatmak",a:"Technological advance",h:"Hocanın örneği: yeni teknoloji mümkün kıldı. Technological advance."},
+  {t:"Araçlara katalitik konvertör takmak",a:"Legal requirement",h:"Hocanın örneği: yasa zorunlu kıldı. Legal requirement."},
+  {t:"Bir semte kültür merkezi ya da sağlık ocağı kurmak",a:"Social need",h:"Hocanın örneği: toplumun ihtiyacı. Social need."}]});
+
+mcq($("mc1"),[
+ {q:"Bir projeyi operasyondan ayıran iki temel özellik hangisidir?",o:["Geçici olması (başı ve sonu var) ve benzersiz bir sonuç üretmesi","Pahalı olması ve çok kişiyle yapılması","Sürekli olması ve her seferinde aynı sonucu üretmesi","Bir sponsoru olması ve bilgisayarla yapılması"],w:"Project = temporary + unique. Operasyon ise ongoing ve repetitive.",x:{2:"Bu operasyonun tanımı."}},
+ {q:"“Ürünün özellikleri başta tam bilinmez; proje ilerledikçe adım adım netleşir.” Bu hangi kavram?",o:["Progressive elaboration","Baseline","Scope creep","Fast tracking"],w:"Hocanın slaytı: “The characteristics of the product emerge over time, or progressively.”"},
+ {q:"Program ile portfolio arasındaki fark nedir?",o:["Program ilişkili projelerin koordineli yönetimidir; portfolio stratejik bir hedef için toplanan, birbiriyle ilgisiz olabilen projeler/programlardır","Program daha küçüktür, portfolio tek bir projedir","Portfolio ilişkili projelerdir, program ilgisiz projelerdir","Fark yoktur"],w:"Program = ilişkili projeler (koordinasyon faydası). Portfolio = stratejik hedef (ilişkisiz olabilir).",x:{2:"Tam tersi."}},
+ {q:"Bir proje bittiğinde ortaya çıkan ürün genellikle ne olur?",o:["Bakım ve sürekli işletme için organizasyonun operasyon birimlerine devredilir","Atılır","Yeni bir projeye dönüşmek zorundadır","Proje ekibi ürünü sonsuza kadar yönetir"],w:"Slayt: “the end product may get turned over to the organization's operational areas for ongoing care and maintenance.”"}]);
+
+/* ===== Durak 2 ===== */
+selects($("sel3"),{id:"sel3",choices:["Scope","Time","Cost","Quality"],rows:[
+  {t:"Patron menüye 5 yeni tatlı eklenmesini istedi.",a:"Scope",h:"“Ne yapılacak?” değişti: scope."},
+  {t:"Şube açılışı iki hafta gecikti.",a:"Time",h:"“Ne zaman?” sorusu: time."},
+  {t:"Bütçe %20 aşıldı.",a:"Cost",h:"“Kaça?” sorusu: cost."},
+  {t:"Kahve makinesi kahveyi istenen sıcaklıkta yapmıyor.",a:"Quality",h:"Şartnameye uygunluk, “ne kadar iyi?”: quality."},
+  {t:"Bizim proje: WBS'in 8 ana teslimatının hepsi tamamlanıp kabul edilecek.",a:"Scope",h:"Teslimatlar, yani ne yapılacak: scope."},
+  {t:"Bizim proje: final sunumu 10 Haziran 2027'de.",a:"Time",h:"Bitiş tarihi: time."},
+  {t:"Bizim proje: cost baseline 867,4 kişi-saat.",a:"Cost",h:"Para bütçesi yok, maliyet kişi-saatle ölçülüyor: cost."},
+  {t:"Bizim proje: veri seti pilottan sonra en az 12 haftalık günlük kayıt içermeli.",a:"Quality",h:"Kabul kriteri (acceptance criteria), yani ürünün yeterince iyi olma şartı: quality."}]});
+
+mcq($("mc2"),[
+ {q:"Hocanın tanımına göre başarılı bir proje neyi teslim eder?",o:["Hedeflenen kapsamı, zamanında, bütçe sınırları içinde ve şartnameye (kaliteye) uygun","Yalnızca zamanında biten her şeyi","En ucuz çözümü, kapsamdan bağımsız olarak","Müşterinin sonradan istediği her şeyi"],w:"4 unsur birlikte: scope, time, cost, quality."},
+ {q:"Hangisi bir interpersonal skill (insan ilişkileri becerisi) değildir?",o:["Finansal yönetim","Müzakere ve çatışma yönetimi","Liderlik","Motivasyon"],w:"Finansal yönetim “general management knowledge & skills” altında. Diğerleri interpersonal skills.",x:{1:"Negotiation & conflict management bir interpersonal skill'dir.",2:"Liderlik bir interpersonal skill'dir.",3:"Motivasyon bir interpersonal skill'dir."}},
+ {q:"Proje yönetimi neden bir “optimizasyon” işi olarak tanımlanır?",o:["Kapsamı en uygun süre, en uygun maliyet ve hedef kaliteyle tamamlamaya çalıştığı için","Her zaman en düşük maliyeti seçtiği için","Matematik formülleriyle yapıldığı için","Kaliteyi her zaman en üst seviyeye çıkardığı için"],w:"Slayt: optimum duration, optimum cost, target quality. Dördü dengede tutulur."},
+ {q:"Hangisi hocanın listelediği proje başarısızlığı sebeplerinden biridir?",o:["Üst yönetim desteğinin olmaması","Çok ayrıntılı risk analizi yapılması","Standart bir metodolojinin kullanılması","Hedeflerin net tanımlanması"],w:"Listede: kötü tanımlanmış hedefler, standart metodoloji yokluğu, kültürel farklar, üst yönetim desteği yokluğu, zayıf planlama, risk analizi yokluğu, zayıf değişiklik yönetimi, yetersiz PM."}]);
+
+/* ===== Durak 3 ===== */
+buckets($("bk2"),{id:"bk2",buckets:["Proje takımı <small>(çekirdek paydaş)</small>","Takım dışındaki paydaş","Paydaş değil"],items:[
+  {t:"Ahmet Alperen Aktürk (PM)",b:"0",h:"Proje yöneticisi çekirdek paydaştır, proje takımının içindedir."},
+  {t:"Tecem Öztürk",b:"0",h:"Takım üyesi: çekirdek paydaş."},
+  {t:"Feyza Hacıalioğlu",b:"0",h:"Takım üyesi: çekirdek paydaş."},
+  {t:"Doç. Dr. Oğuzhan Ceylan (sponsor, danışman)",b:"1",h:"Sponsor charter'ı onaylar; hocanın şeklinde proje takımının dışında, paydaşlar halkasında."},
+  {t:"Arş. Gör. Mert İlhan Ecevit (haftalık takip)",b:"1",h:"Projede yer alıyor ama takım üyesi değil: takım dışındaki paydaş."},
+  {t:"EPDK (Şarj@TR'nin sahibi, veri iznini reddetti)",b:"1",h:"Projeyi etkileyen bir kurum. Olumsuz etkisi olsa da paydaştır."},
+  {t:"Şarj istasyonu işletmecileri",b:"1",h:"Sonuçtan faydalanacaklar (charter: customers/beneficiaries)."},
+  {t:"Beylikdüzü Belediyesi",b:"1",h:"Sonuçları şehir planlamasında kullanabilir: paydaş."},
+  {t:"Bitirme jürisi",b:"1",h:"Projeyi değerlendiriyor: paydaş."},
+  {t:"QGIS yazılımı",b:"2",h:"Bir araç, kişi ya da kurum değil. Paydaş değildir."},
+  {t:"Ankara'da projeden habersiz bir pastane",b:"2",h:"Projede yer almıyor, projeden etkilenmiyor."}]});
+
+mcq($("mc3"),[
+ {q:"Sponsor'un temel rolü nedir?",o:["Projeye finansal kaynak sağlar (destekler ve onaylar)","Ürünü kullanır","Proje işini yapan kurumdur","Günlük işleri yapar"],w:"Slayt: “Sponsor: provides financial resources.”",x:{1:"Bu customer.",2:"Bu performing organization."}},
+ {q:"Paydaşların projeye etkisi ne zaman en yüksektir?",o:["Projenin başında","Projenin ortasında","Projenin sonunda","Proje boyunca hep aynıdır"],w:"Başta değişiklik yapmak kolay ve ucuz; ilerledikçe etki azalır."},
+ {q:"Projeden olumsuz etkilenen bir grup (ör. şantiyenin yanındaki komşular) paydaş mıdır?",o:["Evet; çıkarları olumlu ya da olumsuz etkilenen herkes paydaştır","Hayır; yalnızca projeye para verenler paydaştır","Hayır; yalnızca proje takımı paydaştır","Sadece sözleşme imzaladıysa"],w:"Tanım: “positively or negatively affected”."},
+ {q:"“Stakeholder identification is not a one-time process” ne anlatır?",o:["Paydaşlar proje boyunca tekrar tekrar gözden geçirilmelidir; yeni paydaşlar çıkabilir","Paydaşlar yalnızca kapanışta belirlenir","Paydaş listesi bir kez yazılınca değişmez","Paydaşları her gün yeniden seçmek gerekir"],w:"Bizde EPDK'nın kararı da yeni bir durum yarattı; paydaş analizi güncellenir."}]);
+
+/* ===== Durak 4: organizasyon görseli ===== */
+(function(){
+  const svg=$("orgsvg"),sl=$("orgsl"),lab=$("orglab");
+  const DEP=[["Mühendislik","#7c9be6","M"],["Pazarlama","#f0b45a","P"],["Finans","#5fb38a","F"],["Satınalma","#b48ce0","S"]];
+  const T=[
+   {n:"Functional",auth:6,authT:"Little or none",bud:"Functional manager",role:"Part-time",staff:"Part-time",
+    txt:"<b>Functional:</b> Çalışanlar uzmanlıklarına göre bölümlerde. Proje yöneticisi aslında bir bölüm müdürü; projeyi kendi bölümünün işiyle birlikte yürütüyor. Diğer bölümlerle koordinasyon müdürler üzerinden.",
+    plus:["Çalışanlar üzerinde yüksek kontrol","Takım kurmak kolay, iletişim sorunu az","Net emir-komuta zinciri"],minus:["Bölümler arası (cross-functional) projeler zor","Müdürün kendi bölümünün çıkarı ve öncelikleri önce gelir"]},
+   {n:"Weak matrix",auth:25,authT:"Limited",bud:"Functional manager",role:"Part-time",staff:"Part-time",
+    txt:"<b>Weak matrix:</b> Her projede bölümlerden birer kişi var (yatay çizgi). PM daha çok yarı zamanlı bir koordinatör; yetkisi ve bütçesi yok, kararları bölüm müdürleri veriyor.",
+    plus:["İnsan kaynağı projeler arasında paylaşılır, verim artar","Bilgi her yöne akar","Çalışanların deneyimi ve becerisi gelişir"],minus:["İki patron (bölüm müdürü + PM)","Çatışma ihtimali yüksek","Hedef ve öncelikleri belirlemek zor"]},
+   {n:"Balanced matrix",auth:50,authT:"Low to moderate",bud:"Mixed",role:"Full-time",staff:"Part-time",
+    txt:"<b>Balanced matrix:</b> PM tam zamanlı. Yetki ve bütçe PM ile bölüm müdürleri arasında paylaşılıyor (mixed). Bölüm müdürü kim ve nasıl, PM ne, ne zaman, kaça sorularına karar veriyor.",
+    plus:["İnsan kaynağı projeler arasında paylaşılır, verim artar","Bilgi her yöne akar","Çalışanların deneyimi ve becerisi gelişir"],minus:["İki patron (bölüm müdürü + PM)","Çatışma ihtimali yüksek","Hedef ve öncelikleri belirlemek zor"]},
+   {n:"Strong matrix",auth:75,authT:"Moderate to high",bud:"Project manager",role:"Full-time",staff:"Full-time",
+    txt:"<b>Strong matrix:</b> PM'ler bir proje ofisinde (PMO) toplanmış, tam zamanlı ve güçlü; bütçe PM'de. Çalışanlar hâlâ bölümlerine bağlı, projeye ödünç geliyor.",
+    plus:["İnsan kaynağı projeler arasında paylaşılır, verim artar","Bilgi her yöne akar","Çalışanların deneyimi ve becerisi gelişir"],minus:["İki patron (bölüm müdürü + PM)","Çatışma ihtimali yüksek","Hedef ve öncelikleri belirlemek zor"]},
+   {n:"Projectized",auth:95,authT:"High to almost total",bud:"Project manager",role:"Full-time",staff:"Full-time",
+    txt:"<b>Projectized:</b> Şirket projelere göre örgütlenmiş. Her projenin kendi PM'i ve tam zamanlı ekibi var; bölüm yok. Büyük, kritik ya da çok görünür projelerde tercih edilir.",
+    plus:["PM'in proje ve kaynaklar üzerinde en yüksek kontrolü","İletişim açısından en etkili yapı","Hedef ve öncelikleri belirlemek kolay"],minus:["İnsan kaynağı verimsiz kullanılır (ihtiyaç olmasa da tam zamanlı)","Proje biterken çalışanlar geleceklerinden endişelenir","Şantiyedeki (offsite) çalışanlar organizasyondan kopar"]}];
+  T.forEach((t,i)=>{const s=document.createElement("span");s.textContent=t.n;s.onclick=()=>{sl.value=i;draw()};lab.appendChild(s)});
+  function box(x,y,w,h,txt,fill,stroke,fs,bold){svg.appendChild(S("rect",{x:x-w/2,y:y-h/2,width:w,height:h,rx:7,fill:fill,stroke:stroke||"#7d8796"}));
+    svg.appendChild(S("text",{x:x,y:y+4,"text-anchor":"middle","font-size":fs||12,"font-weight":bold?700:400,fill:"#1d2330"},txt))}
+  function person(x,y,d,k,r){svg.appendChild(S("circle",{cx:x,cy:y,r:r||15,fill:DEP[d][1],stroke:"#fff","stroke-width":2}));
+    svg.appendChild(S("text",{x:x,y:y+4,"text-anchor":"middle","font-size":11,"font-weight":700,fill:"#fff"},DEP[d][2]+(k||"")))}
+  function line(x1,y1,x2,y2,c,w,dash){const a={x1,y1,x2,y2,stroke:c||"#9aa3b1","stroke-width":w||1.5};if(dash)a["stroke-dasharray"]=dash;svg.appendChild(S("line",a))}
+  function draw(){const i=+sl.value,t=T[i];svg.innerHTML="";
+    box(320,22,190,28,"Üst yönetim (senior management)","#eef0f4",null,12,1);
+    if(i<4){const xs=[80,195,310,425],rows=[125,180,235];
+      const right=i===3?560:425;line(80,48,right,48);line(320,36,320,48);
+      xs.forEach((x,d)=>{line(x,48,x,62);line(x,92,x,rows[2]);box(x,77,100,28,DEP[d][0],"#fff",null,12,1)});
+      if(i===0){xs.forEach((x,d)=>rows.forEach((y,k)=>person(x,y,d,k+1)));
+        svg.appendChild(S("path",{d:"M80,255 C150,272 360,272 425,255",fill:"none",stroke:"#c0392b","stroke-width":2,"stroke-dasharray":"5 4"}));
+        svg.appendChild(S("text",{x:252,y:286,"text-anchor":"middle","font-size":11.5,fill:"#c0392b"},"Proje koordinasyonu: bölüm müdürleri arasında"));
+        box(560,125,130,44,"","#fff6e0","#e0a800");
+        svg.appendChild(S("text",{x:560,y:121,"text-anchor":"middle","font-size":11.5,"font-weight":700},"PM = bölüm müdürü"));
+        svg.appendChild(S("text",{x:560,y:137,"text-anchor":"middle","font-size":11},"(ayrı bir PM yok)"));
+      }else{const W=[0,1.6,3.2,5.5][i],dash=i===1?"6 5":null,lbl=["","Koordinatör","PM (tam zaman)","PM"][i];
+        if(i===3){line(560,48,560,62);box(560,77,120,28,"Proje ofisi (PMO)","#e8eefc","#2f5bd3",12,1);line(560,92,560,rows[2],"#2f5bd3",1.5)}
+        rows.forEach((y,k)=>{line(60,y,505,y,"#c0392b",W,dash);
+          box(560,y,i===1?100:110,28,lbl+" "+(k+1),i===1?"#fff":"#fbe9e7","#c0392b",11.5,i>1)});
+        xs.forEach((x,d)=>rows.forEach((y,k)=>person(x,y,d,k+1)));
+        svg.appendChild(S("text",{x:300,y:280,"text-anchor":"middle","font-size":11.5,fill:"#5d6675"},"Dikey çizgi = bölüm müdürüne bağlılık · kırmızı yatay çizgi = projede PM'e bağlılık ("+(i===1?"zayıf":i===2?"orta":"güçlü")+")"))}
+    }else{const xs=[130,320,510];line(130,48,510,48);line(320,36,320,48);
+      xs.forEach((x,p)=>{line(x,48,x,62);box(x,80,150,34,"Proje "+"ABC"[p]+": PM","#fbe9e7","#c0392b",12,1);line(x,97,x,200,"#c0392b",2.5);
+        [[x-30,140,0],[x+30,140,1],[x-30,200,2],[x+30,200,3]].forEach(q=>{line(x,q[1],q[0],q[1],"#c0392b",2);person(q[0],q[1],q[2],"",15)})});
+      svg.appendChild(S("text",{x:320,y:280,"text-anchor":"middle","font-size":11.5,fill:"#5d6675"},"Bölüm yok: herkes tek bir projede tam zamanlı, doğrudan PM'e bağlı"))}
+    $("orgtxt").innerHTML=t.txt;
+    $("orgmeters").innerHTML=
+      '<div class="meter"><span><b>PM\'s authority</b> (PM\'in yetkisi)</span><div><div class="mb"><i style="width:'+t.auth+'%"></i></div><span class="lv">'+t.authT+'</span></div></div>'+
+      '<div class="meter"><span><b>Resource availability</b> (kaynaklara erişim)</span><div><div class="mb"><i style="width:'+t.auth+'%"></i></div><span class="lv">'+t.authT+'</span></div></div>'+
+      '<div class="meter"><span><b>Who controls the budget</b></span><span><span class="pill">'+t.bud+'</span></span></div>'+
+      '<div class="meter"><span><b>PM\'s role</b></span><span><span class="pill">'+t.role+'</span></span></div>'+
+      '<div class="meter"><span><b>PM administrative staff</b></span><span><span class="pill">'+t.staff+'</span></span></div>';
+    $("orgpc").innerHTML='<div class="plus"><b>➕ Avantajlar</b><ul>'+t.plus.map(x=>"<li>"+x+"</li>").join("")+'</ul></div><div class="minus"><b>➖ Dezavantajlar</b><ul>'+t.minus.map(x=>"<li>"+x+"</li>").join("")+"</ul></div>";
+    lab.querySelectorAll("span").forEach((s,k)=>s.classList.toggle("on",k===i))}
+  sl.oninput=draw;draw()})();
+
+selects($("sel4"),{id:"sel4",choices:["Functional","Weak matrix","Balanced matrix","Strong matrix","Projectized"],rows:[
+  {t:"Proje yöneticisi aynı zamanda bölüm müdürü. Bir çalışan sadece kendi bölümünün projelerinde çalışabiliyor.",a:"Functional",h:"PM = functional manager, bölümler arası proje zor: functional."},
+  {t:"PM yarı zamanlı bir koordinatör, yetkisi sınırlı. Bütçeyi bölüm müdürü kontrol ediyor.",a:"Weak matrix",h:"Limited authority + part-time PM + bütçe functional manager'da: weak matrix."},
+  {t:"PM tam zamanlı ama bütçeyi bölüm müdürüyle birlikte kontrol ediyor (mixed).",a:"Balanced matrix",h:"Bütçe “mixed” olan tek yapı: balanced matrix."},
+  {t:"PM'ler bir proje ofisinde, tam zamanlı; bütçe PM'de. Ekip üyeleri hâlâ bölümlerine bağlı.",a:"Strong matrix",h:"Bütçe PM'de ama çalışanlar bölümlere bağlı (iki patron devam ediyor): strong matrix."},
+  {t:"Ekip tamamen tek projeye ayrılmış. Proje biterken çalışanlar “şimdi ne olacak?” diye endişeleniyor.",a:"Projectized",h:"Projectized'ın dezavantajı: worried employees as the project closes."},
+  {t:"PM'in yetkisi “high to almost total”; iletişim için en etkili yapı.",a:"Projectized",h:"En yüksek yetki ve en etkili iletişim: projectized."},
+  {t:"Çalışan sadece kendi müdürüne bağlı; emir-komuta zinciri çok net.",a:"Functional",h:"Clear chain of command, tek patron: functional."}]});
+
+buckets($("bk3"),{id:"bk3",buckets:["Functional manager karar verir <small>(kim, nasıl)</small>","Project manager karar verir <small>(ne, ne zaman, kaça)</small>"],items:[
+  {t:"Bu işi hangi mühendis yapacak?",b:"0",h:"Kim yapacak = human resources: functional manager."},
+  {t:"İş hangi teknik yöntemle ve standartla yapılacak?",b:"0",h:"Nasıl yapılacak = quality: functional manager."},
+  {t:"Çalışanın izin ve performans değerlendirmesi",b:"0",h:"İnsan kaynağını yöneten functional manager'dır."},
+  {t:"Projede hangi özellikler olacak?",b:"1",h:"Ne yapılacak = scope: project manager."},
+  {t:"Teslim tarihi ne olacak?",b:"1",h:"Ne zaman = time: project manager."},
+  {t:"Bu iş paketine ne kadar bütçe ayrılacak?",b:"1",h:"Kaça = cost: project manager."}]});
+
+mcq($("mc4"),[
+ {q:"Proje yöneticisinin yetkisinin en düşük olduğu yapı hangisidir?",o:["Functional","Weak matrix","Strong matrix","Projectized"],w:"Functional'da PM'in yetkisi “little or none”.",x:{1:"Weak matrix'te “limited”; functional'dan biraz fazla."}},
+ {q:"Matrix organizasyonların en büyük dezavantajı hangisidir?",o:["Çalışanların iki patronu olması (bölüm müdürü ve PM)","Kaynakların paylaşılamaması","Bilginin yalnızca yukarıdan aşağıya akması","Proje bitince çalışanların işsiz kalma endişesi"],w:"İki patron → çatışma → öncelik belirleme zorluğu.",x:{3:"Bu projectized yapının dezavantajı."}},
+ {q:"Projectized yapının dezavantajı hangisidir?",o:["İnsan kaynağının verimsiz kullanılması","PM'in yetkisinin olmaması","İki patron olması","Bölümler arası projelerin zor olması"],w:"Çalışanlar ihtiyaç olmasa da tam zamanlı tek projede; ayrıca proje biterken endişe ve offsite çalışanların kopması.",x:{2:"Bu matrix'in dezavantajı.",3:"Bu functional'ın dezavantajı."}},
+ {q:"PMO (Project Management Office) için hangisi doğrudur?",o:["Organizasyondaki proje ve programların yönetimini merkezden gözeten bir birimdir; destekten doğrudan proje yönetmeye kadar görev alabilir","Yalnızca muhasebe işlerini yapar","Her projede tek bir kişidir: proje sponsoru","Sadece projectized organizasyonlarda bulunur"],w:"PMO metot ve standartları belirler, eğitim verir, araç seçer, raporlamaya yardım eder. Modeller: library → coach → manager."}]);
+
+/* ===== Durak 5 ===== */
+(function(){const svg=$("pgsvg"),X=t=>50+t*520,Y=v=>190-v*160;
+  svg.appendChild(S("line",{x1:50,y1:190,x2:575,y2:190,stroke:"#55606f"}));svg.appendChild(S("line",{x1:50,y1:190,x2:50,y2:20,stroke:"#55606f"}));
+  svg.appendChild(S("text",{x:50,y:208,"font-size":12,fill:"#5d6675"},"Start"));svg.appendChild(S("text",{x:570,y:208,"font-size":12,fill:"#5d6675","text-anchor":"end"},"Finish"));
+  svg.appendChild(S("text",{x:310,y:224,"font-size":12,fill:"#5d6675","text-anchor":"middle"},"Zaman →"));
+  const g=(t,m,s)=>Math.exp(-((t-m)*(t-m))/(2*s*s));
+  const P=[
+   {n:"Initiating",c:"#7a5af8",f:t=>.32*g(t,.06,.045),txt:"<b>Initiating:</b> Başta kısa bir tepe. Proje (ya da faz) resmen başlatılır: project charter yazılır, paydaşlar belirlenir. Az iş ama çok önemli: proje “Go” kararıyla başlar."},
+   {n:"Planning",c:"#2f5bd3",f:t=>.62*g(t,.22,.1)+.14*g(t,.55,.25),txt:"<b>Planning:</b> Başta yükselir, sonra düşük seviyede devam eder. Değişiklik geldikçe ve ayrıntı netleştikçe yeniden planlanır (progressive elaboration)."},
+   {n:"Executing",c:"#e0a800",f:t=>.95*g(t,.55,.17),txt:"<b>Executing:</b> En yüksek eğri. Emeğin ve paranın en çok harcandığı yer: planlanan iş burada yapılır."},
+   {n:"Monitoring & Controlling",c:"#c0392b",f:t=>.42*(1/(1+Math.exp(-(t-.08)*40)))*(1/(1+Math.exp((t-.95)*40))),txt:"<b>Monitoring &amp; Controlling:</b> Başından sonuna kadar yaklaşık düz bir seviyede sürer. Gerçekleşen her an baseline ile karşılaştırılır. Sınav tuzağı: “sadece sonda yapılır” <b>yanlış</b>."},
+   {n:"Closing",c:"#1f8a4c",f:t=>.32*g(t,.94,.04),txt:"<b>Closing:</b> Sonda kısa bir tepe. Kabul alınır, ürün teslim edilir, sözleşmeler kapatılır, dersler (lessons learned) yazılır, ekip dağılır."}];
+  const paths=P.map(p=>{let d="";for(let k=0;k<=100;k++){const t=k/100;d+=(k?"L":"M")+X(t).toFixed(1)+","+Y(p.f(t)).toFixed(1)}
+    const e=S("path",{d:d,fill:"none",stroke:p.c,"stroke-width":2.5});svg.appendChild(e);return e});
+  const bt=$("pgbtns");
+  function show(i){paths.forEach((e,k)=>{e.setAttribute("stroke-width",k===i?5:2);e.setAttribute("opacity",k===i?1:.25)});
+    $("pgtxt").innerHTML=P[i].txt;bt.querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===i))}
+  P.forEach((p,i)=>{const b=document.createElement("button");b.textContent=p.n;b.style.borderBottom="3px solid "+p.c;b.onclick=()=>show(i);bt.appendChild(b)});
+  show(3)})();
+
+order($("ord1"),{id:"ord1",items:["Feasibility (Initiation): inceleme, iş gereksinimlerini tanımlama","Planning & Design: kapsam, ayrıntılı plan (işler, kaynaklar, bütçe, takvim)","Execution & Control: işi yapma; değişiklik, takvim ve iletişim kontrolü","Close Down: projenin tamamlanması"],
+  explain:"Önce “yapalım mı?”, sonra plan, sonra yapım ve kontrol, en son kapanış.",hint:"İpucu: “Go” kararı fizibiliteden sonra gelir; kapanış hep en sondadır."});
+
+/* süreç grubu × bilgi alanı ızgarası */
+(function(){const el=$("grid1");reg("grid1");
+  const KA=[["Integration","Entegrasyon"],["Scope","Kapsam"],["Time","Zaman"],["Cost","Maliyet"],["Quality","Kalite"],["Human Resource","İnsan kaynakları"],["Communications","İletişim"],["Risk","Risk"],["Procurement","Satın alma"]];
+  const PG=["Initiating","Planning","Executing","Monitoring &amp; Controlling","Closing"];
+  const FULL=[[0,0,"Develop Project Charter"],[0,1,"Develop Project Management Plan"],[0,2,"Direct and Manage Project Execution"],[0,3,"Monitor and Control Project Work"],[0,3,"Perform Integrated Change Control"],[0,4,"Close Project or Phase"],
+   [1,1,"Collect Requirements"],[1,1,"Define Scope"],[1,1,"Create WBS"],[1,3,"Verify Scope"],[1,3,"Control Scope"],
+   [2,1,"Define Activities"],[2,1,"Sequence Activities"],[2,1,"Estimate Activity Resources"],[2,1,"Estimate Activity Durations"],[2,1,"Develop Schedule"],[2,3,"Control Schedule"],
+   [3,1,"Estimate Costs"],[3,1,"Determine Budget"],[3,3,"Control Costs"],
+   [4,1,"Plan Quality"],[4,2,"Perform Quality Assurance"],[4,3,"Perform Quality Control"],
+   [5,1,"Develop Human Resource Plan"],[5,2,"Acquire Project Team"],[5,2,"Develop Project Team"],[5,2,"Manage Project Team"],
+   [6,0,"Identify Stakeholders"],[6,1,"Plan Communications"],[6,2,"Distribute Information"],[6,2,"Manage Stakeholder Expectations"],[6,3,"Report Performance"],
+   [7,1,"Plan Risk Management"],[7,1,"Identify Risks"],[7,1,"Perform Qualitative Risk Analysis"],[7,1,"Perform Quantitative Risk Analysis"],[7,1,"Plan Risk Responses"],[7,3,"Monitor and Control Risks"],
+   [8,1,"Plan Procurements"],[8,2,"Conduct Procurements"],[8,3,"Administer Procurements"],[8,4,"Close Procurements"]];
+  const Q=[
+   {p:"Develop Project Charter",r:0,c:0,h:"Charter projeyi resmen başlatır; bütün alanları birleştiren belge olduğu için Integration."},
+   {p:"Identify Stakeholders",r:6,c:0,h:"Initiating'deki ikinci ve son süreç. Paydaşlar iletişimin konusu: Communications."},
+   {p:"Create WBS",r:1,c:1,h:"WBS kapsamı parçalara böler (Scope) ve bir plandır (Planning)."},
+   {p:"Develop Schedule",r:2,c:1,h:"Takvim = Time; takvimi oluşturmak planlamadır."},
+   {p:"Determine Budget",r:3,c:1,h:"Bütçe = Cost; bütçeyi belirlemek planlamadır."},
+   {p:"Identify Risks",r:7,c:1,h:"Risk alanı; riskleri belirlemek planlama grubunda (riskin 6 sürecinden 5'i planning)."},
+   {p:"Acquire Project Team",r:5,c:2,h:"Ekip = Human Resource; ekibi gerçekten almak plan değil uygulamadır: Executing."},
+   {p:"Perform Quality Assurance",r:4,c:2,h:"Quality; kalite güvencesi iş yapılırken uygulanır: Executing. (Quality Control ise M&C.)"},
+   {p:"Distribute Information",r:6,c:2,h:"Communications; bilgiyi dağıtmak planı uygulamaktır: Executing."},
+   {p:"Control Schedule",r:2,c:3,h:"Adında “control” geçiyorsa Monitoring & Controlling. Takvim: Time."},
+   {p:"Perform Integrated Change Control",r:0,c:3,h:"Bütün değişiklikleri birlikte değerlendirir: Integration; kontrol: M&C."},
+   {p:"Verify Scope",r:1,c:3,h:"Teslimatların resmen kabulü: Scope; planla karşılaştırma: M&C."},
+   {p:"Close Procurements",r:8,c:4,h:"Sözleşmeleri kapatmak: Procurement, Closing."},
+   {p:"Close Project or Phase",r:0,c:4,h:"Projeyi bütün olarak kapatmak: Integration, Closing."}];
+  el.innerHTML='<div class="cur"><span>Sıradaki süreç:</span><b class="pn"></b><small class="cnt"></small></div><div class="gridwrap"><table class="pg"><tr><th>Knowledge area ↓ / Process group →</th>'+PG.map(x=>"<th>"+x+"</th>").join("")+"</tr>"+
+    KA.map((k,r)=>'<tr><td class="ka">'+k[0]+"<small>"+k[1]+"</small></td>"+PG.map((x,c)=>'<td class="c" data-r="'+r+'" data-c="'+c+'"></td>').join("")+"</tr>").join("")+
+    '</table></div><div class="row"><button class="btn tg">Haritanın tamamını göster</button><button class="btn rs">Baştan başla</button></div><div class="msg"></div>';
+  const cur=el.querySelector(".pn"),cnt=el.querySelector(".cnt"),msg=el.querySelector(".msg");let i=0,miss=0,full=false;
+  const cell=(r,c)=>el.querySelector('td.c[data-r="'+r+'"][data-c="'+c+'"]');
+  function ghosts(){el.querySelectorAll(".gh").forEach(g=>g.remove());if(!full)return;
+    const placed=new Set(Q.slice(0,i).map(q=>q.p));
+    FULL.forEach(f=>{if(placed.has(f[2]))return;const s=document.createElement("span");s.className="gh";s.textContent=f[2];cell(f[0],f[1]).appendChild(s)})}
+  function upd(){if(i<Q.length){cur.textContent=Q[i].p;cnt.textContent="("+(i+1)+" / "+Q.length+")"}else{cur.textContent="Bitti 🎉";cnt.textContent=""}}
+  el.querySelectorAll("td.c").forEach(td=>td.onclick=()=>{if(i>=Q.length)return;const q=Q[i],r=+td.dataset.r,c=+td.dataset.c;
+    if(r===q.r&&c===q.c){const s=document.createElement("span");s.className="pz";s.textContent=q.p;td.insertBefore(s,td.querySelector(".gh"));
+      msg.className="msg ok";msg.innerHTML="✅ "+q.p+": "+KA[q.r][0]+" × "+PG[q.c]+". "+q.h;i++;upd();ghosts();
+      if(i===Q.length){msg.innerHTML+="<br><b>Hepsi yerinde! Desen:</b> initiating'de yalnızca 2 süreç var (charter, identify stakeholders), closing'de de 2 (close project or phase, close procurements). En kalabalık sütun planning; adında “control” geçenler monitoring &amp; controlling."+(miss?" ("+miss+" yanlış tıklama)":"");win("grid1")}}
+    else{miss++;td.classList.add("no");setTimeout(()=>td.classList.remove("no"),600);
+      msg.className="msg bad";msg.innerHTML="❌ "+(r===q.r?"Bilgi alanı (satır) doğru, süreç grubu (sütun) yanlış.":c===q.c?"Süreç grubu (sütun) doğru, bilgi alanı (satır) yanlış.":"Satır da sütun da yanlış.")+" İpucu: "+q.h}});
+  el.querySelector(".tg").onclick=e=>{full=!full;e.target.textContent=full?"Tam haritayı gizle":"Haritanın tamamını göster";ghosts()};
+  el.querySelector(".rs").onclick=()=>{i=0;miss=0;el.querySelectorAll(".pz").forEach(s=>s.remove());msg.textContent="";upd();ghosts()};
+  upd()})();
+
+selects($("sel5"),{id:"sel5",choices:["Initiating","Planning","Executing","Monitoring & Controlling","Closing"],rows:[
+  {t:"Project charter'ı yazıp sponsora onaylatmak",a:"Initiating",h:"Charter projeyi resmen başlatır: initiating."},
+  {t:"WBS'i ve activity list'i hazırlamak",a:"Planning",h:"Kapsamı ve işleri planlamak: planning."},
+  {t:"Network diagram'ı çizip kritik yolu bulmak",a:"Planning",h:"Takvim planlaması: planning."},
+  {t:"Cost breakdown structure ve cost performance baseline'ı hazırlamak",a:"Planning",h:"Maliyeti tahmin etmek ve bütçeyi belirlemek: planning."},
+  {t:"12 hafta boyunca her gün istasyonların kullanımını kaydetmek",a:"Executing",h:"Planlanan asıl işi yapmak: executing."},
+  {t:"Her salı Mert hocayla ilerlemeyi plana göre karşılaştırmak",a:"Monitoring & Controlling",h:"Gerçekleşeni planla karşılaştırmak: monitoring & controlling."},
+  {t:"Final sunumunu yapıp raporu teslim etmek",a:"Closing",h:"Projeyi resmen bitirmek: closing."}]});
+
+mcq($("mc5"),[
+ {q:"Hangi süreç grubu projenin başından sonuna kadar sürer?",o:["Monitoring & Controlling","Initiating","Closing","Hiçbiri; hepsi sırayla bir kez yapılır"],w:"M&C sürekli: gerçekleşen her an baseline ile karşılaştırılır.",x:{3:"Süreç grupları iç içe geçer (interact); sırayla bir kez yapılıp bitmez."}},
+ {q:"Initiating süreç grubunda hangi iki süreç vardır?",o:["Develop Project Charter ve Identify Stakeholders","Create WBS ve Define Scope","Plan Quality ve Plan Risk Management","Close Project ve Close Procurements"],w:"Charter (Integration) + Identify Stakeholders (Communications).",x:{3:"Bunlar closing grubunun iki süreci."}},
+ {q:"“Perform Quality Assurance” hangi süreç grubunda?",o:["Executing","Planning","Monitoring & Controlling","Closing"],w:"Quality'nin üç süreci: Plan Quality (planning), Perform Quality Assurance (executing), Perform Quality Control (M&C).",x:{2:"M&C'deki kalite süreci Perform Quality Control."}}]);
+
+/* ===== Durak 6 ===== */
+buckets($("bk4"),{id:"bk4",buckets:["OPA <small>(organizational process assets: şirketin varlıkları)</small>","EEF <small>(enterprise environmental factors: çevre koşulları)</small>"],items:[
+  {t:"Önceki projeden kalan proje planı şablonu",b:"0",h:"Şirketin elindeki şablon: OPA."},
+  {t:"Lessons learned (alınan dersler)",b:"0",h:"Geçmiş projelerden biriken bilgi: OPA."},
+  {t:"Şirketin proje prosedürleri ve politikaları",b:"0",h:"Organizasyonun geliştirdiği kurallar: OPA."},
+  {t:"Geçmiş projelerin veritabanı (historical information)",b:"0",h:"OPA."},
+  {t:"Hocanın Scope Statement şablonu ve örnek Activity List",b:"0",h:"Bizim kullandığımız hazır şablon ve örnek: OPA."},
+  {t:"Yasalar ve yönetmelikler",b:"1",h:"Proje dışında, projeyi etkileyen koşul: EEF."},
+  {t:"Şirketin organizasyon yapısı",b:"1",h:"Dikkat: slaytta EEF olarak geçiyor (company's organizational structure)."},
+  {t:"Organizasyonun değerleri ve iş ahlakı (kültür)",b:"1",h:"Kültür bir çevre koşulu: EEF."},
+  {t:"Pazarın genel durumu",b:"1",h:"Dış koşul: EEF."},
+  {t:"Paydaşların risk iştahı",b:"1",h:"Slayttaki EEF örneği: appetite for risk."},
+  {t:"EPDK'nın veri iznini reddetmesi",b:"1",h:"Bizim kontrolümüzde olmayan dış koşul: EEF."}]});
+
+order($("ord2"),{id:"ord2",items:["Unprompted: tekrarlanamayan prosedürler, gayriresmî kurallar","Repeatable: resmî prosedürler yerel olarak kullanılıyor","Organized: PMO kuruluyor, standart metodoloji","Integrated: PM kültürü bütün organizasyonda, ölçülebilir performans","Optimized: sürekli iyileştirme"],
+  explain:"1–2'de PMO yok, 3'te PMO kurulur, 4'te kültür yayılır, 5'te sürekli iyileştirme.",hint:"İpucu: PMO'nun kurulduğu seviye tam ortada (3)."});
+
+mcq($("mc6"),[
+ {q:"Baseline için hangisi doğrudur?",o:["Orijinal plan + onaylanan değişikliklerdir; performansın plandan sapmasını ölçmek için kullanılır","Projenin gerçekleşen maliyetidir","Hiç değişmeyen ilk plandır","Yalnızca kalite planı için kullanılır"],w:"Scope, time ve cost için kullanılır. Onaylı değişiklik olursa yeni plan baseline olur.",x:{2:"Onaylanan değişiklikler baseline'a eklenir; yani değişebilir."}},
+ {q:"Hangisi bir Enterprise Environmental Factor (EEF) örneğidir?",o:["Ülkedeki yasalar ve yönetmelikler","Önceki projelerden lessons learned","Proje planı şablonu","Şirketin bilgi bankası"],w:"Diğer üçü şirketin sahip olduğu varlıklar: OPA."},
+ {q:"Organizasyonun bir PMO kurup standart bir proje yönetimi metodolojisi uyguladığı olgunluk seviyesi hangisidir?",o:["3: Organized","1: Unprompted","2: Repeatable","5: Optimized"],w:"1. ve 2. seviyede PMO yok; 3'te kurulur; 4'te önemi artar."}]);
+
+/* ===== Karışık test ===== */
+mcq($("mc7"),[
+ {q:"Hangisi bir proje DEĞİLDİR?",o:["Bir çağrı merkezinin her gün müşteri aramalarını yanıtlaması","Yeni bir ofis binası inşa etmek","Bir seçim kampanyası yürütmek","Yeni bir mobil uygulama geliştirmek"],w:"Bitiş tarihi olmayan, tekrar eden iş: operasyon."},
+ {q:"Birbiriyle ilişkili projelerin, tek tek yönetilince elde edilemeyecek fayda için birlikte yönetildiği yapı hangisidir?",o:["Program","Portfolio","Subproject","Operations"],w:"Program = related projects, coordinated management."},
+ {q:"Bütçe kontrolünün “mixed” (PM ve functional manager arasında paylaşılmış) olduğu yapı hangisidir?",o:["Balanced matrix","Weak matrix","Strong matrix","Functional"],w:"Bütçe: functional FM, weak FM, balanced mixed, strong PM, projectized PM."},
+ {q:"Matrix organizasyonda “bu işi kim yapacak ve nasıl yapılacak?” kararını kim verir?",o:["Functional manager","Project manager","Sponsor","Müşteri"],w:"FM: kim (HR) ve nasıl (quality). PM: ne, ne zaman, kaça."},
+ {q:"“Create WBS” süreci hangi bilgi alanı ve süreç grubundadır?",o:["Scope · Planning","Integration · Initiating","Time · Planning","Scope · Executing"],w:"Collect Requirements, Define Scope, Create WBS: hepsi Scope'un planning süreçleri."},
+ {q:"Hangisi Organizational Process Asset (OPA) örneğidir?",o:["Geçmiş projelerden alınan dersler (lessons learned)","Pazarın genel durumu","Devletin yönetmelikleri","Şirketin organizasyon yapısı"],w:"Lessons learned şirketin biriktirdiği bir varlık. Diğer üçü EEF."},
+ {q:"Paydaşların projeyi etkileme gücü zamanla nasıl değişir?",o:["Başta yüksektir, proje ilerledikçe azalır","Başta düşüktür, sonda en yüksektir","Hep aynı kalır","Yalnızca kapanışta etkileri vardır"],w:"Başta değişiklik yapmak kolaydır; ilerledikçe zorlaşır."},
+ {q:"Bizim projede haftalık ilerleme toplantılarında gerçekleşeni planla karşılaştırıyoruz. Bu hangi süreç grubudur?",o:["Monitoring & Controlling","Executing","Planning","Closing"],w:"Planla karşılaştırmak = monitoring & controlling."},
+ {q:"Bir proje zamanında bitti ama bütçeyi %50 aştı ve ürün şartnameye uymuyor. Bu proje başarılı mı?",o:["Hayır; başarı için scope, time, cost ve quality birlikte sağlanmalı","Evet; zamanında bittiği için başarılı","Evet; zaman ve kapsam tutuyorsa maliyet ve kalite önemsizdir","Bunu yalnızca proje ekibi değerlendirir"],w:"Başarılı proje: kapsam + zamanında + bütçe içinde + şartnameye uygun. Tek başına zaman yetmez."}]);
+</script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIS411 · 1. Ders: Network Diagram ve Bağımlılıklar</title>
+<link rel="stylesheet" href="assets/common.css">
+</head>
+<body data-page="ders1">
+<header class="top"><div class="in">
+  <h1><a class="home" href="index.html">← Ana sayfa</a>1. Ders: Network Diagram ve Bağımlılıklar</h1>
+  <nav><a href="#s0">Başla</a><a href="#s1">1 Büyük resim</a><a href="#s2">2 Kutu-ok</a><a href="#s3">3 Ok çeşitleri</a><a href="#s4">4 Ok neden var</a><a href="#s5">5 Bekleme</a><a href="#s6">Test</a></nav>
+  <div class="prog"><div class="bar"><i id="pb"></i></div><span id="pn">0 / 0</span></div>
+</div></header>
+
+<main>
+
+<section id="s0">
+  <div class="card lesson intro">
+    <div class="kicker">Hoş geldin 👋</div>
+    <h2>Bugünkü ders: İşleri sıraya koymak (Network Diagram)</h2>
+    <p><b>Hangi slayt?</b> Hocanın <b>“03 – Time Management”</b> slaytının ilk yarısı. İkinci yarı (CPM, kritik yol) 2. ders sayfasında.</p>
+    <p><b>Ne kadar sürer?</b> Yaklaşık <b>40 dakika</b>: 15 dakika okuma, 25 dakika alıştırma.</p>
+    <p><b>Bu konu neden önemli? Üç sebep:</b></p>
+    <div class="step"><b class="n">1</b><div><b>Sınavda çıkıyor.</b> Hoca derste bir tablo verip “bunun network diagram'ını çiz, şunun predecessor'ı hangisi, bu hangi bağımlılık?” diye sordu (Exercise 1–4). Benzerini sınavda da sorabilir.</div></div>
+    <div class="step"><b class="n">2</b><div><b>Projeden örnek verebilirsin.</b> Hoca soruları projede uyguladıklarımızdan da soracağını söyledi. Bizim Activity List (sheet 4) ve Network Diagram (sheet 5) tam bu konu.</div></div>
+    <div class="step"><b class="n">3</b><div><b>Hesap sorularının ilk adımı.</b> Sınavdaki kritik yol (CPM) sorusunu çözmek için önce diyagramı doğru çizmen gerekiyor.</div></div>
+    <p style="margin-top:12px"><b>Yol haritası: 5 durak</b></p>
+    <table class="t road">
+      <tr><td>Durak 1</td><td>Büyük resim: bir yapılacaklar listesi nasıl takvime dönüşür?</td><td>~8 dk</td></tr>
+      <tr><td>Durak 2</td><td>Kutu-ok çizimi: network diagram nasıl çizilir ve okunur?</td><td>~10 dk</td></tr>
+      <tr><td>Durak 3</td><td>Okun 4 çeşidi: FS, SS, FF, SF</td><td>~8 dk</td></tr>
+      <tr><td>Durak 4</td><td>Ok neden orada? Mandatory, discretionary, external</td><td>~7 dk</td></tr>
+      <tr><td>Durak 5</td><td>Bekleme ve öne alma: lag ve lead</td><td>~7 dk</td></tr>
+    </table>
+    <div class="story"><h4>📖 Ders boyunca tek bir hikâye kullanacağız</h4>
+      Cumartesi akşamı evde <b>6 arkadaşına yemek daveti</b> veriyorsun. Bu aslında küçük bir proje: <b>geçici</b> (bir akşamlık) ve <b>benzersiz</b> (bu menü, bu misafirler). Her yeni kavramı önce bu davetle anlatacağım. Sonra hocanın resmi adını vereceğim, en son da bizim projede nerede kullandığımızı göstereceğim.</div>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="kicker">Durak 1 / 5 · ~8 dk</div>
+  <h2>Büyük resim: yapılacaklar listesinden takvime</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Bir proje hangi adımlarla takvime dönüşür, network diagram bu yolda nereye düşer? Bir de work package, activity ve milestone arasındaki fark.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Davet için ne yaparsın?</h4>
+      <div class="step"><b class="n">1</b><div>Önce <b>“neler hazır olmalı?”</b> listesini çıkarırsın: ana yemek, tatlı, kurulmuş masa. Bunlar sonunda <b>elinde olacak şeyler</b>, yani teslimatlar.</div></div>
+      <div class="step"><b class="n">2</b><div>Her birini <b>yapılacak işlere</b> bölersin. Ana yemek için: “marketten alışveriş yap”, “tavuğu marine et”, “fırına ver”.</div></div>
+      <div class="step"><b class="n">3</b><div>Bir de <b>“anlar”</b> vardır: “misafirler geldi”, “yemek servis edildi”. Bunlar iş değil, sadece bir an, süreleri yok.</div></div>
+      <div class="step"><b class="n">4</b><div>İşleri <b>sıraya koyarsın</b>: alışveriş yapmadan pişiremezsin. Bunu kutu ve oklarla kâğıda çizersen bir <b>network diagram</b> elde edersin.</div></div>
+      <div class="step"><b class="n">5</b><div>Her işin <b>kimin yapacağını ve ne kadar süreceğini</b> tahmin edersin.</div></div>
+      <div class="step"><b class="n">6</b><div>En son <b>saatleri yazarsın</b>: 15:00 market, 17:00 fırın. Bu artık bir <b>takvim</b>.</div></div>
+    </div>
+    <div class="formal"><h4>🎓 Şimdi hocanın resmi adlarıyla</h4>
+    <p>Bu 6 adımın 5'i Time Management'ın planlama süreçleridir. 1. adım (teslimat listesi) daha önce Scope'ta yapılır, orada çıkan şeyin adı WBS'tir.</p>
+    <div class="flow"><span>Define Activities</span><b>→</b><span class="hl">Sequence Activities</span><b>→</b><span>Estimate Activity Resources</span><b>→</b><span>Estimate Activity Durations</span><b>→</b><span>Develop Schedule</span></div>
+    <p>(Proje başladıktan sonra plana göre ilerlemeyi izleme sürecinin adı <b>Control Schedule</b>.)</p>
+    <table class="t">
+      <tr><th style="width:150px">Davetteki karşılığı</th><th style="width:150px">Resmi adı</th><th>Ne demek?</th></tr>
+      <tr><td>“Ana yemek”, “kurulmuş masa”</td><td><b>Work package</b></td><td>Teslim edilecek şey (<span class="en">deliverable</span>). <i>Ne üretilecek?</i> Bir isim gibi düşün.</td></tr>
+      <tr><td>“Alışveriş yap”, “fırına ver”</td><td><b>Activity</b></td><td>Yapılacak iş. <i>O şeyi üretmek için ne yapılacak?</i> Bir fiil gibi düşün. Süresi vardır.</td></tr>
+      <tr><td>“Misafirler geldi”</td><td><b>Milestone</b></td><td>Önemli bir an ya da kontrol noktası (<span class="en">significant event</span>). <b>İş değildir, süresi 0'dır.</b></td></tr>
+      <tr><td>Yemeği işlere bölmek</td><td><b>Decomposition</b></td><td>Büyük parçayı küçük, yönetilebilir parçalara bölme tekniği.</td></tr>
+    </table>
+    <div class="tip">⚠️ <b>Hocanın özellikle vurguladığı nokta:</b> 4. adımdaki çizimde <b>saat yoktu</b>, saatler 6. adımda geldi. Yani <b>network diagram takvim (<span class="en">schedule</span>) değildir</b>, yalnızca sırayı gösterir. Tarihler <b>Develop Schedule</b>'da eklenir.</div>
+    </div>
+    <div class="proj">📁 <b>Bizim projede:</b> WBS'te teslimatlar vardı (sheet 3), mesela “istasyon envanteri”. Activity List'te (sheet 4) bunlar işlere bölündü, mesela “2.1.1 Downloading the station inventory”. Milestone'lar ayrı bir listede (sheet 4b), mesela “M3 veri toplama başladı”. Network diagram sheet 5'te.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Network diagram hangi sürecin çıktısıdır?” · “Work package ile activity farkı nedir?” · “Milestone'un süresi nedir?”</div>
+  </div>
+  <div class="card ex"><span class="tag">Sıralama</span>
+    <h3>Süreçleri doğru sıraya koy</h3>
+    <div class="how">Oklarla yukarı ve aşağı taşı, sonra “Kontrol et”e bas.</div>
+    <div id="ord1"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Work package mı, activity mi, milestone mı?</h3>
+    <div class="how">Bir karta tıkla, sonra kutuya tıkla. Sürükleyip bırakmak da olur.</div>
+    <div id="bk1"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc1"></div></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="kicker">Durak 2 / 5 · ~10 dk</div>
+  <h2>Kutu-ok çizimi: network diagram nasıl çizilir, nasıl okunur?</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Bir tablodan diyagram çizmek ve diyagrama bakıp “bundan önce ne var, sonra ne var, hangileri aynı anda yapılabilir?” sorularına cevap vermek.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Davetin işlerini kâğıda çizelim</h4>
+      <p>Her işi bir <b>kutuya</b> yaz. “Alışveriş” kutusundan “Pişir” kutusuna bir <b>ok</b> çiz. Ok şunu söyler: <b>önce bu, sonra şu.</b></p>
+      <svg class="mini" viewBox="0 0 560 150">
+        <defs><marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#55606f"/></marker></defs>
+        <g font-size="13" text-anchor="middle" font-family="system-ui">
+        <rect x="5" y="55" width="70" height="36" rx="7" fill="#eef0f4" stroke="#7d8796"/><text x="40" y="78">START</text>
+        <rect x="115" y="15" width="95" height="36" rx="7" fill="#fff" stroke="#7d8796"/><text x="162" y="38">Alışveriş</text>
+        <rect x="250" y="15" width="95" height="36" rx="7" fill="#fff" stroke="#7d8796"/><text x="297" y="38">Pişir</text>
+        <rect x="182" y="95" width="95" height="36" rx="7" fill="#fff" stroke="#7d8796"/><text x="229" y="118">Masayı kur</text>
+        <rect x="385" y="55" width="80" height="36" rx="7" fill="#fff" stroke="#7d8796"/><text x="425" y="78">Servis</text>
+        <rect x="490" y="55" width="65" height="36" rx="7" fill="#eef0f4" stroke="#7d8796"/><text x="522" y="78">FINISH</text>
+        </g>
+        <g stroke="#55606f" stroke-width="2" marker-end="url(#mk)">
+        <line x1="75" y1="66" x2="113" y2="38"/><line x1="210" y1="33" x2="248" y2="33"/><line x1="345" y1="38" x2="383" y2="66"/>
+        <line x1="75" y1="82" x2="180" y2="110"/><line x1="277" y1="110" x2="383" y2="82"/><line x1="465" y1="73" x2="488" y2="73"/></g>
+      </svg>
+      <p>▪ <b>Alışveriş</b>, Pişir'den hemen önce geliyor. Pişir'in <b>predecessor</b>'ı (öncülü) Alışveriş.</p>
+      <p>▪ <b>Pişir</b>, Alışveriş'ten hemen sonra geliyor. Alışveriş'in <b>successor</b>'ı (ardılı) Pişir.</p>
+      <p>▪ Sen pişirirken arkadaşın <b>masayı kurabilir</b>. Bu iki iş birbirine bağlı değil, aynı anda yürüyebilir: <b>paralel</b>.</p>
+      <p>▪ <b>Servis</b>'e iki ok geliyor: hem yemek pişmiş hem masa kurulmuş olmalı.</p>
+      <p>▪ START'tan FINISH'e iki farklı güzergâh var (alışveriş-pişir-servis ve masa-servis). Her birine <b>path</b> denir.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p>Bu çizim yönteminin iki adı var, ikisi de aynı şey: <span class="en">Activity-on-Node (AON)</span> ve <span class="en">Precedence Diagramming Method (PDM)</span>. <b>Kutu (node) = aktivite, ok = bağımlılık.</b> Diyagram START ile başlar, FINISH ile biter.</p>
+    <table class="t">
+      <tr><th style="width:170px">Terim</th><th>Ne demek?</th></tr>
+      <tr><td><span class="en">Predecessor</span></td><td>Bir işten hemen önce gelen iş (ok ondan çıkar)</td></tr>
+      <tr><td><span class="en">Successor</span></td><td>Bir işten hemen sonra gelen iş (ok ona gider)</td></tr>
+      <tr><td><span class="en">Concurrent / parallel</span></td><td>Birbirine bağlı olmayan, aynı anda yürüyebilen işler</td></tr>
+      <tr><td><span class="en">Path</span></td><td>START'tan FINISH'e giden her güzergâh. <b>En uzun sürenine</b> <span class="en">critical path</span> denir (2. derste hesaplanıyor).</td></tr>
+    </table>
+    <div class="tip">💡 <b>Tablodan diyagram çizme tarifi:</b><br>
+      1) Her aktivite için bir kutu çiz, START ve FINISH'i de ekle.<br>
+      2) Tabloda satır satır ilerle. Predecessor'ı “Start” olanlara START'tan ok çiz.<br>
+      3) Predecessor'ında “A, B” yazan iş için <b>iki ok</b> çiz: biri A'dan, biri B'den.<br>
+      4) Hiçbir işin predecessor'ı olarak geçmeyen işleri FINISH'e bağla.</div>
+    </div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar</b> (hocanın Exercise 1'i): “A'dan H'ye giden yolları yaz”, “H'nin predecessor'ları?”, “B'nin successor'ları?”, “E ve F ne tür işler?” (cevap: paralel)</div>
+  </div>
+  <div class="card ex"><span class="tag">Diyagram kur</span>
+    <h3>Tablodan network diagram çiz (hocanın alıştırma tarzı)</h3>
+    <div class="how">Önce okun <b>çıktığı</b> kutuya, sonra okun <b>gittiği</b> kutuya tıkla. Aynı oku tekrar çizersen silinir. Hiçbir işin successor'ı olmayan son iş FINISH'e bağlanır.</div>
+    <div class="split">
+      <div id="dg1"></div>
+      <table class="t data"><tr><th>Activity</th><th>Süre</th><th>Predecessor</th></tr>
+        <tr><td>A</td><td>3</td><td>Start</td></tr><tr><td>B</td><td>5</td><td>Start</td></tr>
+        <tr><td>C</td><td>4</td><td>A</td></tr><tr><td>D</td><td>6</td><td>A, B</td></tr>
+        <tr><td>E</td><td>2</td><td>C</td></tr><tr><td>F</td><td>3</td><td>D</td></tr>
+        <tr><td>G</td><td>4</td><td>E, F</td></tr></table>
+    </div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Çizdiğin diyagram üzerine (hocanın Exercise 1 soruları gibi)</h3><div id="mc2"></div></div>
+
+  <div class="card ex"><span class="tag">Diyagram kur</span>
+    <h3>Kendi projemizden bir parça: veri temeli</h3>
+    <div class="how">Activity List'teki (sheet 4) gerçek predecessor'larla çiz. Bu parçada START/FINISH yok, sadece bu 7 aktivite var.</div>
+    <div class="split">
+      <div id="dg2"></div>
+      <table class="t data"><tr><th>WBS</th><th>Activity</th><th>Pred.</th></tr>
+        <tr><td>1.1.2</td><td>Advisor meetings, scope</td><td>Start</td></tr>
+        <tr><td>1.2.1</td><td>PM documents</td><td>1.1.2</td></tr>
+        <tr><td>2.1.1</td><td>Download station inventory</td><td>1.1.2</td></tr>
+        <tr><td>2.1.2</td><td>Separate AC/DC units</td><td>2.1.1</td></tr>
+        <tr><td>2.2.1</td><td>Points of interest layer</td><td>2.1.1</td></tr>
+        <tr><td>2.2.2</td><td>Roads &amp; stops layer</td><td>2.1.1</td></tr>
+        <tr><td>3.1.1</td><td>Recording format</td><td>1.2.1, 2.1.2</td></tr></table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="kicker">Durak 3 / 5 · ~8 dk</div>
+  <h2>Okun 4 çeşidi: FS, SS, FF, SF</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Her ok “biri bitsin, öbürü başlasın” demek zorunda değil. Okun dört çeşidini ayırt etmek.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Davette okların hepsi aynı şeyi söylemiyor</h4>
+      <p>🛒 <b>Alışveriş bitmeden pişirmeye başlayamazsın.</b> Biri <b>bitince</b> öbürü <b>başlıyor</b>. → <b>FS</b></p>
+      <p>🥗 Sen <b>salatayı doğramaya başlayınca</b> arkadaşın da <b>sosu hazırlamaya başlayabilir</b>, ikisi beraber sürer. Başlangıçlar bağlı. → <b>SS</b></p>
+      <p>🧽 <b>Yemek pişmeden mutfağı toplama işi bitemez.</b> Toplamaya erken başlarsın, ama son tencereyi ancak yemek pişince yıkarsın. Bitişler bağlı. → <b>FF</b></p>
+      <p>🚪 Kapıda misafir karşılıyorsun. <b>Arkadaşın kapıya geçmeden senin kapı nöbetin bitemez.</b> Birinin başlaması, ötekinin bitişini serbest bırakıyor. → <b>SF</b> (çok nadir)</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><b>Ezber hilesi:</b> İki harfin <b>ilki öndeki işin (A)</b>, <b>ikincisi arkadaki işin (B)</b> hangi ucunun bağlı olduğunu söyler. F = Finish (bitiş), S = Start (başlangıç).</p>
+    <table class="t">
+      <tr><th style="width:150px">Tür</th><th>Kural</th><th>Hocanın slayttaki örneği</th></tr>
+      <tr><td><b>FS</b> Finish-to-Start</td><td>A <b>bitmeden</b> B <b>başlayamaz</b></td><td>Dig Hole → Plant Tree. <b>En yaygın tür.</b></td></tr>
+      <tr><td><b>SS</b> Start-to-Start</td><td>A <b>başlamadan</b> B <b>başlayamaz</b></td><td>Design → Code</td></tr>
+      <tr><td><b>FF</b> Finish-to-Finish</td><td>A <b>bitmeden</b> B <b>bitemez</b></td><td>Testing → Documentation</td></tr>
+      <tr><td><b>SF</b> Start-to-Finish</td><td>A <b>başlamadan</b> B <b>bitemez</b></td><td>Çok nadir (nöbet değişimi gibi)</td></tr>
+    </table>
+    </div>
+    <div class="proj">📁 <b>Bizim projede:</b> Activity List'in başında “All relationships are finish-to-start (FS)” yazıyor. <b>Bütün oklarımız FS.</b> Planı sade tuttuk; işler paralel kollara bölünerek ilerliyor.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> Bir cümle verilir, “bu hangi ilişki?” diye sorulur. Her seferinde kendine şunu sor: “Bağlı olan başlangıç mı, bitiş mi? Önce A'ya bak, sonra B'ye.”</div>
+  </div>
+  <div class="card ex"><span class="tag">Şekille gör</span>
+    <h3>Türe bas, iki işin zaman çizelgesindeki bağını gör</h3>
+    <div class="seg" id="relbtns"></div>
+    <svg class="viz" id="relsvg" viewBox="0 0 600 170"></svg>
+    <div class="vizt" id="reltxt"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Her duruma doğru ilişki türünü seç</h3>
+    <div class="how">Önce “hangi iki olay birbirine bağlı: başlangıç mı, bitiş mi?” diye sor.</div>
+    <div id="sel1"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc3"></div></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="kicker">Durak 4 / 5 · ~7 dk</div>
+  <h2>Ok neden orada? Üç bağımlılık türü</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Okun <b>çeşidini</b> 3. durakta gördük. Şimdi okun <b>sebebine</b> bakıyoruz: bu sıra neden var, bozulabilir mi?</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Davette sıraların sebebi</h4>
+      <p>🛒 <b>Alışveriş yapmadan pişiremezsin.</b> Malzeme yoksa yemek de yok. Bu bir doğa kuralı, tartışılmaz. → <b>Mandatory</b> (zorunlu)</p>
+      <p>🍽️ “<b>Önce masayı kurayım, sonra pişireyim</b>” diyorsun. Ama tersini de yapabilirdin, bu senin alışkanlığın. → <b>Discretionary</b> (tercihe bağlı)</p>
+      <p>🎂 <b>Pasta pastaneden gelecek.</b> Pastane getirmeden tatlı servis edilemez, ama bu senin elinde değil. → <b>External</b> (dışarıya bağlı)</p>
+      <p>⏰ Saat 18:00, misafirler 19:00'da geliyor ve geç kaldın. İki işi aynı anda yapmak istiyorsun. Hangilerini paralele alabilirsin? Sadece <b>tercihe bağlı</b> olanları: masayı kurmayı pişirmeyle aynı anda yaparsın. Alışverişle pişirmeyi aynı anda yapamazsın. İşte buna <b>fast tracking</b> denir.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <table class="t">
+      <tr><th style="width:170px">Tür</th><th>Ne demek?</th><th>Bizim projeden</th></tr>
+      <tr><td><b>Mandatory</b><br><small>(hard logic)</small></td><td>İşin doğası ya da <b>sözleşme</b> gereği. Kırılamaz, her zaman doğrudur.</td><td>2.1.1 → 2.1.2: istasyon listesi indirilmeden AC/DC soketler ayrılamaz</td></tr>
+      <tr><td><b>Discretionary</b><br><small>(soft logic)</small></td><td>Deneyime, uzman görüşüne ya da <span class="en">best practice</span>'e dayanan tercih. Projeden projeye değişebilir.</td><td>2.2.1 (POI katmanı): 2.1.1'den sonra yapmayı biz seçtik</td></tr>
+      <tr><td><b>External</b></td><td>Projenin <b>dışındaki</b> bir tarafa bağlı: devlet, tedarikçi, hava durumu.</td><td>3.1.3 → 3.2.1: EPDK'nın veri izni cevabı</td></tr>
+    </table>
+    <div class="tip">💡 <b>Karıştırma:</b> 3. duraktaki FS/SS/FF/SF sıranın <b>nasıl</b> olduğunu, buradaki üç tür <b>neden</b> olduğunu anlatır. Aynı okun ikisi birden vardır. Örneğin 2.1.1 → 2.1.2 okunun ilişkisi <b>FS</b>, bağımlılığı <b>mandatory</b>.</div>
+    </div>
+    <div class="proj">📁 <b>Bizim projede ilginç bir örnek:</b> EPDK veri iznini vermedi. External bir bağımlılık olduğu için bu bizim kontrolümüzde değildi, yöntemi değiştirmek zorunda kaldık. Sınavda “external bağımlılık örneği ver” denirse bunu yazabilirsin.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Hangi bağımlılıkta fast tracking yapılabilir?” (discretionary) · “Sözleşme gereği olan sıra?” (mandatory) · “Belediye izni?” (external)</div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Mandatory mi, discretionary mi, external mı?</h3>
+    <div class="how">Soru: “Bu sıra bozulabilir mi? Bozulamıyorsa sebebi işin kendisi mi, yoksa dışarıdaki biri mi?”</div>
+    <div id="bk2"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc4"></div></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="kicker">Durak 5 / 5 · ~7 dk</div>
+  <h2>Bekleme ve öne alma: lag ve lead</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> İki iş arasına bekleme eklemek ya da işleri üst üste bindirmek. Bir de hocanın gün sayma kuralıyla kısa hesaplar.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Davette bekleme ve öne alma</h4>
+      <p>🍗 Tavuğu marine ettin. Fırına vermeden önce <b>2 saat buzdolabında beklemesi</b> gerekiyor. Arada kimse bir şey yapmıyor, sadece zaman geçiyor. → İki iş arasına <b>bekleme eklendi</b>: <b>lag</b>. Yazılışı: FS + 2 saat.</p>
+      <p>🍚 Pilavın bitmesine 10 dakika kala <b>salatayı doğramaya başlıyorsun</b>, pilavın bitmesini beklemiyorsun. → Arkadaki iş <b>öne çekildi</b>, işler üst üste bindi: <b>lead</b>. Yazılışı: FS − 10 dk.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><span class="en">Lag</span>: successor <b>geç başlar</b>, süre <b>eklenir</b>. &nbsp;·&nbsp; <span class="en">Lead</span>: successor <b>öne çekilir</b>, süre <b>çıkarılır</b>.</p>
+    <div class="tip">🧮 <b>Hocanın gün sayma kuralı</b> (çözümlerinde hep böyle): sayım <b>0'dan başlar</b>. A 0. günde başlar, 3 gün sürer, <b>3. günde biter</b>. Ardından gelen iş de <b>3. günde başlar</b>, 4'te değil.<br>
+    Formüller: <b>FS±n:</b> ES(B) = EF(A) ± n &nbsp;·&nbsp; <b>SS±n:</b> ES(B) = ES(A) ± n &nbsp;·&nbsp; <b>FF±n:</b> EF(B) = EF(A) ± n<br>
+    <small>(ES = <span class="en">early start</span>, en erken başlangıç günü · EF = <span class="en">early finish</span>, en erken bitiş günü. Ayrıntısı 2. derste.)</small></div>
+    <p>Hocanın Exercise 4'ünde bunların hepsi var: Analysis → Design <b>SS2</b>, Production → Test <b>FF1</b>, Test → Acceptance <b>FS2</b>. Tamamı 2. derste çözülüyor.</p>
+    </div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Betonun kuruması için 2 gün beklemek: lead mi lag mı?” (lag) · “A 10. günde bitiyor, B FS−2 ile bağlı, B ne zaman başlar?” (8)</div>
+  </div>
+  <div class="card ex"><span class="tag">Şekille gör</span>
+    <h3>Kaydırıcıyı oynat: FS ilişkisinde lead ve lag</h3>
+    <div class="how">A: 0–8. gün (8 gün). B: 5 gün sürüyor.</div>
+    <input type="range" id="lag" min="-4" max="4" step="1" value="0">
+    <svg class="viz" id="lagsvg" viewBox="0 0 600 150"></svg>
+    <div class="vizt" id="lagtxt"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Hesap</span>
+    <h3>Sayıyı yaz, Enter'a bas</h3>
+    <div id="calc1"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc5"></div></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="kicker">Son</div>
+  <h2>Karışık test</h2>
+  <div class="card ex"><div id="mc6"></div></div>
+
+  <div class="card lesson summary">
+    <h3 style="margin-top:0">🏁 Bugün öğrendiklerimiz (tek ekranda)</h3>
+    <ul>
+      <li><b>Define Activities</b>: work package'lar decomposition ile aktivitelere bölünür. Milestone = süresi 0 olan kontrol noktası.</li>
+      <li><b>Sequence Activities</b>: çıktısı network diagram. <b>Takvim değildir</b>, tarih yoktur.</li>
+      <li><b>AON/PDM</b>: kutu = aktivite, ok = bağımlılık. Predecessor öndeki iş, successor arkadaki iş.</li>
+      <li><b>4 ilişki</b>: FS (en yaygın), SS, FF, SF (nadir). İlk harf A'nın, ikinci harf B'nin hangi ucu.</li>
+      <li><b>3 bağımlılık</b>: mandatory (işin doğası/sözleşme), discretionary (tercih, fast tracking'e açık), external (proje dışı).</li>
+      <li><b>Lag</b> eklenir (bekleme), <b>lead</b> çıkarılır (üst üste binme).</li>
+    </ul>
+    <p>👏 1. ders bitti. Sıradaki ders: <b>CPM</b> (ES, EF, LS, LF, float, critical path) ile hocanın Exercise 2–4'ü.</p>
+  </div>
+</section>
+<div class="pager"><a href="index.html"><small>←</small>Ana sayfa</a><a class="next" href="ders2.html"><small>Sonraki ders →</small>2. CPM ve kritik yol</a></div>
+</main>
+
+<script src="assets/engine.js"></script>
+<script>
+order($('ord1'),{id:'ord1',items:['Define Activities','Sequence Activities','Estimate Activity Resources','Estimate Activity Durations','Develop Schedule'],
+  explain:'Önce işleri çıkar, sonra sıraya koy (network diagram), sonra kaynak ve süre tahmin et, en son takvimi oluştur.',hint:'İpucu: network diagram çizmek için önce aktivitelerin var olması gerekir; tarih ise en sonda gelir.'});
+
+buckets($('bk1'),{id:'bk1',buckets:['Work package <small>(teslimat)</small>','Activity <small>(yapılacak iş)</small>','Milestone <small>(olay, süre 0)</small>'],items:[
+  {t:'Kullanım veri seti (utilization dataset)',b:'0',h:'Bu bir teslimat (isim): üretilecek şey. Work package.'},
+  {t:'Final rapor',b:'0',h:'Bu bir teslimat: work package.'},
+  {t:'1.1.3 Configure New Hardware (hocanın slaytı)',b:'0',h:'Hocanın örneğinde bu bir work package. Altında Join Domain, Load & config O.S. gibi aktiviteler var.'},
+  {t:'Join Domain',b:'1',h:'Hocanın örneğinde 1.1.3 work package\'ının altındaki bir aktivite.'},
+  {t:'Load & configure O.S.',b:'1',h:'Hocanın örneğindeki bir schedule activity.'},
+  {t:'2.1.1 Downloading the station inventory',b:'1',h:'Yapılacak bir iş, süresi var (3 gün): activity.'},
+  {t:'3.4.1 Cleaning the records',b:'1',h:'Yapılacak bir iş (6 gün): activity.'},
+  {t:'Charter onaylandı',b:'2',h:'Bir olay ve kontrol noktası, süresi 0: milestone.'},
+  {t:'Günlük kayıt başladı (M3)',b:'2',h:'Olay, iş değil: milestone.'},
+  {t:'Final sunum yapıldı',b:'2',h:'Olay, iş değil: milestone. (Sunumu hazırlamak ise bir activity olur.)'}]});
+
+mcq($('mc1'),[
+ {q:'Network diagram hangi Time Management sürecinin çıktısıdır?',o:['Sequence Activities','Define Activities','Develop Schedule','Estimate Activity Durations'],w:'Aktiviteler Define Activities\'te çıkarılır, Sequence Activities\'te sıraya konup diyagram çizilir. Tarihler Develop Schedule\'da eklenir.',x:{1:'Define Activities aktiviteleri çıkarır (activity list, milestone list). Sıralama bir sonraki süreçte yapılır.',2:'Develop Schedule\'da diyagrama tarihler eklenip takvim oluşur. Diyagram bundan önce çizilir.'}},
+ {q:'Network diagram için hangisi doğrudur?',o:['Henüz takvim (schedule) değildir: aktivitelerin başlangıç ve bitiş tarihi yoktur','Her aktivitenin başlangıç ve bitiş tarihini gösterir','Gantt chart ile aynı şeydir','Yalnızca kritik yoldaki aktiviteleri gösterir'],w:'Hocanın slaytı: “It is not the schedule!” Tarih yoktur.'},
+ {q:'Work package ile activity arasındaki temel fark nedir?',o:['Work package teslimata (deliverable) odaklıdır; activity o teslimatı üretmek için yapılacak işe odaklıdır','Activity her zaman work package\'tan daha uzun sürer','Network diagram\'da work package\'lar çizilir, activity\'ler çizilmez','İkisi aynı şeydir, sadece adları farklı'],w:'Work package “ne üretilecek” (scope) sorusunun, activity “ne yapılacak” (time) sorusunun cevabıdır.',x:{2:'Tam tersi: network diagram\'daki kutular aktivitelerdir.'}},
+ {q:'Milestone için hangisi doğrudur?',o:['Süresi 0\'dır; önemli bir olay ya da kontrol noktasıdır, iş değildir','Projedeki en uzun aktivitedir','Kaynak (resource) atanması zorunlu olan bir aktivitedir','Sadece projenin sonunda bulunur'],w:'Milestone bir “significant event”tir. Yönetime ve müşteriye raporlamada iyi bir araçtır.'},
+ {q:'Work package\'ları daha küçük aktivitelere bölme tekniğinin adı nedir?',o:['Decomposition','Fast tracking','Crashing','Resource leveling'],w:'Decomposition iki yerde kullanılır: Create WBS\'te teslimatları iş paketlerine, Define Activities\'te iş paketlerini aktivitelere böler.'}]);
+
+diagram($('dg1'),{id:'dg1',w:640,h:280,nw:70,nodes:{
+  S:{x:45,y:140,label:'START',term:1},A:{x:150,y:80,sub:'3 gün'},B:{x:150,y:210,sub:'5 gün'},
+  C:{x:265,y:50,sub:'4 gün'},D:{x:265,y:190,sub:'6 gün'},E:{x:380,y:50,sub:'2 gün'},F:{x:380,y:190,sub:'3 gün'},
+  G:{x:490,y:120,sub:'4 gün'},Z:{x:595,y:120,label:'FINISH',term:1}},
+  edges:[['S','A'],['S','B'],['A','C'],['A','D'],['B','D'],['C','E'],['D','F'],['E','G'],['F','G'],['G','Z']],
+  explain:'D\'nin iki predecessor\'ı var (A ve B), yani iki ok D\'ye birleşiyor. A\'dan iki ok çıkıyor (C ve D).'});
+
+mcq($('mc2'),[
+ {q:'G\'nin predecessor\'ları hangileri?',o:['E ve F','Yalnızca F','C ve D','A ve B'],w:'G\'ye gelen oklar E\'den ve F\'den geliyor. G, ikisi de bitmeden başlayamaz (FS).'},
+ {q:'A\'nın successor\'ları hangileri?',o:['C ve D','Yalnızca C','B ve D','E ve F'],w:'A\'dan çıkan oklar C\'ye ve D\'ye gidiyor.'},
+ {q:'START\'tan FINISH\'e kaç farklı yol (path) var?',o:['3','2','4','5'],w:'S→A→C→E→G, S→A→D→F→G, S→B→D→F→G. CPM\'de her yolun süresini toplayacağız; en uzunu critical path olacak.'},
+ {q:'Hangi iki aktivite paralel (concurrent) yürüyebilir?',o:['C ve D','A ve C','D ve F','E ve G'],w:'C ve D\'nin ikisi de A\'dan sonra gelir ama birbirine bağlı değildir, aynı anda yapılabilir. A ile B de paraleldir.',x:{1:'C, A\'ya bağlı: A bitmeden başlayamaz. Bunlar ardışık (sequential) işler.',2:'F, D\'ye bağlı: ardışık.',3:'G, E\'ye bağlı: ardışık.'}},
+ {q:'AON (Activity-on-Node) diyagramında kutular ve oklar neyi gösterir?',o:['Kutular aktiviteleri, oklar bağımlılıkları','Kutular milestone\'ları, oklar aktiviteleri','Kutular kaynakları, oklar maliyetleri','Kutular tarihleri, oklar süreleri'],w:'PDM/AON: nodes = activities, arrows = dependencies.'}]);
+
+diagram($('dg2'),{id:'dg2',w:640,h:300,nw:74,nodes:{
+  '1.1.2':{x:60,y:150,sub:'5 gün'},'1.2.1':{x:200,y:55,sub:'5 gün'},'2.1.1':{x:200,y:190,sub:'3 gün'},
+  '2.1.2':{x:350,y:130,sub:'7 gün'},'2.2.1':{x:350,y:205,sub:'8 gün'},'2.2.2':{x:350,y:270,sub:'6 gün'},'3.1.1':{x:540,y:90,sub:'5 gün'}},
+  edges:[['1.1.2','1.2.1'],['1.1.2','2.1.1'],['2.1.1','2.1.2'],['2.1.1','2.2.1'],['2.1.1','2.2.2'],['1.2.1','3.1.1'],['2.1.2','3.1.1']],
+  explain:'2.1.1\'den üç ok çıkıyor. 3.1.1\'e iki ok giriyor: format ancak plan belgeleri (1.2.1) ve AC/DC ayrımı (2.1.2) bitince hazırlanabilir.'});
+
+/* ilişki görselleştirme */
+(function(){const svg=$('relsvg'),X=d=>70+d*45;
+  for(let d=0;d<=11;d++){svg.appendChild(S('line',{x1:X(d),y1:20,x2:X(d),y2:145,stroke:'#eceff3'}));svg.appendChild(S('text',{x:X(d),y:162,'font-size':11,fill:'#8a93a1','text-anchor':'middle'},d))}
+  svg.appendChild(S('text',{x:25,y:54,'font-weight':700},'A'));svg.appendChild(S('text',{x:25,y:124,'font-weight':700},'B'));
+  const a=S('rect',{class:'b',y:35,height:28,rx:5,fill:'#7c9be6'}),b=S('rect',{class:'b',y:105,height:28,rx:5,fill:'#f0b45a'});
+  const defs=S('defs',{}),m=S('marker',{id:'rm',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:8,markerHeight:8,orient:'auto'});m.appendChild(S('path',{d:'M0,0 L10,5 L0,10 z',fill:'#c0392b'}));defs.appendChild(m);
+  const ln=S('line',{stroke:'#c0392b','stroke-width':3,'marker-end':'url(#rm)'}),d1=S('circle',{r:6,fill:'#c0392b'});
+  svg.append(defs,a,b,ln,d1);
+  const R={FS:{a:[0,4],b:[4,8],f:['a',1],t:['b',0],txt:'<b>Finish-to-Start:</b> A\'nın <b>bitişi</b> B\'nin <b>başlangıcını</b> serbest bırakır. Örnek: çukur kazılmadan (A) ağaç dikilemez (B). Bizim projede bütün oklar böyle.'},
+    SS:{a:[1,7],b:[1,5],f:['a',0],t:['b',0],txt:'<b>Start-to-Start:</b> A <b>başlayınca</b> B de başlayabilir. Bitişler serbest. Örnek: Design (A) başladıktan sonra Code (B) başlayabilir, ikisi birlikte sürer.'},
+    FF:{a:[0,6],b:[2,6],f:['a',1],t:['b',1],txt:'<b>Finish-to-Finish:</b> A <b>bitmeden</b> B <b>bitemez</b>. Başlangıçlar serbest. Örnek: Testing (A) bitmeden Documentation (B) tamamlanamaz.'},
+    SF:{a:[5,9],b:[1,5],f:['a',0],t:['b',1],txt:'<b>Start-to-Finish:</b> A <b>başlamadan</b> B <b>bitemez</b>. Çok nadir. Örnek: yeni nöbetçinin vardiyası (A) başlamadan eskisinin vardiyası (B) bitemez.'}};
+  const bt=$('relbtns');
+  function show(k){const r=R[k];a.setAttribute('x',X(r.a[0]));a.setAttribute('width',X(r.a[1])-X(r.a[0]));b.setAttribute('x',X(r.b[0]));b.setAttribute('width',X(r.b[1])-X(r.b[0]));
+    const px=(w)=>X((w[0]==='a'?r.a:r.b)[w[1]]);const x1=px(r.f),x2=px(r.t);
+    ln.setAttribute('x1',x1);ln.setAttribute('y1',63);ln.setAttribute('x2',x2);ln.setAttribute('y2',101);d1.setAttribute('cx',x1);d1.setAttribute('cy',63);
+    $('reltxt').innerHTML=r.txt;bt.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.textContent===k))}
+  Object.keys(R).forEach(k=>{const x=document.createElement('button');x.textContent=k;x.onclick=()=>show(k);bt.appendChild(x)});show('FS')})();
+
+selects($('sel1'),{id:'sel1',choices:['FS','SS','FF','SF'],rows:[
+  {t:'Çukur kazılmadan ağaç dikilemez.',a:'FS',h:'Çukur → ağaç: A biter, B başlar. FS.'},
+  {t:'Tasarım başlamadan kodlama başlayamaz (ikisi bir süre birlikte yürür).',a:'SS',h:'Tasarım → kodlama: bağ iki işin başlangıcı arasında. SS.'},
+  {t:'Testler bitmeden dokümantasyon bitemez.',a:'FF',h:'Testler → dokümantasyon: bağ iki işin bitişi arasında. FF.'},
+  {t:'Yeni nöbetçi gelmeden eski nöbetçinin vardiyası bitemez.',a:'SF',h:'Nöbetçi: birinin başlaması, diğerinin bitmesini serbest bırakıyor. SF.'},
+  {t:'Rapor taslağı yazılmadan danışman taslağı okuyamaz (8.1.2 → 8.1.3).',a:'FS',h:'Rapor taslağı → danışman okuması: taslak biter, okuma başlar. FS.'},
+  {t:'Veri kaydı bitmeden kayıtların kontrolü de bitemez (kontrol kayıtla birlikte yürür).',a:'FF',h:'Veri kaydı → kontrol: iki işin bitişi bağlı. FF.'},
+  {t:'Anket sahaya çıkmadan veri girişine başlanamaz (giriş anketle birlikte sürer).',a:'SS',h:'Anket → veri girişi: iki işin başlangıcı bağlı. SS.'}]});
+
+mcq($('mc3'),[
+ {q:'Network diagram\'larda en sık kullanılan ilişki türü hangisidir?',o:['Finish-to-Start (FS)','Start-to-Start (SS)','Finish-to-Finish (FF)','Start-to-Finish (SF)'],w:'FS hem en yaygın hem de en doğal olanıdır: biri biter, öteki başlar.',x:{3:'SF tam tersine en nadir olanıdır.'}},
+ {q:'Team 9 projesinde Activity List\'teki ilişkilerin hepsi hangi türde?',o:['Hepsi FS','Hepsi SS','Karışık: FS, SS ve FF','Hepsi SF'],w:'Activity List\'in başında “All relationships are finish-to-start (FS)” yazıyor.'},
+ {q:'“A bitmeden B bitemez” ilişkisinde B, A\'dan önce başlayabilir mi?',o:['Evet; FF yalnızca bitişleri bağlar','Hayır; B, A bitince başlar','Hayır; ikisi aynı anda başlamak zorundadır','Yalnızca lag varsa'],w:'FF yalnızca bitişleri bağlar, başlangıçlar serbesttir. Testing ve documentation genelde birlikte yürür.'},
+ {q:'İlişki adındaki iki harf neyi anlatır? (ör. SF)',o:['İlk harf öndeki işin (A), ikinci harf arkadaki işin (B) hangi ucunun bağlı olduğunu','İlk harf B\'yi, ikinci harf A\'yı','İki işin sürelerini','Bağımlılığın mandatory mi discretionary mi olduğunu'],w:'SF = A\'nın Start\'ı → B\'nin Finish\'i.'}]);
+
+buckets($('bk2'),{id:'bk2',buckets:['Mandatory <small>(hard logic)</small>','Discretionary <small>(soft logic)</small>','External'],items:[
+  {t:'Yazılım kurulmadan test edilemez',b:'0',h:'İşin doğası gereği: kurulmamış yazılım test edilemez. Mandatory.'},
+  {t:'Sözleşmede yazıyor: önce güvenlik testi, sonra kurulum',b:'0',h:'Sözleşme gereği olan sıra mandatory sayılır (slayt: “required by the contract”).'},
+  {t:'2.1.1 → 2.1.2: liste indirilmeden AC/DC ayrılamaz',b:'0',h:'Liste yoksa ayıracak bir şey de yok. Mandatory.'},
+  {t:'Ekip “önce literatür, sonra anket” sırasını seçti (tersi de yapılabilirdi)',b:'1',h:'Başka türlü de yapılabilirdi; bu bir tercih. Discretionary.'},
+  {t:'Geçmiş projelerde iyi sonuç verdiği için önce prototip yapılıyor',b:'1',h:'Best practice / tarihsel bilgiye dayalı tercih. Discretionary.'},
+  {t:'2.2.1: POI katmanını 2.1.1\'den sonra yapmayı seçtik',b:'1',h:'Bizim Activity List\'imizde de “Discretionary” yazıyor.'},
+  {t:'3.1.3: EPDK\'nın veri izni cevabı',b:'2',h:'Cevabı veren proje dışında bir kurum (devlet). External. Activity List\'imizde de öyle.'},
+  {t:'Belediyeden inşaat ruhsatı gelmeden kazı başlayamaz',b:'2',h:'Proje dışında bir taraf (devlet/belediye). External.'},
+  {t:'Tedarikçi sunucuları teslim etmeden kurulum yapılamaz',b:'2',h:'Tedarikçi proje dışındadır. External.'},
+  {t:'Hava yağmurluyken dış cephe boyanamaz',b:'2',h:'Hava koşulları (weather conditions) slaytta external örneği.'}]});
+
+mcq($('mc4'),[
+ {q:'Fast tracking (iki işi paralel yapmak) hangi bağımlılık türünde yapılabilir?',o:['Discretionary (soft logic)','Mandatory (hard logic)','External','Hiçbirinde'],w:'Discretionary bizim tercihimizdir, değiştirilebilir. Mandatory sıra bozulamaz; external ise bizim kontrolümüzde değil.'},
+ {q:'Bağımlılık türü ile ilişki türü (FS/SS/FF/SF) arasındaki fark nedir?',o:['İlişki türü sıranın NASIL olduğunu, bağımlılık türü sıranın NEDEN var olduğunu anlatır','İkisi aynı şeydir','Bağımlılık türü yalnızca kritik yolda kullanılır','İlişki türü maliyetle ilgilidir'],w:'Örneğin 2.1.1 → 2.1.2 okunun ilişkisi FS (nasıl), bağımlılığı mandatory (neden).'},
+ {q:'“Can not be broken, unavoidable, always true.” Bu tanım hangisine ait?',o:['Mandatory dependency','Discretionary dependency','External dependency','Lag'],w:'Hard logic: işin doğası ya da sözleşme gereği.'},
+ {q:'Team 9\'da 3.2.1 (günlük kaydı kurmak) 3.1.3\'e (EPDK izni) neden “External” bağımlılıkla bağlı?',o:['Cevabı veren EPDK proje dışında bir taraf; zamanlama bizim kontrolümüzde değil','Ekip öyle tercih etti','İşin doğası gereği hep öyle olmak zorunda','Danışman öyle istedi'],w:'External = proje dışındaki bir tarafın (devlet, tedarikçi, hava) kararına bağlı. EPDK izin vermeyince kayıt yöntemi değişti; bu da external bağımlılığın riskini gösteriyor.'}]);
+
+/* lag kaydırıcı */
+(function(){const svg=$('lagsvg'),X=d=>50+d*30;
+  for(let d=0;d<=18;d++){svg.appendChild(S('line',{x1:X(d),y1:15,x2:X(d),y2:120,stroke:'#eceff3'}));if(d%2===0)svg.appendChild(S('text',{x:X(d),y:138,'font-size':11,fill:'#8a93a1','text-anchor':'middle'},d))}
+  svg.appendChild(S('text',{x:15,y:44,'font-weight':700},'A'));svg.appendChild(S('text',{x:15,y:99,'font-weight':700},'B'));
+  svg.appendChild(S('rect',{x:X(0),y:25,width:X(8)-X(0),height:28,rx:5,fill:'#7c9be6'}));
+  const ov=S('rect',{y:25,height:83,fill:'rgba(192,57,43,.10)'}),b=S('rect',{class:'b',y:80,height:28,rx:5,fill:'#f0b45a'}),ln=S('line',{x1:X(8),x2:X(8),y1:15,y2:120,stroke:'#2f5bd3','stroke-dasharray':'4 3','stroke-width':2});
+  svg.append(ov,b,ln);
+  function up(){const L=+$('lag').value,es=8+L;b.setAttribute('x',X(es));b.setAttribute('width',X(es+5)-X(es));
+    ov.setAttribute('x',X(Math.min(es,8)));ov.setAttribute('width',Math.abs(X(es)-X(8)));
+    const s=L===0?'FS (ne lead ne lag)':L>0?'FS+'+L+' → <b>lag</b>':'FS'+L+' → <b>lead</b>';
+    const ex=L===0?'B, A bittiği anda başlar.':L>0?'B, A bittikten <b>'+L+' gün sonra</b> başlar (bekleme eklendi; ör. betonun kuruması).':'B, A bitmeden <b>'+(-L)+' gün önce</b> başlar (işler üst üste biniyor).';
+    $('lagtxt').innerHTML=s+': ES(B) = EF(A) '+(L>=0?'+ '+L:'− '+(-L))+' = 8 '+(L>=0?'+ '+L:'− '+(-L))+' = <b>'+es+'</b>. '+ex}
+  $('lag').oninput=up;up()})();
+
+calc($('calc1'),{id:'calc',items:[
+ {t:'A\'nın EF\'i 10. gün. B, A\'ya <b>FS+3</b> ile bağlı. B\'nin ES\'i kaç?',a:13,w:'Lag eklenir: 10 + 3 = 13.',h:'FS+n: ES(B) = EF(A) + n'},
+ {t:'A\'nın EF\'i 10. gün. B, A\'ya <b>FS−2</b> ile bağlı. B\'nin ES\'i kaç?',a:8,w:'Lead çıkarılır: 10 − 2 = 8. B, A bitmeden 2 gün önce başlar.',h:'Lead çıkarılır.'},
+ {t:'A\'nın ES\'i 5. gün. B, A\'ya <b>SS2</b> ile bağlı. B en erken kaçta başlar?',a:7,w:'SS bağı başlangıçlar arasında: 5 + 2 = 7.',h:'SS: başlangıçtan başlangıca. ES(B) = ES(A) + 2'},
+ {t:'A\'nın EF\'i 20. gün. B, A\'ya <b>FF1</b> ile bağlı. B en erken kaçta bitebilir?',a:21,w:'FF bağı bitişler arasında: 20 + 1 = 21.',h:'FF: bitişten bitişe. EF(B) = EF(A) + 1'},
+ {t:'Hocanın Exercise 2\'sinde A: süre 3, predecessor Start. A\'nın EF\'i kaç? (START = gün 0)',a:3,w:'ES = 0, EF = 0 + 3 = 3. Hocanın çözümünde de “0 3 A”.',h:'EF = ES + süre'}]});
+
+mcq($('mc5'),[
+ {q:'Beton döküldükten sonra kuruması için 2 gün beklenmesi gerekiyor. Bu nasıl gösterilir?',o:['FS + 2 gün lag','FS − 2 gün lead','SS − 2 gün lead','FF − 2'],w:'Bekleme süresi = lag; successor geç başlar.'},
+ {q:'Lead için hangisi doğrudur?',o:['Successor\'ı öne çeker; işler üst üste biner (süre çıkarılır)','Successor\'ı geciktirir (süre eklenir)','Yalnızca SF ilişkisinde kullanılır','Aktivitenin kendi süresini kısaltır'],w:'Slayt: lead successor\'ı hızlandırır, süre çıkarılır; lag ise süre ekler.'},
+ {q:'Kodlama, tasarım bitmeden 3 gün önce başlıyor. Bu durum nasıl yazılır?',o:['FS−3 (lead)','FS+3 (lag)','FF+3','SS−3'],w:'Bitişten başlangıca (FS) bir ilişki var ve successor öne çekiliyor: FS−3.'}]);
+
+mcq($('mc6'),[
+ {q:'Network diagram çizildikten sonra tarihler hangi süreçte eklenir?',o:['Develop Schedule','Sequence Activities','Define Activities','Control Schedule'],w:'Develop Schedule: ES/EF/LS/LF ve kritik yol hesaplanır, onaylanan takvim schedule baseline olur.'},
+ {q:'“Testing bitmeden Documentation bitemez.”',o:['FF','FS','SS','SF'],w:'Bağ iki işin bitişleri arasında.'},
+ {q:'“Tedarikçinin sunucuları teslim etmesini bekliyoruz.” Bu bir…',o:['External dependency','Mandatory dependency','Discretionary dependency','Lead'],w:'Tedarikçi proje dışındadır.'},
+ {q:'A\'nın EF\'i 12. gün. B, A\'ya FS−3 ile bağlı. B en erken hangi gün başlar?',o:['9. gün','15. gün','12. gün','3. gün'],w:'Lead çıkarılır: 12 − 3 = 9.'},
+ {q:'Activity list ile milestone list arasındaki fark nedir?',o:['Aktivitelerin süresi ve işi vardır; milestone\'lar süresi 0 olan kontrol noktalarıdır','Milestone list daha ayrıntılıdır','Activity list yalnızca kritik aktiviteleri içerir','Fark yoktur'],w:'İkisi de Define Activities\'in çıktısıdır.'},
+ {q:'Hangisi network diagram\'dan öğrenilebilecek bir bilgi DEĞİLDİR?',o:['Her aktivitenin takvim tarihi','Aktivitelerin sırası','Hangi işlerin paralel yürüyebileceği','Predecessor ve successor\'lar'],w:'Tarih yoktur, diyagram takvim değildir.'},
+ {q:'Ekip “önce literatür taraması, sonra değişken seçimi” sırasını seçiyor; başka türlü de yapılabilirdi. Bağımlılık türü nedir?',o:['Discretionary','Mandatory','External','Start-to-Finish'],w:'“Başka türlü de yapılabilirdi” = tercih = soft logic.'}]);
+</script>
+</body>
+</html>

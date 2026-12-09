@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIS411 · 2. Ders: CPM, Kritik Yol ve Float</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+/* CPM kutuları (hocanın notasyonu) */
+.cpmw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fbfcfd}
+.cpmc{position:relative;margin:0 auto}
+.cpmc svg{position:absolute;left:0;top:0}
+.cn{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1.5px solid #7d8796;border-radius:8px;font-size:12px;line-height:1.25;text-align:center;overflow:hidden;transition:box-shadow .2s,border-color .2s,background .2s}
+.cn .r{display:flex;justify-content:space-between;padding:2px 7px;font-weight:700;min-height:18px;color:#2f5bd3}
+.cn .r.lo{color:#9a5b00}
+.cn .r .fl{color:#5d6675;font-weight:600}
+.cn .nm{border-top:1px solid #e2e5ea;border-bottom:1px solid #e2e5ea;padding:3px 4px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.cn .nm small{font-weight:400;color:#5d6675}
+.cn.term{background:#eef0f4;font-weight:700;display:grid;place-items:center;font-size:11.5px}
+.cn.act{border-color:var(--accent);box-shadow:0 0 0 4px #c9d6f7}
+.cn.crit{border-color:#c0392b;background:#fdf1ef}
+.cn.st{position:relative;transform:none;display:inline-block;width:150px;vertical-align:middle}
+.cpmp{margin-top:12px}
+.cpmp .ph{font-size:15px;margin-bottom:4px}
+.cpmp label{font-size:14px;display:flex;align-items:center;gap:6px}
+.elab{font-size:12px;font-weight:700;fill:#9a5b00;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.legend .cap{font-size:14px;color:var(--muted);max-width:520px}
+.meter{display:flex;align-items:center;gap:10px;font-size:14px;margin:5px 0}
+.meter .lb{width:90px}
+.meter .tr{flex:1;max-width:340px;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.meter .tr i{display:block;height:100%;width:0;transition:width .45s}
+.paths td:last-child{font-weight:700;text-align:right}
+.paths tr.cp td{color:#c0392b}
+</style>
+</head>
+<body data-page="ders2">
+<header class="top"><div class="in">
+  <h1><a class="home" href="index.html">← Ana sayfa</a>2. Ders: CPM, Kritik Yol ve Float</h1>
+  <nav><a href="#s0">Başla</a><a href="#s1">1 Kaynak</a><a href="#s2">2 Süre</a><a href="#s3">3 CPM</a><a href="#s4">4 Float</a><a href="#s5">5 Kısaltma</a><a href="#s6">6 Takvim</a><a href="#s7">Test</a></nav>
+  <div class="prog"><div class="bar"><i id="pb"></i></div><span id="pn">0 / 0</span></div>
+</div></header>
+
+<main>
+
+<section id="s0">
+  <div class="card lesson intro">
+    <div class="kicker">Hoş geldin 👋</div>
+    <h2>Bugünkü ders: Proje en erken ne zaman biter? (CPM)</h2>
+    <p><b>Hangi slayt?</b> Hocanın <b>“03 – Time Management”</b> slaytının ikinci yarısı: Estimate Activity Resources, Estimate Activity Durations, Develop Schedule (CPM) ve Control Schedule. Hocanın Exercise 2, 3 ve 4'ünü burada çözeceğiz.</p>
+    <p><b>Kısa hatırlatma (1. ders):</b> İşleri kutu-ok olarak çizdik (network diagram). Okların FS/SS/FF/SF çeşitlerini ve lag/lead'i gördük. Bugün bu diyagrama <b>süre ve gün</b> ekliyoruz.</p>
+    <p><b>Ne kadar sürer?</b> Yaklaşık <b>55 dakika</b>: 20 dakika okuma, 35 dakika alıştırma.</p>
+    <p><b>Bu konu sınav için neden önemli? Üç sebep:</b></p>
+    <div class="step"><b class="n">1</b><div><b>Hoca bunu derste çözdürdü.</b> Exercise 2–4'te bir tablo verdi, ES, EF, LS, LF, float ve kritik yolu bulduk. Sınavda benzer bir tablo gelirse aynı adımları uygulayacaksın.</div></div>
+    <div class="step"><b class="n">2</b><div><b>Sınavda sık yapılan hatalar burada.</b> İleri geçişte en büyüğü, geri geçişte en küçüğü almak. Total float ile free float'u, crashing ile fast tracking'i karıştırmamak. Bu ders bunları tek tek çalıştırıyor.</div></div>
+    <div class="step"><b class="n">3</b><div><b>Kendi projenden örnek verebilmek.</b> Activity List'imizde ES/EF/LS/LF, float ve kritik yol var. Sınavda “bir örnek ver” denirse kendi projemizden örnek verebilirsin.</div></div>
+    <p style="margin-top:12px"><b>Yol haritası: 6 durak</b></p>
+    <table class="t road">
+      <tr><td>Durak 1</td><td>Hangi kaynaklar lazım? (Estimate Activity Resources)</td><td>~5 dk</td></tr>
+      <tr><td>Durak 2</td><td>Her iş ne kadar sürer? Süre tahmini ve PERT</td><td>~7 dk</td></tr>
+      <tr><td>Durak 3</td><td>CPM: ileri geçiş ve geri geçiş (Exercise 2'yi sen çöz)</td><td>~11 dk</td></tr>
+      <tr><td>Durak 4</td><td>Float ve kritik yol (Exercise 3 ve 4)</td><td>~15 dk</td></tr>
+      <tr><td>Durak 5</td><td>Takvimi kısaltmak: crashing ve fast tracking</td><td>~7 dk</td></tr>
+      <tr><td>Durak 6</td><td>Takvimin çıktıları ve takibi: baseline, Gantt, Control Schedule</td><td>~5 dk</td></tr>
+    </table>
+    <div class="story"><h4>📖 Ders boyunca tek bir hikâye kullanacağız</h4>
+      <b>Yeni bir eve taşınıyorsun.</b> Eski evde koli toplanacak, yeni ev boyanacak, eşyalar taşınıp yerleştirilecek, internet bağlatılacak. Bu da küçük bir proje: bir başı ve sonu var (<b>taşınma günü</b>). Her yeni kavramı önce bu taşınmayla anlatacağım, sonra hocanın resmi adını vereceğim. En sonda, sınavda kendi projenden örnek vermek istersen diye bizim projeden bir örnek göstereceğim.</div>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="kicker">Durak 1 / 6 · ~5 dk</div>
+  <h2>Hangi kaynaklar lazım? (Estimate Activity Resources)</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Kaynağın üç türü, kaynak takvimi (resource calendar), kaynak tahmininin üç tekniği ve RBS.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Taşınmak için neye ihtiyacın var?</h4>
+      <p>👥 <b>İnsan:</b> sen, iki arkadaşın, bir boyacı usta. &nbsp;🚚 <b>Makine/ekipman:</b> kiralık kamyonet, merdiven. &nbsp;📦 <b>Malzeme:</b> 40 koli, 3 kova boya.</p>
+      <p>📅 Arkadaşların <b>sadece hafta sonu</b> boş. Kamyonet <b>sadece cumartesi</b> kiralanabiliyor. Kimin ne zaman müsait olduğunu bilmeden plan yapamazsın.</p>
+      <p>🤔 Boyayı kendin mi yaparsın, usta mı tutarsın? Eşyaları arkadaşlarla mı taşırsın, nakliye firmasıyla mı? Farklı yolları karşılaştırırsın.</p>
+      <p>🏷️ Boya kutusunun üstünde yazıyor: “1 litre 10 m² boyar.” Başkasının yayımladığı hazır bilgiyi kullanırsın.</p>
+      <p>🧮 Kaç koli lazım? Odalara <b>tek tek</b> bakarsın: mutfak 15, salon 10, yatak odası 15. Toplarsın: <b>40 koli</b>.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><b>Estimate Activity Resources:</b> her aktivite için <b>hangi tür</b> kaynaktan <b>ne kadar</b> gerektiğini bulmak. Üç kaynak türü: <span class="en">People/Labor</span> (insan), <span class="en">Machine/Equipment</span> (makine, ekipman), <span class="en">Materials</span> (malzeme).</p>
+    <table class="t">
+      <tr><th style="width:200px">Resmi adı</th><th>Ne demek?</th><th style="width:170px">Taşınmadaki karşılığı</th></tr>
+      <tr><td><span class="en">Resource calendar</span> (girdi)</td><td>Kaynakların <b>hangi zamanlarda müsait</b> olduğu; sayısı, becerisi.</td><td>Arkadaşlar sadece hafta sonu</td></tr>
+      <tr><td><span class="en">Alternatives analysis</span></td><td>İşi yapmanın farklı yollarını karşılaştırmak: farklı beceri seviyesi, farklı makine, el ile ya da otomatik, <span class="en">make-or-buy</span> (kendin yap ya da satın al).</td><td>Usta mı, kendin mi?</td></tr>
+      <tr><td><span class="en">Published estimating data</span></td><td>Kurumların ya da sektörün yayımladığı oranlar (<span class="en">industry rates</span>, <span class="en">production rates</span>).</td><td>“1 litre 10 m² boyar”</td></tr>
+      <tr><td><span class="en">Bottom-up estimating</span></td><td>Her küçük parçayı tek tek tahmin et, sonra <b>topla</b>. Aşağıdan yukarı.</td><td>Oda oda koli saymak</td></tr>
+      <tr><td><span class="en">Resource Breakdown Structure (RBS)</span> (çıktı)</td><td>Kaynakları <b>kategori ve türe göre</b>, yukarıdan aşağı ağaç şeklinde listeler.</td><td>İnsan / ekipman / malzeme ağacı</td></tr>
+    </table>
+    <div class="tip">💡 <b>Karıştırma:</b> WBS <b>işi</b> parçalara böler, RBS <b>kaynakları</b> böler. İkisi de ağaç şeklindedir.</div>
+    </div>
+    <div class="proj">📁 <b>Bizim projede</b> (sınavda kendi projenden örnek vermek istersen): Activity List'in “Resources” sütununda her aktiviteye kişi ve araç yazdık. Örneğin 2.1.1 → Feyza; Python. 3.2.2 → dört kişi; laboratuvar bilgisayarı, telefonlar. <b>Alternatives analysis</b> örneği: EPDK veri iznini vermedi. Günlük kayıt için iki yol karşılaştırıldı: uygulamanın herkese açık ekranlarını okuyan bir script ya da elle nöbetleşe kayıt. Script seçildi, elle kayıt yedek.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Kaynakların ne zaman müsait olduğunu gösteren belge?” (resource calendar) · “El ile mi, makineyle mi kararı hangi teknik?” (alternatives analysis) · “RBS neyi gösterir?”</div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>RBS kur: her kaynağı doğru dala koy</h3>
+    <div class="how">Bir karta tıkla, sonra kutuya tıkla. Sürükleyip bırakmak da olur.</div>
+    <div id="bk1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc1"></div></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="kicker">Durak 2 / 6 · ~7 dk</div>
+  <h2>Her iş ne kadar sürer? (Estimate Activity Durations)</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Süreyi neler etkiler, dört tahmin tekniği ve PERT formülü <b>(P + 4M + O) / 6</b>.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Koli toplamak kaç gün sürer?</h4>
+      <p>Cevap şunlara bağlı: <b>kim</b> topluyor (sen mi, hızlı olan annen mi), <b>ne zaman</b> boş, <b>kaç kişi</b> toplayacak ve <b>ne kadar eşya</b> var.</p>
+      <p>⚡ Sen günde <b>20 koli</b> toplayabiliyorsun. 120 koli varsa: 120 / 20 = <b>6 gün</b>. Bu bilgiyi nereden biliyorsun? <b>Geçen taşınmanda not almıştın.</b> Not almasaydın tahmin edemezdin.</p>
+      <p>👀 Kuzenin aynı büyüklükte bir evden taşındı, her şey <b>2 hafta</b> sürdü. “Benimki de 2 hafta sürer” dersin. Hızlı bir tahmin ama kaba.</p>
+      <p>🌐 İnternet şirketi diyor ki: “En iyi ihtimalle 2 gün, normalde 5 gün, kötü giderse 14 gün.” Üç tahmini birleştirirsin: (14 + 4×5 + 2) / 6 = <b>6 gün</b>.</p>
+      <p>🛟 Bir şey ters gider diye taşınmadan önce <b>1 gün boş</b> bırakırsın. Bu senin yedek payın.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><b>Süreyi etkileyen faktörler (slayt):</b> işi kim yapacak · ne zaman müsait · kaç kaynak atanacak · işin miktarı.</p>
+    <table class="t">
+      <tr><th style="width:210px">Teknik</th><th>Ne demek?</th></tr>
+      <tr><td>Performansa göre tahmin ve <span class="en">historical information</span></td><td>Kaynağın birim zamandaki üretimi (<span class="en">work performance</span>) ile hesap. Hocanın örneği: <b>1 ekskavatör günde 120 m³ kazar → 1200 m³ = 10 gün.</b> Bu bilgileri biriktirmenin adı <span class="en">historical information</span>; kurumun proje yönetimi olgunluğunu ve plan kalitesini artırır.</td></tr>
+      <tr><td><span class="en">Analogous estimating</span> (<span class="en">top-down</span>)</td><td>Kurumun daha önceki bir projesindeki benzer aktiviteye bakarak tahmin. Uzman görüşüyle (<span class="en">expert judgment</span>) kontrol edilir: işler gerçekten benzer mi? <b>Daha hızlı, daha ucuz, ama daha az doğru.</b></td></tr>
+      <tr><td><span class="en">Three-point estimate</span> (<span class="en">PERT analysis</span>)</td><td>Üç tahmin: <b>O</b> = <span class="en">optimistic</span> (iyimser), <b>M</b> = <span class="en">most likely</span> (en olası), <b>P</b> = <span class="en">pessimistic</span> (kötümser).<br><b>Expected duration = (P + 4M + O) / 6</b></td></tr>
+      <tr><td><span class="en">Reserve analysis</span></td><td>Takvim riski ve belirsizlik için aktiviteye <b>yüzde ya da birkaç gün</b> eklemek. Diğer adları: <span class="en">buffer</span>, <span class="en">time reserve</span>, <span class="en">contingency reserve</span>.</td></tr>
+    </table>
+    <div class="tip">🧮 <b>PERT'te dikkat:</b> M'nin ağırlığı 4, toplam ağırlık 1 + 4 + 1 = 6. Sonuç genelde M'ye yakın ama kötümser tarafa doğru kayar. Hoca formülü P'den başlayarak yazıyor; toplama olduğu için sıra fark etmez.</div>
+    </div>
+    <div class="proj">📁 <b>Bizim projede</b> (örnek vermek istersen): Süreleri <b>iş günüyle</b> (5 iş günü = 1 hafta) her aktiviteye ayrı tahmin ettik: 2 ile 60 gün arası. 3.1.2 pilot kayıt (2 hafta) kaydın nasıl ve ne sıklıkla yapılacağını görmek için: sonraki tahminlere bilgi topladık. <b>Reserve analysis</b> örneği: script bozulursa elle kayda geçme riskine karşı <b>19,4 kişi-saat yedek</b> (contingency reserve) koyduk: 848 + 19,4 = 867,4.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> PERT hesabı (O, M, P verilir) · “1 ekskavatör günde 120 m³ kazıyor, 1200 m³ kaç gün?” · “Analogous estimating'in avantajı ve dezavantajı?”</div>
+  </div>
+  <div class="card ex"><span class="tag">Şekille gör</span>
+    <h3>PERT: üç tahmini oynat, beklenen süreyi gör</h3>
+    <div class="how">Kaydırıcıları oynat. Kırmızı çizgi (E) neden M'ye yakın duruyor, ama P büyüyünce sağa kayıyor?</div>
+    <div class="row" style="margin-top:0"><label>O (iyimser) <input type="range" id="ptO" min="1" max="10" value="2" style="width:150px"></label><label>M (en olası) <input type="range" id="ptM" min="1" max="15" value="5" style="width:150px"></label><label>P (kötümser) <input type="range" id="ptP" min="1" max="30" value="14" style="width:150px"></label></div>
+    <svg class="viz" id="ptsvg" viewBox="0 0 600 95"></svg>
+    <div class="vizt" id="pttxt"></div>
+  </div>
+  <div class="card ex"><span class="tag">Hesap</span><h3>Sayıyı yaz, Enter'a bas</h3><div id="calc1"></div></div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc2"></div></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="kicker">Durak 3 / 6 · ~11 dk</div>
+  <h2>CPM: ileri geçiş ve geri geçiş</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Her işin ES, EF, LS, LF değerini hesaplamak. Hocanın Exercise 2'sini adım adım <b>kendin</b> çözeceksin.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Taşınmada iki soru</h4>
+      <p><b>Soru 1: En erken ne zaman başlarım?</b> “Eşyaları taşı” işi için <b>koli toplama</b> (4 gün) da <b>boya</b> (3 gün) da bitmeli. İkisine bugün (0. gün) başlarsan koli 4. günde, boya 3. günde biter. Taşımaya en erken <b>4. günde</b> başlarsın: <b>en geç biteni beklersin, yani en büyüğü alırsın.</b> Soldan sağa böyle ilerlemeye <b>ileri geçiş</b> denir.</p>
+      <p><b>Soru 2: En geç ne zaman başlamalıyım?</b> Taşıma 4. günde başlamalı. O hâlde boya en geç 4. günde bitmeli. Boya 3 gün sürüyor, demek ki en geç 4 − 3 = <b>1. günde</b> başlaman yeterli. Sağdan sola böyle geri gitmeye <b>geri geçiş</b> denir. Bir iş birden çok işe yetişmek zorundaysa <b>en erken başlaması gerekene</b> yetişir: <b>en küçüğü alırsın.</b></p>
+      <p>Fark ettin mi? Boyanın 1 günlük boşluğu var, koli toplamanın hiç yok. Bu boşluğa 4. durakta <b>float</b> diyeceğiz.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><span class="en">Critical Path Method (CPM)</span>: her aktivitenin dört değerini hesaplar, böylece her işin ne kadar boşluğu (<span class="en">float</span>) olduğunu ve projenin ne zaman biteceğini bulur.</p>
+    <table class="t">
+      <tr><th style="width:70px">Kısaltma</th><th style="width:150px">Açık adı</th><th>Ne demek?</th></tr>
+      <tr><td><b>ES</b></td><td><span class="en">Early Start</span></td><td>En erken başlangıç günü</td></tr>
+      <tr><td><b>EF</b></td><td><span class="en">Early Finish</span></td><td>En erken bitiş günü = ES + süre</td></tr>
+      <tr><td><b>LS</b></td><td><span class="en">Late Start</span></td><td>Projeyi geciktirmeden en geç başlangıç = LF − süre</td></tr>
+      <tr><td><b>LF</b></td><td><span class="en">Late Finish</span></td><td>Projeyi geciktirmeden en geç bitiş</td></tr>
+    </table>
+    <div class="tip">🧮 <b>İki geçişin tarifi</b> (hocanın kuralı: sayım <b>0'dan</b> başlar, ardıl iş öncülün EF'i olan günde başlar)<br>
+      <b>1) İleri geçiş</b> (<span class="en">forward pass</span>), soldan sağa:<br>
+      &nbsp;&nbsp;ES = predecessor'ların EF'lerinin <b>EN BÜYÜĞÜ</b> (START'tan gelenler için 0) · EF = ES + süre<br>
+      &nbsp;&nbsp;Proje süresi = en büyük EF.<br>
+      <b>2) Geri geçiş</b> (<span class="en">backward pass</span>), sağdan sola:<br>
+      &nbsp;&nbsp;LF = successor'ların LS'lerinin <b>EN KÜÇÜĞÜ</b> (FINISH'e gidenler için proje süresi) · LS = LF − süre</div>
+    <div class="legend"><div class="cn st"><div class="r"><span>ES</span><span>EF</span></div><div class="nm">Ad <small>· süre</small></div><div class="r lo"><span>LS</span><span class="fl">float</span><span>LF</span></div></div>
+      <div class="cap"><b>Hocanın kutu notasyonu:</b> üstte ES ve EF, ortada aktivitenin adı ve süresi, altta LS ve LF. Hoca float'u alt satırın ortasına yazıyor. Aşağıdaki bütün alıştırmalarda bu kutuyu kullanıyoruz.</div></div>
+    </div>
+    <div class="proj">📁 <b>Bizim projede</b> (örnek vermek istersen): Activity List'te her aktivitenin ES/EF/LS/LF'si formülle hesaplı; gün 0 = 30 Ekim 2026, proje 160 iş günü. <b>İleri geçiş örneği:</b> 3.1.1'in iki öncülü var: 1.2.1 (EF 10) ve 2.1.2 (EF 15). En büyüğü alınır → ES = 15. <b>Geri geçiş örneği:</b> 1.2.1'in iki ardılı var: 3.1.1 (LS 15) ve 1.2.2 (LS 24). En küçüğü alınır → LF = 15, LS = 15 − 5 = 10.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> Exercise 2 gibi bir tablo verilir (aktivite, süre, predecessor): “Diyagramı çiz, ES/EF/LS/LF'yi bul, proje süresi ve kritik yol nedir?” En sık hata: ileri geçişte en küçüğü, geri geçişte en büyüğü almak.</div>
+  </div>
+
+  <div class="card ex"><span class="tag">Adım adım çöz</span>
+    <h3>Hocanın Exercise 2'si: CPM'i sen hesapla</h3>
+    <div class="how">Tablo: A 3 (Start) · B 5 (Start) · C 6 (Start) · D 4 (A) · E 6 (Start) · F 7 (B, C) · G 8 (C) · H 2 (F). Mavi çerçeveli kutu sıradaki iş. Önce ileri geçiş (ES, EF), sonra geri geçiş (LF, LS), en son float. Takılırsan “İpucu”ya bas.</div>
+    <div id="cpm2"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Sıralama</span>
+    <h3>CPM adımlarını sıraya koy</h3>
+    <div class="how">Oklarla yukarı ve aşağı taşı, sonra “Kontrol et”e bas.</div>
+    <div id="ord1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc3"></div></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="kicker">Durak 4 / 6 · ~15 dk</div>
+  <h2>Float ve kritik yol</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Float'u hesaplamak, total float ile free float farkı, kritik yolu bulmak. Sonra hocanın Exercise 3 ve 4'ü.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Hangi iş gecikirse taşınma kayar?</h4>
+      <p>🪟 <b>Perde almak</b> 2 gün sürüyor ve taşınmaya daha 10 gün var. Perde almayı 3 gün geciktirsen de olur: bu işin <b>boşluğu</b> var.</p>
+      <p>🎨 <b>Boya</b> ise geciktiği an taşınma günü de kayıyor. Boşluğu <b>sıfır</b>. Bu iş <b>kritik</b>.</p>
+      <p>🔗 Taşınma gününü, art arda gelen işlerin <b>en uzun zinciri</b> belirler. Kısa zincirlerin bekleyecek vakti vardır, uzun zincirin yoktur.</p>
+      <p>🧷 Bir ince fark: perde almayı 1 gün geciktirirsen <b>“perdeyi as”</b> işi de 1 gün kayar (hemen arkasındaki işi etkiledin). Ama taşınma günü kaymaz. Yani <b>arkadaki işe</b> göre boşluk 0, <b>projenin bitişine</b> göre boşluk var.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <table class="t">
+      <tr><th style="width:190px">Terim</th><th>Ne demek?</th></tr>
+      <tr><td><span class="en">Total float</span> (<span class="en">slack</span>)</td><td>Aktivitenin, <b>projenin bitiş tarihini</b> geciktirmeden ne kadar gecikebileceği.<br><b>Float = LS − ES = LF − EF</b></td></tr>
+      <tr><td><span class="en">Free float</span></td><td>Aktivitenin, <b>ardıllarının ES'ini</b> geciktirmeden ne kadar gecikebileceği. Hesap: ardılların en küçük ES'i − bu işin EF'i.</td></tr>
+      <tr><td><span class="en">Critical path</span></td><td>Network diagram'daki <b>en uzun</b> yol. Projenin <b>en kısa</b> bitiş süresini belirler. Üzerindeki işlerin float'u <b>0</b>'dır: biri gecikirse proje gecikir.</td></tr>
+    </table>
+    <p><b>Hocanın CPM'in 3 amacı:</b> 1) projenin bitiş tarihini hesaplamak · 2) her işin ne kadar kayabileceğini (float) bulmak · 3) kayamayan, yani en riskli işleri bulmak.</p>
+    <p><b>Hocanın derste sorduğu sorular:</b> Birden çok kritik yol olabilir mi? <b>Evet</b>, hiç de az görülmez. Bunu ister misin? <b>Hayır</b>, takvim riski artar. Kritik yolun float'u kaç? <b>0.</b></p>
+    <div class="tip">✅ <b>Kontrol yöntemi: yolları topla.</b> START'tan FINISH'e her yolu yaz, süreleri topla. En uzunu kritik yoldur. Exercise 2 için:
+      <table class="t paths" style="max-width:360px;margin-top:6px">
+        <tr><td>A → D</td><td>3 + 4 = 7</td></tr><tr><td>B → F → H</td><td>5 + 7 + 2 = 14</td></tr>
+        <tr class="cp"><td>C → F → H (kritik)</td><td>6 + 7 + 2 = 15</td></tr><tr><td>C → G</td><td>6 + 8 = 14</td></tr><tr><td>E</td><td>6</td></tr></table></div>
+    </div>
+    <div class="proj">📁 <b>Bizim projede</b> (örnek vermek istersen): Kritik yol (160 iş günü):
+      <div class="flow"><span>1.1.2</span><b>→</b><span>2.1.1</span><b>→</b><span>2.1.2</span><b>→</b><span>3.1.1</span><b>→</b><span>3.1.2</span><b>→</b><span>3.1.4</span><b>→</b><span class="hl">3.2.2 ∥ 3.3.2</span><b>→</b><span>3.4.1</span><b>→</b><span>3.4.2</span><b>→</b><span>5.1.1</span><b>→</b><span>5.1.2</span><b>→</b><span>5.2.1</span><b>→</b><span>5.2.2</span><b>→</b><span>5.3.1</span><b>→</b><span>5.3.2</span><b>→</b><span>7.2.1</span><b>→</b><span>8.1.2</span><b>→</b><span>8.1.3</span><b>→</b><span>8.2.2</span></div>
+      ▪ En uzun kritik iş <b>3.2.2</b>: 12 haftalık günlük kayıt (60 iş günü). <b>3.3.2</b> (komşu ilçe kaydı) aynı tarihlerde paralel yürüyor ve <b>o da kritik</b>. Yani iki kritik kol var; hocanın dediği gibi bu takvim riskini artırır.<br>
+      ▪ <b>1.2.2</b> haftalık toplantılar: total float <b>2 gün</b>, kritik değil.<br>
+      ▪ <b>3.1.3</b> EPDK izni: total float <b>5</b>, ama free float <b>0</b>. Kayarsa hemen arkasındaki 3.2.1 de kayar, proje ise 5 güne kadar kaymaz.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Kritik yolu ve proje süresini bul.” · “A'nın float'u kaç?” · “Total float ile free float farkı?” · “Birden fazla kritik yol olabilir mi?”</div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şekille gör</span>
+    <h3>Gecikme simülatörü (Exercise 2)</h3>
+    <div class="how">Bir aktivite seç ve kaydırıcıyla geciktir. Kesikli kutular orijinal plan, gri kuyruk o işin total float'u. Dene: <b>A</b>'yı 5 gün geciktir (D ne oluyor?), sonra 9 gün. Sonra <b>F</b>'yi 1 gün geciktir.</div>
+    <div class="seg" id="dlbtns"></div>
+    <input type="range" id="dlk" min="0" max="10" step="1" value="0">
+    <svg class="viz" id="dlsvg" viewBox="0 0 620 300"></svg>
+    <div class="vizt" id="dltxt"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Float ve kritik yol</h3><div id="mc4"></div></div>
+
+  <div class="card ex"><span class="tag">Hesap</span>
+    <h3>Hocanın Exercise 3'ü: önce sen hesapla</h3>
+    <div class="how">A 6 (Start) · B 2 (Start) · C 3 (Start) · D 10 (A) · E 3 (A) · F 2 (B) · G 4 (C) · H 5 (E) · J 8 (E, F) · K 4 (J) · L 6 (G) · M 2 (L) · N 0 (D, H, K, M). Kâğıtta çöz, cevapları yaz. Takılırsan aşağıdaki adım adım çözümü izle.</div>
+    <div id="calc2"></div>
+    <div id="mc5"></div>
+  </div>
+  <div class="card ex"><span class="tag">Adım adım izle</span>
+    <h3>Exercise 3'ün çözümü (hocanın çözümüyle aynı)</h3>
+    <div class="how">“İleri ▶” ile her adımda bir kutu dolar, altta neden öyle olduğu yazar. N'nin süresi 0: sadece D, H, K ve M'yi bir araya toplayan bir bitiş noktası.</div>
+    <div id="cpm3"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Hesap</span>
+    <h3>Hocanın Exercise 4'ü: lag'li bağlar</h3>
+    <div class="how">1 Feasibility 6 → 2, 3, 4 (FS) · 2 Analysis 4 → 3 (<b>SS2</b>) · 3 Design 8 → 8 (FS) · 4 Production 12 → 5 (<b>FF1</b>), 6 (FS) · 5 Test 3 → 7 (<b>FS2</b>) · 6 Enhancements 4 → 7 (FS) · 7 Acceptance 4 → 8 (FS) · 8 Usage 5. Dikkat: bu tabloda <b>successor</b> verilmiş. 1. dersteki formüller: SS: ES(B) ≥ ES(A) + lag · FF: EF(B) ≥ EF(A) + lag · FS+lag: ES(B) ≥ EF(A) + lag.</div>
+    <div id="calc3"></div>
+  </div>
+  <div class="card ex"><span class="tag">Adım adım izle</span>
+    <h3>Exercise 4'ün çözümü</h3>
+    <div class="how">Lag'li bir bağı olan kutularda açıklamayı dikkatle oku. Hocanın sonucu: 31 gün.</div>
+    <div id="cpm4"></div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="kicker">Durak 5 / 6 · ~7 dk</div>
+  <h2>Takvimi kısaltmak: crashing ve fast tracking</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Takvim yetişmiyorsa iki kısaltma yolu (crashing, fast tracking), farkları ve resource leveling.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Ev sahibi “2 gün erken çıkın” dedi</h4>
+      <p>Plan 8 gün sürüyor ama artık 6 günün var. Yapılacak işlerden hiçbirini silmeden takvimi kısaltman lazım. İki yol var:</p>
+      <p>💸 <b>Yol 1:</b> Boyaya 2 arkadaş daha çağır. Boya 4 günden 2 güne iner. Ama yemek ve yol parası çıkar: <b>maliyet artar</b>. Bir de 6 kişi küçük bir odada birbirine çarpar: kişi sayısını iki katına çıkarmak süreyi tam yarıya indirmez.</p>
+      <p>⚡ <b>Yol 2:</b> Boya tam bitmeden eşyaları taşımaya başla, iki iş <b>aynı anda</b> yürüsün. Para yok. Ama dolap yaş boyaya sürtünürse duvarı yeniden boyarsın: <b>risk artar</b>. Bu da her işte olmaz: koli toplanmadan taşıma başlayamaz.</p>
+      <p>🚚 Ayrıca tek kamyonetin var ve iki iş aynı gün kamyonet istiyor. Birini kaydırırsın. Bu yüzden taşınma uzayabilir.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><span class="en">Schedule compression</span>: <b>scope'u değiştirmeden</b> takvimi kısaltma. Sadece <b>kritik</b> aktivitelere uygulanır (kritik olmayan işi kısaltmak projeyi kısaltmaz).</p>
+    <table class="t">
+      <tr><th style="width:150px"></th><th><span class="en">Crashing</span></th><th><span class="en">Fast tracking</span></th></tr>
+      <tr><td><b>Ne yapılır?</b></td><td>Kritik aktiviteye <b>kaynak eklenir</b>, daha çabuk biter.</td><td>Normalde art arda yapılan iki kritik aktivite <b>paralel</b> yapılır.</td></tr>
+      <tr><td><b>Bedeli</b></td><td>Neredeyse her zaman <b>maliyet artar</b>.</td><td><b>Risk artar</b>, işler yeniden yapılabilir (<span class="en">rework</span>). Daha çok iletişim gerekir.</td></tr>
+      <tr><td><b>Dikkat</b></td><td>Kaynak artar ama süre doğrusal azalmaz: <span class="en">law of diminishing marginal utility</span> (azalan marjinal fayda).</td><td>Yalnızca üst üste bindirilebilen işlerde olur (1. dersteki <span class="en">discretionary</span> bağımlılıklar).</td></tr>
+    </table>
+    <p><span class="en">Resource leveling</span>: kaynak ihtiyacını kurumun sağlayabildiği kaynakla eşitlemek. Sonuç kaynağa göre sınırlanmış bir takvimdir (<span class="en">resource-limited schedule</span>). <b>Proje uzayabilir ve kritik yol değişebilir.</b></p>
+    <p><span class="en">Schedule network analysis</span> teknikleri (slayttaki liste): <span class="en">critical path method</span> · <span class="en">schedule compression</span> · <span class="en">what-if scenario analysis</span> · <span class="en">resource leveling</span> · <span class="en">critical chain method</span>.</p>
+    <div class="tip">⚠️ Hoca: <b>Gerçekçi olmayan takvim proje yöneticisinin hatasıdır.</b></div>
+    </div>
+    <div class="proj">📁 <b>Bizim projede</b> (örnek vermek istersen): 3.2.2'deki 12 haftalık kayıt <b>crash edilemez</b>. Daha çok kişi koymak 12 haftalık veriyi daha kısa sürede toplatmaz, çünkü süre takvimden gelir.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Paralel yapmak hangisi, kaynak eklemek hangisi?” · “Hangisi maliyeti, hangisi riski artırır?” · “Resource leveling projeyi uzatabilir mi?” (evet)</div>
+  </div>
+  <div class="card ex"><span class="tag">Şekille gör</span>
+    <h3>Normal, crashing, fast tracking: aynı hedef, farklı bedel</h3>
+    <div class="seg" id="crbtns"></div>
+    <svg class="viz" id="crsvg" viewBox="0 0 600 175"></svg>
+    <div class="meter"><span class="lb">Maliyet</span><span class="tr"><i id="crc" style="background:#e0a800"></i></span></div>
+    <div class="meter"><span class="lb">Risk</span><span class="tr"><i id="crr" style="background:#c0392b"></i></span></div>
+    <div class="vizt" id="crtxt"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şekille gör</span>
+    <h3>Crashing'de azalan fayda: boyaya kaç kişi?</h3>
+    <div class="how">Kişi sayısını artır. Süre ne kadar kısalıyor, toplam emek (maliyet) ne kadar artıyor?</div>
+    <input type="range" id="dmk" min="1" max="5" step="1" value="1">
+    <div class="meter"><span class="lb">Süre</span><span class="tr"><i id="dmd" style="background:#2f5bd3"></i></span><span id="dmdt" style="width:70px"></span></div>
+    <div class="meter"><span class="lb">Emek</span><span class="tr"><i id="dmc" style="background:#e0a800"></i></span><span id="dmct" style="width:70px"></span></div>
+    <div class="vizt" id="dmtxt"></div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Crashing mi, fast tracking mi, resource leveling mi?</h3>
+    <div class="how">Soru: “Kaynak mı ekleniyor, işler üst üste mi biniyor, yoksa kaynak yetmediği için iş mi kaydırılıyor?”</div>
+    <div id="bk2"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc6"></div></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="kicker">Durak 6 / 6 · ~5 dk</div>
+  <h2>Takvimin çıktıları ve takibi</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Takvimin üç gösterimi, schedule baseline ve Control Schedule'da ne yapıldığı.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Planı buzdolabına astın</h4>
+      <p>📊 Planı üç şekilde gösterebilirsin: kutu-ok çizimi, takvim üzerinde <b>çubuklar</b> (hangi iş hangi günler) ya da sadece önemli anlar: “anahtar teslim”, “taşınma günü”. Annene sonuncusunu gösterirsin, ayrıntı istemez.</p>
+      <p>✅ Ailenle konuşup <b>onaylanan</b> plan buzdolabına asıldı. Artık bu plan ölçü çubuğun.</p>
+      <p>🔍 Her akşam bakarsın: “Plana göre neredeyim? Geride miyim?” Geri kaldıysan bir önlem alırsın.</p>
+      <p>✍️ Ev sahibi tarihi değiştirirse buzdolabındaki planın üstünü kendi kafana göre karalamazsın. Değişikliği ailenle konuşup <b>onaylatırsın</b>, sonra planı güncellersin.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <table class="t">
+      <tr><th style="width:200px">Resmi adı</th><th>Ne demek?</th></tr>
+      <tr><td><span class="en">Project schedule</span> (Develop Schedule'ın çıktısı)</td><td>Her işin planlanan başlangıç ve bitişi. Üç yaygın gösterim: <b>1)</b> <span class="en">project network diagram</span> · <b>2)</b> <span class="en">Gantt (bar) chart</span>: takvim üzerinde çubuklar (4. duraktaki simülatör aslında bir Gantt chart) · <b>3)</b> <span class="en">milestone chart</span>: sadece kilometre taşları; <b>yönetime ve müşteriye raporlamak için iyi</b>.</td></tr>
+      <tr><td><span class="en">Schedule baseline</span></td><td>Takvimin <b>onaylanmış</b> son hâli. Proje yönetim planının (<span class="en">project management plan</span>) parçasıdır. <b>Sadece resmi olarak onaylanan değişikliklerle değişir.</b> Baseline'a uymak, proje başarısının ölçülerinden biridir.</td></tr>
+      <tr><td><span class="en">Control Schedule</span></td><td>“Control means measure”: <b>plana karşı ölçmek</b>, sonra düzeltici ve önleyici önlem almak, bunu proje boyunca tekrar tekrar yapmak. Girdi: <span class="en">work performance information</span> (işler nasıl ilerliyor).</td></tr>
+      <tr><td><span class="en">Performance reviews &amp; variance analysis</span></td><td>Sapmayı ölçmek için <b>SV</b> (<span class="en">schedule variance</span>), <b>SPI</b> (<span class="en">schedule performance index</span>) ve total float değişimi kullanılır. <b>SV &lt; 0 ya da SPI &lt; 1 → plandan geridesin.</b></td></tr>
+      <tr><td><span class="en">Change requests</span></td><td>Baseline'ı değiştirme istekleri <span class="en">Perform Integrated Change Control</span> sürecinden geçer.</td></tr>
+    </table>
+    </div>
+    <div class="proj">📁 <b>Bizim projede</b> (örnek vermek istersen): <b>Milestone List</b> (sheet 4b) bir milestone chart gibi: M1 proje başlangıcı (gün 0, 30 Eki 2026) · M3 kayıt yöntemi kesinleşti (gün 30) · M5 veri toplama bitti (gün 105) · M8 final sunumu (gün 160, 10 Haz 2027). <b>Control Schedule:</b> her salı 14:00 ilerleme toplantısında (1.2.2) ilerleme planla karşılaştırılıyor. <b>Değişiklik:</b> EPDK izin vermeyince kayıt yöntemi değişti; charter'daki değişiklik yönetimi adımlarıyla belgeler güncellendi, kritik yol ve tarihler aynı kaldı.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Schedule baseline nasıl değişir?” · “Yönetime raporlamak için hangi gösterim?” (milestone chart) · “Control Schedule'da hangi ölçüler kullanılır?” (SV, SPI)</div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc7"></div></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="kicker">Son</div>
+  <h2>Karışık test</h2>
+  <div class="card ex"><div id="mc8"></div></div>
+
+  <div class="card lesson summary">
+    <h3 style="margin-top:0">🏁 Bugün öğrendiklerimiz (tek ekranda)</h3>
+    <ul>
+      <li><b>Estimate Activity Resources</b>: insan, ekipman, malzeme. Resource calendar = kim ne zaman müsait. Teknikler: alternatives analysis, published estimating data, bottom-up. Çıktı: RBS.</li>
+      <li><b>Estimate Activity Durations</b>: performans × miktar (120 m³/gün → 1200 m³ = 10 gün), historical information, analogous (hızlı, ucuz, az doğru), <b>PERT = (P + 4M + O) / 6</b>, reserve analysis.</li>
+      <li><b>İleri geçiş</b>: ES = öncüllerin <b>en büyük</b> EF'i, EF = ES + süre. <b>Geri geçiş</b>: LF = ardılların <b>en küçük</b> LS'i, LS = LF − süre. Sayım 0'dan.</li>
+      <li><b>Float = LS − ES = LF − EF.</b> Total float: projeyi geciktirmeden; free float: ardılı geciktirmeden.</li>
+      <li><b>Kritik yol</b>: en uzun yol, float 0, projenin en kısa süresini belirler. Birden fazla olabilir, o zaman risk artar.</li>
+      <li><b>Crashing</b> = kaynak ekle (maliyet ↑, azalan fayda). <b>Fast tracking</b> = paralel yap (risk ↑, rework). <b>Resource leveling</b> projeyi uzatabilir, kritik yolu değiştirebilir.</li>
+      <li><b>Schedule baseline</b>: onaylı takvim, sadece onaylı değişiklikle değişir. <b>Control Schedule</b>: plana karşı ölç (SV, SPI), değişiklik istekleri Integrated Change Control'e.</li>
+    </ul>
+    <p>👏 2. ders bitti. Exercise 2, 3 ve 4'ü kâğıtta bir kez daha, bakmadan çözmeyi dene.</p>
+  </div>
+</section>
+<div class="pager"><a href="ders1.html"><small>← Önceki ders</small>1. Network diagram ve bağımlılıklar</a><a href="index.html"><small>↑</small>Ana sayfa</a><a class="next" href="ders3.html"><small>Sonraki ders →</small>3. Cost Management ve earned value</a></div>
+</main>
+
+<script src="assets/engine.js"></script>
+<script>
+/* ================= CPM kutu aracı (çöz / izle) ================= */
+function cpmBox(el,cfg){
+  const nw=cfg.nw||100,nh=68,tw=60,th=34;
+  const ids=cfg.nodes.map(n=>n.id),N={},D={};cfg.nodes.forEach(n=>{N[n.id]=n;D[n.id]=n.d});
+  const E=cfg.edges.map(e=>({a:e[0],b:e[1],t:e[2]||'FS',l:e[3]||0}));
+  const ins=i=>E.filter(e=>e.b===i),outs=i=>E.filter(e=>e.a===i);
+  const nm=i=>N[i].label?i+' '+N[i].label:i;
+  const ES={},EF={},LS={},LF={},FL={};
+  const fc=e=>e.t==='SS'?ES[e.a]+e.l:e.t==='FF'?EF[e.a]+e.l-D[e.b]:EF[e.a]+e.l;
+  ids.forEach(i=>{let v=0;ins(i).forEach(e=>{v=Math.max(v,fc(e))});ES[i]=v;EF[i]=v+D[i]});
+  const T=Math.max(...ids.map(i=>EF[i]));
+  const bc=e=>e.t==='SS'?LS[e.b]-e.l+D[e.a]:e.t==='FF'?LF[e.b]-e.l:LS[e.b]-e.l;
+  ids.slice().reverse().forEach(i=>{let v=T;outs(i).forEach(e=>{v=Math.min(v,bc(e))});LF[i]=v;LS[i]=v-D[i]});
+  ids.forEach(i=>FL[i]=LS[i]-ES[i]);
+  const crit=ids.filter(i=>FL[i]===0);
+  /* çizim */
+  el.innerHTML='<div class="cpmw"><div class="cpmc" style="width:'+cfg.W+'px;height:'+cfg.H+'px"><svg width="'+cfg.W+'" height="'+cfg.H+'" viewBox="0 0 '+cfg.W+' '+cfg.H+'"></svg></div></div><div class="cpmp"></div>';
+  const box=el.querySelector('.cpmc'),svg=el.querySelector('svg'),panel=el.querySelector('.cpmp');
+  const defs=S('defs',{});[['n','#55606f'],['c','#c0392b']].forEach(([k,c])=>{const m=S('marker',{id:cfg.id+'mk'+k,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto'});m.appendChild(S('path',{d:'M0,0 L10,5 L0,10 z',fill:c}));defs.appendChild(m)});svg.appendChild(defs);
+  const P={_S:cfg.S,_F:cfg.F};ids.forEach(i=>P[i]=N[i]);
+  const size=i=>(i==='_S'||i==='_F')?[tw,th]:[nw,nh];
+  function clip(c,p,i){const[w,h]=size(i),dx=p[0]-c.x,dy=p[1]-c.y;const s=Math.min(dx?(w/2+3)/Math.abs(dx):1e9,dy?(h/2+3)/Math.abs(dy):1e9);return[c.x+dx*s,c.y+dy*s]}
+  const allE=E.map(e=>({a:e.a,b:e.b,t:e.t,l:e.l}));
+  ids.forEach(i=>{if(!ins(i).length)allE.unshift({a:'_S',b:i,t:'FS',l:0});if(!outs(i).length)allE.push({a:i,b:'_F',t:'FS',l:0})});
+  const lines=allE.map(e=>{const via=(cfg.via&&cfg.via[e.a+'>'+e.b])||[];const A=P[e.a],B=P[e.b];
+    const p1=via.length?via[0]:[B.x,B.y],p2=via.length?via[via.length-1]:[A.x,A.y];
+    const st=clip(A,p1,e.a),en=clip(B,p2,e.b),pts=[st,...via,en];
+    const pl=S('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#55606f','stroke-width':2,'marker-end':'url(#'+cfg.id+'mkn)'});svg.appendChild(pl);
+    if(e.t!=='FS'||e.l){const m=[(st[0]+en[0])/2,(st[1]+en[1])/2];svg.appendChild(S('text',{x:m[0],y:m[1]-5,class:'elab','text-anchor':'middle'},e.t+(e.l?e.l:'')))}
+    return{e,pl}});
+  const R={};
+  function term(i,txt){const d=document.createElement('div');d.className='cn term';d.style.left=P[i].x+'px';d.style.top=P[i].y+'px';d.style.width=tw+'px';d.style.height=th+'px';d.innerHTML=txt;box.appendChild(d);return d}
+  term('_S','START<br>0');const tF=term('_F','FINISH');
+  ids.forEach(i=>{const d=document.createElement('div');d.className='cn';d.style.left=N[i].x+'px';d.style.top=N[i].y+'px';d.style.width=nw+'px';d.style.height=nh+'px';
+    d.innerHTML='<div class="r"><span class="es"></span><span class="ef"></span></div><div class="nm">'+nm(i)+' <small>· '+D[i]+'</small></div><div class="r lo"><span class="ls"></span><span class="fl"></span><span class="lf"></span></div>';
+    box.appendChild(d);R[i]={d,es:d.querySelector('.es'),ef:d.querySelector('.ef'),ls:d.querySelector('.ls'),lf:d.querySelector('.lf'),fl:d.querySelector('.fl')}});
+  let st;
+  function fresh(){st={f:new Set(),b:new Set(),fl:new Set(),T:false,crit:false,act:null}}
+  function render(){ids.forEach(i=>{const r=R[i];r.es.textContent=st.f.has(i)?ES[i]:'';r.ef.textContent=st.f.has(i)?EF[i]:'';
+      r.ls.textContent=st.b.has(i)?LS[i]:'';r.lf.textContent=st.b.has(i)?LF[i]:'';r.fl.textContent=st.fl.has(i)?FL[i]:'';
+      r.d.classList.toggle('act',st.act===i);r.d.classList.toggle('crit',st.crit&&FL[i]===0)});
+    tF.innerHTML=st.T?'FINISH<br>'+T:'FINISH';
+    const isC=i=>i==='_S'||i==='_F'||FL[i]===0;
+    lines.forEach(({e,pl})=>{const c=st.crit&&isC(e.a)&&isC(e.b);pl.setAttribute('stroke',c?'#c0392b':'#55606f');pl.setAttribute('stroke-width',c?3:2);pl.setAttribute('marker-end','url(#'+cfg.id+(c?'mkc':'mkn')+')')})}
+  /* açıklama metinleri */
+  function fTxt(i){const p=ins(i);if(!p.length)return '<b>'+nm(i)+'</b>: predecessor\'ı yok, START\'tan geliyor → ES = <b>0</b>. EF = 0 + '+D[i]+' = <b>'+EF[i]+'</b>.';
+    const parts=p.map(e=>{const c=fc(e);
+      if(e.t==='SS')return nm(e.a)+' ile SS'+e.l+': ES('+e.a+') + '+e.l+' = '+ES[e.a]+' + '+e.l+' = '+c;
+      if(e.t==='FF')return nm(e.a)+' ile FF'+e.l+': bu iş en erken '+EF[e.a]+' + '+e.l+' = '+(EF[e.a]+e.l)+'. günde bitebilir, o hâlde en erken '+(EF[e.a]+e.l)+' − '+D[i]+' = '+c+'. günde başlar';
+      if(e.l)return nm(e.a)+' ile FS'+e.l+': EF '+EF[e.a]+' + '+e.l+' = '+c;
+      return nm(e.a)+': EF '+c});
+    return '<b>'+nm(i)+'</b>: '+parts.join(' · ')+' → ES = '+(p.length>1?'en büyüğü = ':'')+'<b>'+ES[i]+'</b>. EF = '+ES[i]+' + '+D[i]+' = <b>'+EF[i]+'</b>.'}
+  function bTxt(i){const s=outs(i);if(!s.length)return '<b>'+nm(i)+'</b>: successor\'ı yok, FINISH\'e gidiyor → LF = proje süresi = <b>'+T+'</b>. LS = '+T+' − '+D[i]+' = <b>'+LS[i]+'</b>.';
+    const parts=s.map(e=>{const c=bc(e);
+      if(e.t==='SS')return nm(e.b)+' ile SS'+e.l+': bu iş en geç '+LS[e.b]+' − '+e.l+' = '+(LS[e.b]-e.l)+'. günde başlamalı, o hâlde LF = '+(LS[e.b]-e.l)+' + '+D[i]+' = '+c;
+      if(e.t==='FF')return nm(e.b)+' ile FF'+e.l+': LF '+LF[e.b]+' − '+e.l+' = '+c;
+      if(e.l)return nm(e.b)+' ile FS'+e.l+': LS '+LS[e.b]+' − '+e.l+' = '+c;
+      return nm(e.b)+': LS '+c});
+    return '<b>'+nm(i)+'</b>: '+parts.join(' · ')+' → LF = '+(s.length>1?'en küçüğü = ':'')+'<b>'+LF[i]+'</b>. LS = '+LF[i]+' − '+D[i]+' = <b>'+LS[i]+'</b>.'}
+  const critTxt='Float\'u 0 olanlar: <b>'+crit.join(', ')+'</b> → kritik yol: <b style="color:#c0392b">START → '+crit.join(' → ')+' → FINISH</b>, '+T+' gün.';
+  const flTxt='Float = LS − ES: '+ids.map(i=>i+': '+FL[i]).join(' · ')+'. '+critTxt;
+  if(cfg.mode==='watch'){
+    const steps=[];ids.forEach(i=>steps.push({k:'f',i,t:'<b>İleri geçiş</b> · '+fTxt(i)}));
+    steps.push({k:'T',t:'🏁 İleri geçiş bitti. En büyük EF = <b>'+T+'</b> → proje süresi '+T+' gün. Şimdi sağdan sola geri geçiş.'});
+    ids.slice().reverse().forEach(i=>steps.push({k:'b',i,t:'<b>Geri geçiş</b> · '+bTxt(i)}));
+    steps.push({k:'fl',t:flTxt});
+    panel.innerHTML='<div class="row" style="margin-top:0"><button class="btn pv">◀ Geri</button><button class="btn primary nx">İleri ▶</button><button class="btn rs">Baştan</button><span class="ph" style="margin:0 0 0 8px;color:var(--muted);font-size:14px"></span></div><div class="vizt"></div>';
+    let k=-1;const txt=panel.querySelector('.vizt'),ph=panel.querySelector('.ph');
+    function go(){fresh();for(let j=0;j<=k;j++){const s=steps[j];if(s.k==='f')st.f.add(s.i);if(s.k==='T')st.T=true;if(s.k==='b')st.b.add(s.i);if(s.k==='fl'){ids.forEach(i=>st.fl.add(i));st.crit=true}}
+      st.act=k>=0&&steps[k].i?steps[k].i:null;render();ph.textContent='Adım '+(k+1)+' / '+steps.length;
+      txt.innerHTML=k<0?'Başlamak için “İleri ▶”e bas.':steps[k].t}
+    panel.querySelector('.nx').onclick=()=>{if(k<steps.length-1){k++;go()}};
+    panel.querySelector('.pv').onclick=()=>{if(k>-1){k--;go()}};
+    panel.querySelector('.rs').onclick=()=>{k=-1;go()};
+    go();return}
+  /* çöz modu */
+  ['f','b','fl'].forEach(p=>reg(cfg.id+'_'+p));
+  panel.innerHTML='<div class="ph"></div><div class="row flds" style="margin-top:4px"></div><div class="row"><button class="btn primary chk">Kontrol et</button><button class="btn hn">İpucu</button><button class="btn sh">Cevabı göster</button><button class="btn rs">Baştan</button></div><div class="msg"></div>';
+  const ph=panel.querySelector('.ph'),flds=panel.querySelector('.flds'),msg=panel.querySelector('.msg');
+  let phase,k,inp,live=false;
+  const lists={f:ids,b:ids.slice().reverse(),fl:ids};
+  const fields={f:['ES','EF'],b:['LF','LS'],fl:['Float']};
+  function cur(){return lists[phase][k]}
+  function ask(){if(phase==='done'){st.act=null;render();ph.innerHTML='🎉 <b>Bitti!</b> Kritik yol kırmızıyla gösterildi.';flds.innerHTML='';panel.querySelectorAll('.chk,.hn,.sh').forEach(b=>b.disabled=true);return}
+    const i=cur();st.act=i;render();
+    const nm2={f:'<b>1) İleri geçiş</b> (forward pass)',b:'<b>2) Geri geçiş</b> (backward pass)',fl:'<b>3) Float</b>'}[phase];
+    let info='';if(phase==='f')info=ins(i).length?'predecessor: '+ins(i).map(e=>e.a).join(', '):'predecessor yok (START)';
+    if(phase==='b')info=outs(i).length?'successor: '+outs(i).map(e=>e.b).join(', '):'successor yok (FINISH)';
+    if(phase==='fl')info='ES '+ES[i]+', LS '+LS[i];
+    ph.innerHTML=nm2+' · adım '+(k+1)+' / '+ids.length+' → <b>'+nm(i)+'</b> (süre '+D[i]+') · '+info;
+    flds.innerHTML='';inp={};fields[phase].forEach(f=>{const l=document.createElement('label');l.innerHTML=f+' <input type="number">';const x=l.querySelector('input');x.onkeydown=e=>{if(e.key==='Enter')check()};inp[f]=x;flds.appendChild(l)});
+    if(live)inp[fields[phase][0]].focus({preventScroll:true})}
+  function val(f){const x=inp[f].value;return x===''?NaN:Number(x)}
+  function bad(f,t){inp[f].className='bad';msg.className='msg bad';msg.innerHTML='❌ '+t}
+  function check(){if(phase==='done')return;live=true;const i=cur();Object.values(inp).forEach(x=>x.className='');
+    if(phase==='f'){const es=val('ES'),ef=val('EF'),c=ins(i).map(fc);
+      if(es!==ES[i]){if(c.length>1&&es===Math.min(...c))return bad('ES','En küçüğünü aldın. İş, <b>bütün</b> predecessor\'ları bitmeden başlayamaz: en <b>büyük</b> EF alınır.');
+        if(!c.length)return bad('ES','START\'tan gelen işler 0. günde başlar.');
+        if(c.length>1&&es===c.reduce((a,b)=>a+b,0))return bad('ES','EF\'ler toplanmaz; en büyüğü alınır.');
+        return bad('ES','ES yanlış. Predecessor\'ların EF değerlerine bak (İpucu yardım eder).')}
+      if(ef!==EF[i])return bad('EF',ef===EF[i]-1?'Hocanın kuralında “−1” yok: EF = ES + süre.':'EF = ES + süre.');
+      st.f.add(i);msg.className='msg ok';msg.innerHTML='✅ '+fTxt(i);k++;
+      if(k===ids.length){st.T=true;win(cfg.id+'_f');msg.innerHTML+='<br>🏁 İleri geçiş bitti! En büyük EF = <b>'+T+'</b> → proje süresi '+T+' gün (FINISH kutusuna yazıldı). Şimdi sağdan sola geri geçiş.';phase='b';k=0}}
+    else if(phase==='b'){const lf=val('LF'),ls=val('LS'),c=outs(i).map(bc);
+      if(lf!==LF[i]){if(!c.length)return bad('LF','Successor\'ı yoksa (FINISH\'e gidiyorsa) LF = proje süresi = '+T+'.');
+        if(c.length>1&&lf===Math.max(...c))return bad('LF','En büyüğünü aldın. Geri geçişte en <b>küçük</b> LS alınır: iş, en erken başlaması gereken ardılına yetişmeli.');
+        return bad('LF','LF yanlış. Successor\'ların LS değerlerine bak (İpucu yardım eder).')}
+      if(ls!==LS[i])return bad('LS','LS = LF − süre.');
+      st.b.add(i);msg.className='msg ok';msg.innerHTML='✅ '+bTxt(i);k++;
+      if(k===ids.length){win(cfg.id+'_b');msg.innerHTML+='<br>🏁 Geri geçiş bitti! START\'a geri döndük. Şimdi her işin float\'u.';phase='fl';k=0}}
+    else{const f=val('Float');if(f!==FL[i])return bad('Float','Float = LS − ES (ya da LF − EF).');
+      st.fl.add(i);msg.className='msg ok';msg.innerHTML='✅ '+nm(i)+': '+LS[i]+' − '+ES[i]+' = <b>'+FL[i]+'</b>'+(FL[i]===0?' → kritik iş!':'');k++;
+      if(k===ids.length){st.crit=true;win(cfg.id+'_fl');msg.innerHTML+='<br>🏁 '+critTxt;phase='done'}}
+    ask()}
+  panel.querySelector('.chk').onclick=check;
+  panel.querySelector('.hn').onclick=()=>{if(phase==='done')return;const i=cur();msg.className='msg';
+    if(phase==='f')msg.innerHTML='💡 '+(ins(i).length?'Predecessor\'ların EF\'leri: '+ins(i).map(e=>e.a+' → '+fc(e)).join(', ')+'. Kural: ES = en büyük EF, EF = ES + süre.':'START\'tan geliyor: ES = 0. EF = ES + süre.');
+    else if(phase==='b')msg.innerHTML='💡 '+(outs(i).length?'Successor\'ların LS\'leri: '+outs(i).map(e=>e.b+' → '+bc(e)).join(', ')+'. Kural: LF = en küçük LS, LS = LF − süre.':'FINISH\'e gidiyor: LF = proje süresi = '+T+'. LS = LF − süre.');
+    else msg.innerHTML='💡 Float = LS − ES = '+LS[i]+' − '+ES[i]+'.'};
+  panel.querySelector('.sh').onclick=()=>{if(phase==='done')return;const i=cur();msg.className='msg';
+    msg.innerHTML='👀 Cevap: '+(phase==='f'?'ES = '+ES[i]+', EF = '+EF[i]+'. '+fTxt(i):phase==='b'?'LF = '+LF[i]+', LS = '+LS[i]+'. '+bTxt(i):'Float = '+FL[i]+'.')+' <i>Kutulara yazıp “Kontrol et”e bas.</i>'};
+  panel.querySelector('.rs').onclick=()=>{fresh();phase='f';k=0;msg.textContent='';panel.querySelectorAll('.chk,.hn,.sh').forEach(b=>b.disabled=false);ask()};
+  fresh();phase='f';k=0;ask()}
+
+/* Exercise 2: çöz */
+cpmBox($('cpm2'),{id:'cpm2',mode:'solve',W:850,H:470,S:{x:45,y:235},F:{x:800,y:235},
+  nodes:[{id:'A',d:3,x:200,y:60},{id:'B',d:5,x:200,y:170},{id:'C',d:6,x:200,y:290},{id:'D',d:4,x:410,y:60},{id:'E',d:6,x:200,y:410},{id:'F',d:7,x:410,y:200},{id:'G',d:8,x:410,y:320},{id:'H',d:2,x:610,y:200}],
+  edges:[['A','D'],['B','F'],['C','F'],['C','G'],['F','H']],
+  via:{'E>_F':[[690,410]],'D>_F':[[690,60]]}});
+
+/* Exercise 3: izle */
+cpmBox($('cpm3'),{id:'cpm3',mode:'watch',W:850,H:450,nw:96,S:{x:38,y:250},F:{x:805,y:240},
+  nodes:[{id:'A',d:6,x:150,y:130},{id:'B',d:2,x:150,y:260},{id:'C',d:3,x:150,y:385},{id:'D',d:10,x:280,y:45},{id:'E',d:3,x:280,y:150},{id:'F',d:2,x:280,y:260},{id:'G',d:4,x:280,y:385},
+    {id:'H',d:5,x:410,y:130},{id:'J',d:8,x:410,y:240},{id:'L',d:6,x:410,y:385},{id:'K',d:4,x:540,y:240},{id:'M',d:2,x:540,y:385},{id:'N',d:0,x:675,y:240}],
+  edges:[['A','D'],['A','E'],['B','F'],['C','G'],['E','H'],['E','J'],['F','J'],['G','L'],['J','K'],['L','M'],['D','N'],['H','N'],['K','N'],['M','N']],
+  via:{'D>N':[[675,45]],'H>N':[[630,130]]}});
+
+/* Exercise 4: izle (lag'li) */
+cpmBox($('cpm4'),{id:'cpm4',mode:'watch',W:850,H:440,nw:118,S:{x:38,y:200},F:{x:805,y:170},
+  nodes:[{id:'1',label:'Feasibility',d:6,x:150,y:200},{id:'2',label:'Analysis',d:4,x:300,y:50},{id:'4',label:'Production',d:12,x:300,y:310},{id:'3',label:'Design',d:8,x:450,y:130},
+    {id:'5',label:'Test',d:3,x:450,y:250},{id:'6',label:'Enhancements',d:4,x:450,y:385},{id:'7',label:'Acceptance',d:4,x:600,y:310},{id:'8',label:'Usage',d:5,x:680,y:170}],
+  edges:[['1','2'],['1','3'],['1','4'],['2','3','SS',2],['3','8'],['4','5','FF',1],['4','6'],['5','7','FS',2],['6','7'],['7','8']]});
+
+/* ================= Durak 1 ================= */
+buckets($('bk1'),{id:'bk1',buckets:['People / Labor <small>(insan)</small>','Machine / Equipment <small>(makine, ekipman)</small>','Materials <small>(malzeme)</small>'],items:[
+  {t:'Yazılımcı',b:'0',h:'İnsan kaynağı: people/labor.'},
+  {t:'Boyacı usta',b:'0',h:'İnsan kaynağı.'},
+  {t:'Proje ekibindeki analist',b:'0',h:'İnsan kaynağı.'},
+  {t:'Ekskavatör',b:'1',h:'Makine (hocanın süre örneğindeki makine).'},
+  {t:'Kiralık kamyonet',b:'1',h:'Ekipman.'},
+  {t:'Laboratuvar bilgisayarı',b:'1',h:'Ekipman: kullanılır ama tükenmez.'},
+  {t:'Çimento',b:'2',h:'Malzeme: işte kullanılıp tükenir.'},
+  {t:'Koli',b:'2',h:'Malzeme.'},
+  {t:'Boya',b:'2',h:'Malzeme.'}],
+  explain:'Bu üç dal, RBS ağacının en üst kategorileri. Altına tür ve beceri seviyesi eklenir.'});
+
+mcq($('mc1'),[
+ {q:'Ekipteki bir yazılımcı projeye yalnızca salı ve perşembe çalışabiliyor. Bu bilgi nerede tutulur?',o:['Resource calendar','Resource breakdown structure (RBS)','Activity list','Milestone list'],w:'Resource calendar kaynakların hangi zaman aralıklarında müsait olduğunu gösterir. Estimate Activity Resources\'ın girdisidir.',x:{1:'RBS kaynakları kategori ve türe göre listeler; ne zaman müsait olduklarını göstermez.'}},
+ {q:'“Bu işi el aletleriyle mi, otomatik makineyle mi yapalım? Kendimiz mi yapalım, dışarıdan mı alalım?” Seçenekleri karşılaştıran teknik:',o:['Alternatives analysis','Bottom-up estimating','Published estimating data','Decomposition'],w:'Slayttaki örnekler: farklı beceri seviyeleri, farklı makine türleri ve boyutları, el ile ya da otomatik araçlar, make-or-buy kararları.'},
+ {q:'Her aktivitenin kaynağını tek tek tahmin edip toplayarak iş paketinin toplamına ulaşmak:',o:['Bottom-up estimating','Analogous (top-down) estimating','Alternatives analysis','Resource leveling'],w:'Aşağıdan yukarı: küçük parçalar → toplam.',x:{1:'Analogous tam tersi: yukarıdan aşağı, geçmiş bir projeye benzeterek tek bir tahmin.'}},
+ {q:'“Bir boyacı günde ortalama 40 m² boyar” gibi sektörün yayımladığı oranları kullanmak:',o:['Published estimating data','Resource calendar','Reserve analysis','Fast tracking'],w:'Slayt: kurum rehberleri, sektör oranları ve tahminleri, üretim oranları (production rates).'},
+ {q:'RBS (Resource Breakdown Structure) neyi gösterir?',o:['Kaynakları kategori ve türe göre, yukarıdan aşağı ağaç şeklinde','Teslimatları ve iş paketlerini','Aktivitelerin sırasını ve bağımlılıklarını','Her aktivitenin başlangıç ve bitiş tarihini'],w:'WBS işi böler, RBS kaynakları böler.',x:{1:'Bu WBS.',2:'Bu network diagram.',3:'Bu takvim (schedule).'}}]);
+
+/* ================= Durak 2 ================= */
+(function(){const svg=$('ptsvg'),X=t=>30+t*18.3;
+  for(let t=0;t<=30;t++){svg.appendChild(S('line',{x1:X(t),y1:30,x2:X(t),y2:t%5?44:50,stroke:'#b8bfca'}));if(t%5===0)svg.appendChild(S('text',{x:X(t),y:66,'font-size':11,fill:'#8a93a1','text-anchor':'middle'},t))}
+  svg.appendChild(S('line',{x1:X(0),y1:37,x2:X(30),y2:37,stroke:'#b8bfca'}));
+  svg.appendChild(S('text',{x:X(30),y:84,'font-size':11,fill:'#8a93a1','text-anchor':'end'},'gün'));
+  const mk=(c,l)=>{const g=S('g',{});const ln=S('line',{y1:14,y2:44,stroke:c,'stroke-width':3});const tx=S('text',{y:11,'font-size':12,'font-weight':700,fill:c,'text-anchor':'middle'},l);g.append(ln,tx);svg.appendChild(g);return(v)=>{ln.setAttribute('x1',X(v));ln.setAttribute('x2',X(v));tx.setAttribute('x',X(v))}};
+  const mO=mk('#1f8a4c','O'),mM=mk('#2f5bd3','M'),mP=mk('#9a5b00','P'),mE=mk('#c0392b','E');
+  const fmt=v=>(Math.round(v*10)/10).toString().replace('.',',');
+  function up(e){let o=+$('ptO').value,m=+$('ptM').value,p=+$('ptP').value;
+    if(m<o){if(e&&e.target.id==='ptO')m=o;else o=m}if(p<m){if(e&&e.target.id==='ptP')m=p;else p=m}if(m<o)o=m;
+    $('ptO').value=o;$('ptM').value=m;$('ptP').value=p;const ex=(p+4*m+o)/6;
+    mO(o);mM(m);mP(p);mE(ex);
+    $('pttxt').innerHTML='Expected = (P + 4M + O) / 6 = ('+p+' + 4×'+m+' + '+o+') / 6 = '+(p+4*m+o)+' / 6 = <b style="color:#c0392b">'+fmt(ex)+' gün</b>. '+(ex>m?'E, M\'den biraz büyük: kötümser tahmin uzaksa ortalamayı sağa çeker.':ex<m?'E, M\'den biraz küçük: iyimser tahmin uzaksa ortalamayı sola çeker.':'E = M: O ve P, M\'ye eşit uzaklıkta.')}
+  ['ptO','ptM','ptP'].forEach(i=>$(i).oninput=up);up()})();
+
+calc($('calc1'),{id:'c1',items:[
+ {t:'1 ekskavatör günde 120 m³ toprak kazıyor. 1200 m³ toprak kaç günde kazılır? (hocanın örneği)',a:10,w:'1200 / 120 = 10 gün.',h:'Süre = iş miktarı / günlük performans.'},
+ {t:'Aynı işe 2 ekskavatör verilirse (her biri günde 120 m³), 1200 m³ kaç günde biter?',a:5,w:'Günde 240 m³ → 1200 / 240 = 5 gün. Kaynak sayısı süreyi değiştirir. (Gerçekte her zaman tam yarıya inmez; 5. durakta göreceksin.)',h:'Önce günlük toplam performansı bul: 2 × 120.'},
+ {t:'PERT: O = 2, M = 5, P = 14 gün. Expected duration kaç gün?',a:6,w:'(14 + 4×5 + 2) / 6 = 36 / 6 = 6.',h:'(P + 4M + O) / 6'},
+ {t:'PERT: O = 4, M = 7, P = 16 gün. Expected duration kaç gün?',a:8,w:'(16 + 4×7 + 4) / 6 = 48 / 6 = 8.',h:'M\'yi 4 ile çarpmayı unutma; toplam 6\'ya bölünür.'}]});
+
+mcq($('mc2'),[
+ {q:'Geçmişteki benzer bir projede aynı iş 2 hafta sürmüş, “bu da 2 hafta sürer” diyoruz. Bu tekniğin özelliği nedir?',o:['Analogous (top-down): daha hızlı ve ucuz ama daha az doğru','Bottom-up: yavaş ama çok doğru','Three-point: üç tahminin ağırlıklı ortalaması','Reserve analysis: belirsizlik için süre eklemek'],w:'Hoca: less time consuming, less costly but less accurate. Expert judgment ile birlikte kullanılır: iki iş gerçekten benzer mi?'},
+ {q:'“1 ekskavatör günde 120 m³ kazar” gibi performans bilgilerini kurumun kaydedip biriktirmesine ne denir?',o:['Historical information','Resource calendar','Schedule baseline','Free float'],w:'Hoca: bunu biriktirmek kurumun proje yönetimi olgunluğunu ve planlama kalitesini artırır.'},
+ {q:'Takvim riski ve belirsizlik için aktiviteye bir yüzde ya da birkaç gün eklemek:',o:['Reserve analysis (buffer, contingency reserve)','Crashing','Fast tracking','Lag'],w:'Slayttaki diğer adları: reserve time, buffers, time reserves, contingency reserve.',x:{3:'Lag iki iş arasındaki zorunlu bekleme süresidir (ör. beton kuruması); risk için eklenen yedek pay değildir.',1:'Crashing takvimi kısaltmak için kaynak eklemektir.'}},
+ {q:'Hangisi bir aktivitenin süresini etkileyen faktörlerden biri DEĞİLDİR?',o:['Aktivitenin WBS numarası','İşi kimin yapacağı','Kaç kaynak atanacağı','İşin miktarı'],w:'Slayttaki faktörler: kim yapacak, ne zaman müsait, kaç kaynak, işin miktarı.'}]);
+
+/* ================= Durak 3 ================= */
+order($('ord1'),{id:'ord1',items:['Her aktivitenin ES ve EF\'ini soldan sağa hesapla (forward pass)','En büyük EF\'i proje süresi olarak al','Her aktivitenin LF ve LS\'ini sağdan sola hesapla (backward pass)','Her aktivitenin float\'unu hesapla: LS − ES','Float\'u 0 olan aktiviteleri birleştir: kritik yol'],
+  explain:'Geri geçişe başlamak için proje süresini bilmen gerekir; o yüzden önce ileri geçiş.',hint:'İpucu: geri geçiş, son işin LF\'i = proje süresi ile başlar. Proje süresi nereden geliyor?'});
+
+mcq($('mc3'),[
+ {q:'X işinin iki predecessor\'ı var: P (EF = 7) ve R (EF = 12). X\'in ES\'i kaç?',o:['12','7','19','9,5'],w:'İleri geçişte en BÜYÜK EF alınır: X, iki öncülü de bitmeden başlayamaz.',x:{1:'En küçüğü değil: R 12. günde bitmeden X başlayamaz.',2:'EF\'ler toplanmaz; en büyüğü alınır.',3:'Ortalama alınmaz.'}},
+ {q:'Y işinin iki successor\'ı var: U (LS = 9) ve V (LS = 14). Y\'nin LF\'i kaç?',o:['9','14','23','11,5'],w:'Geri geçişte en KÜÇÜK LS alınır: Y, en erken başlaması gereken ardılına (U) yetişmeli.',x:{1:'14 alırsan Y 14. güne kadar sürebilir; o zaman U 9. günde başlayamaz ve proje gecikir.'}},
+ {q:'Hocanın kutu notasyonunda ES ve EF nereye yazılır?',o:['Üst satıra: ES solda, EF sağda (LS ve LF alt satırda)','Alt satıra','Ortaya, aktivite adının yanına','Okların üstüne'],w:'Üstte erken değerler (ES, EF), altta geç değerler (LS, LF), float alt satırın ortasında.'}]);
+
+/* ================= Durak 4: gecikme simülatörü ================= */
+(function(){const svg=$('dlsvg'),ids=['A','B','C','D','E','F','G','H'],d={A:3,B:5,C:6,D:4,E:6,F:7,G:8,H:2},p={A:[],B:[],C:[],D:['A'],E:[],F:['B','C'],G:['C'],H:['F']};
+  const TF={A:8,B:1,C:0,D:8,E:9,F:0,G:1,H:0},FF={A:0,B:1,C:0,D:8,E:9,F:0,G:1,H:0};
+  const suf={A:'\'yı',B:'\'yi',C:'\'yi',D:'\'yi',E:'\'yi',F:'\'yi',G:'\'yi',H:'\'yi'};
+  const X=t=>40+t*21,Y=i=>20+i*30;
+  function sch(s,k){const ES={},EF={};ids.forEach(i=>{let v=Math.max(0,...p[i].map(q=>EF[q]));if(i===s)v+=k;ES[i]=v;EF[i]=v+d[i]});return{ES,EF,T:Math.max(...ids.map(i=>EF[i]))}}
+  const base=sch(null,0);
+  for(let t=0;t<=27;t++){svg.appendChild(S('line',{x1:X(t),y1:10,x2:X(t),y2:262,stroke:'#eceff3'}));if(t%3===0)svg.appendChild(S('text',{x:X(t),y:280,'font-size':11,fill:'#8a93a1','text-anchor':'middle'},t))}
+  svg.appendChild(S('text',{x:X(27),y:296,'font-size':11,fill:'#8a93a1','text-anchor':'end'},'gün'));
+  const bars={};
+  ids.forEach((i,r)=>{svg.appendChild(S('text',{x:18,y:Y(r)+17,'font-weight':700,'text-anchor':'middle'},i));
+    if(TF[i])svg.appendChild(S('rect',{x:X(base.EF[i]),y:Y(r)+8,width:X(TF[i])-X(0),height:10,rx:3,fill:'#dfe3ea'}));
+    svg.appendChild(S('rect',{x:X(base.ES[i]),y:Y(r)+3,width:X(d[i])-X(0),height:20,rx:4,fill:'none',stroke:'#9aa3b0','stroke-dasharray':'4 3'}));
+    bars[i]=S('rect',{class:'b',y:Y(r)+3,height:20,rx:4,width:X(d[i])-X(0)});svg.appendChild(bars[i])});
+  svg.appendChild(S('line',{x1:X(15),x2:X(15),y1:10,y2:262,stroke:'#55606f','stroke-dasharray':'5 4','stroke-width':1.5}));
+  svg.appendChild(S('text',{x:X(15)-4,y:20,'font-size':11,fill:'#55606f','text-anchor':'end'},'plan: 15'));
+  const endL=S('line',{y1:10,y2:262,stroke:'#c0392b','stroke-width':2.5}),endT=S('text',{y:20,'font-size':12,'font-weight':700,fill:'#c0392b'});svg.append(endL,endT);
+  let sel='A';const bt=$('dlbtns');
+  function up(){const k=+$('dlk').value,r=sch(sel,k);
+    ids.forEach(i=>{bars[i].setAttribute('x',X(r.ES[i]));bars[i].setAttribute('fill',i===sel?'#f0b45a':TF[i]===0?'#e57368':'#7c9be6')});
+    endL.setAttribute('x1',X(r.T));endL.setAttribute('x2',X(r.T));endT.setAttribute('x',X(r.T)+4);endT.textContent='bitiş: '+r.T;
+    const mv=ids.filter(i=>i!==sel&&r.ES[i]!==base.ES[i]).map(i=>i+' (+'+(r.ES[i]-base.ES[i])+')');
+    let t='<b>'+sel+'</b> · total float <b>'+TF[sel]+'</b> · free float <b>'+FF[sel]+'</b>'+(TF[sel]===0?' · <b style="color:#c0392b">kritik iş</b>':'')+'. ';
+    if(!k)t+='Kaydırıcıyı sağa çek ve ne olduğunu izle.';
+    else{t+=sel+suf[sel]+' '+k+' gün geciktirdin. '+(mv.length?'Kayan ardıl işler: <b>'+mv.join(', ')+'</b>. ':'Hiçbir ardıl iş kaymadı (gecikme free float\'un içinde). ');
+      t+=r.T>15?'<b style="color:#c0392b">Proje bitişi 15 → '+r.T+'</b>: gecikme total float\'u ('+TF[sel]+') aştı, aşan kısım kadar proje kaydı.':'<b style="color:#1f8a4c">Proje bitişi değişmedi (15)</b>: gecikme total float\'un ('+TF[sel]+') içinde.'}
+    $('dltxt').innerHTML=t;bt.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.textContent===sel))}
+  ids.forEach(i=>{const b=document.createElement('button');b.textContent=i;b.onclick=()=>{sel=i;$('dlk').value=0;up()};bt.appendChild(b)});
+  $('dlk').oninput=up;up()})();
+
+mcq($('mc4'),[
+ {q:'Total float (slack) nedir?',o:['Aktivitenin, projenin bitiş tarihini geciktirmeden ne kadar gecikebileceği','Aktivitenin, ardıllarının ES\'ini geciktirmeden ne kadar gecikebileceği','Aktivitenin süresi','Kritik yolun toplam süresi'],w:'Float = LS − ES = LF − EF.',x:{1:'Bu free float\'un tanımı.'}},
+ {q:'Exercise 2\'de A\'nın total float\'u 8. Ama A 1 gün gecikince D de 1 gün kayıyor. A\'nın free float\'u kaç?',o:['0','8','1','11'],w:'D, A biter bitmez (3. gün) başlıyor; A ardılını kaydırmadan hiç gecikemez → free float 0. Proje yine kaymaz, çünkü total float 8.',x:{1:'8 total float: projenin bitişine göre. Soru ardıla (D) göre olanı soruyor.'}},
+ {q:'Kritik yol (critical path) için hangisi YANLIŞTIR?',o:['Network diagram\'daki en kısa yoldur','Üzerindeki aktivitelerin float\'u 0\'dır','Projenin en kısa bitiş süresini belirler','Bir projede birden fazla kritik yol olabilir'],w:'Kritik yol en UZUN yoldur. Tam da bu yüzden projenin en KISA sürede ne zaman bitebileceğini belirler.'}]);
+
+calc($('calc2'),{id:'c2',items:[
+ {t:'Exercise 3: J\'nin ES\'i kaç? (J\'nin predecessor\'ları E ve F)',a:9,w:'E: 6 → 9 (A bitince başlar), F: 2 → 4. En büyük EF 9 → ES(J) = 9.',h:'Önce E\'nin ve F\'nin EF\'ini bul. E, A\'dan sonra; F, B\'den sonra. Sonra en büyüğü al.'},
+ {t:'Exercise 3: Proje süresi kaç gün?',a:21,w:'A–E–J–K yolu: 6 + 3 + 8 + 4 = 21. N\'nin süresi 0.',h:'N\'ye gelen dört yolun en uzununu bul: A–D, A–E–H, A–E–J–K (ya da B–F–J–K), C–G–L–M.'},
+ {t:'Exercise 3: H\'nin total float\'u kaç?',a:7,w:'ES(H) = 9, EF = 14. LF = 21 (N\'nin LS\'i), LS = 16. Float = 16 − 9 = 7.',h:'H\'nin tek ardılı N (LS = 21). LF = 21, LS = LF − 5. Float = LS − ES.'}]});
+mcq($('mc5'),[
+ {q:'Exercise 3\'ün kritik yolu hangisi?',o:['A – E – J – K – N','A – D – N','C – G – L – M – N','B – F – J – K – N'],w:'Yolları topla: A–D–N 16 · A–E–H–N 14 · <b>A–E–J–K–N 21</b> · B–F–J–K–N 16 · C–G–L–M–N 15. En uzunu 21.'}]);
+
+calc($('calc3'),{id:'c3',items:[
+ {t:'Exercise 4: 3 Design\'ın ES\'i kaç? (1 Feasibility 0–6 ile FS; 2 Analysis 6–10 ile SS2)',a:8,w:'FS\'den: EF(1) = 6. SS2\'den: ES(2) + 2 = 6 + 2 = 8. En büyüğü 8.',h:'İki koşul var: FS → 6, SS2 → ES(2) + 2. Büyük olanı al.'},
+ {t:'Exercise 4: 5 Test\'in ES\'i kaç? (4 Production 6–18, Test ona FF1 ile bağlı, Test 3 gün)',a:16,w:'FF1: Test en erken 18 + 1 = 19\'da biter. 3 gün sürdüğü için ES = 19 − 3 = 16.',h:'FF bitişleri bağlar: önce EF(Test) = EF(4) + 1, sonra ES = EF − süre.'},
+ {t:'Exercise 4: Proje süresi kaç gün?',a:31,w:'1 → 4 → 6 → 7 → 8: 6 + 12 + 4 + 4 + 5 = 31. (Test yolu: 19 + 2 = 21 < 22, Enhancements yolu daha uzun.)',h:'7 Acceptance\'ın ES\'i: max(EF(5) + 2, EF(6)). Sonra 8 Usage\'ın ES\'i: max(EF(3), EF(7)).'}]});
+
+/* ================= Durak 5 ================= */
+(function(){const svg=$('crsvg'),X=t=>110+t*52,rows=['Boya','Eşyaları taşı','Yerleştir'],Y=r=>20+r*42;
+  for(let t=0;t<=9;t++){svg.appendChild(S('line',{x1:X(t),y1:10,x2:X(t),y2:140,stroke:'#eceff3'}));svg.appendChild(S('text',{x:X(t),y:156,'font-size':11,fill:'#8a93a1','text-anchor':'middle'},t))}
+  rows.forEach((n,r)=>svg.appendChild(S('text',{x:8,y:Y(r)+20,'font-size':13,'font-weight':600},n)));
+  const ov=S('rect',{y:Y(0),height:Y(1)+28-Y(0),fill:'rgba(192,57,43,.12)',width:0});svg.appendChild(ov);
+  const bs=rows.map((n,r)=>{const b=S('rect',{class:'b',y:Y(r),height:28,rx:5,fill:r===0?'#e57368':'#7c9be6'});svg.appendChild(b);return b});
+  const lb=S('text',{y:Y(0)+19,'font-size':12,'font-weight':700,fill:'#fff'});svg.appendChild(lb);
+  svg.appendChild(S('line',{x1:X(6),x2:X(6),y1:8,y2:142,stroke:'#1f8a4c','stroke-width':2.5,'stroke-dasharray':'6 3'}));
+  svg.appendChild(S('text',{x:X(6)+4,y:170,'font-size':11,fill:'#1f8a4c','font-weight':700},'taşınma günü (6)'));
+  const M={'Normal plan':{b:[[0,4],[4,6],[6,8]],c:35,r:25,l:'Boya: 1 kişi',t:'Normal plan <b>8 gün</b> sürüyor, ama taşınma günü 6. gün. Üç iş de kritik (art arda). İşlerden hiçbirini silmeden 2 gün kısaltmamız lazım. Diğer iki düğmeye bas.'},
+    'Crashing':{b:[[0,2],[2,4],[4,6]],c:80,r:25,l:'Boya: 3 kişi',t:'<b>Crashing:</b> kritik işe (boya) <b>kaynak ekledik</b>: 2 arkadaş daha. Boya 4 günden 2 güne indi, proje 6 günde bitiyor. Sıra değişmedi, risk aynı. Ama <b>maliyet arttı</b> (yemek, yol, ücret). Not: 3 kat kişiyle süre 3 kat kısalmadı, sadece yarıya indi.'},
+    'Fast tracking':{b:[[0,4],[2,4],[4,6]],c:35,r:80,l:'Boya: 1 kişi',t:'<b>Fast tracking:</b> art arda olan iki kritik işi <b>paralel</b> yaptık: boya bitmeden taşımaya başladık (kırmızı alan = üst üste binen günler). Ek para yok. Ama <b>risk arttı</b>: eşya yaş boyaya sürtünürse duvar yeniden boyanır (rework). Ayrıca bu, sadece üst üste bindirilebilen işlerde olur.'}};
+  const bt=$('crbtns');
+  function show(k){const m=M[k];m.b.forEach((s,r)=>{bs[r].setAttribute('x',X(s[0]));bs[r].setAttribute('width',X(s[1])-X(s[0]))});
+    lb.setAttribute('x',X(m.b[0][0])+8);lb.textContent=m.l;
+    if(k==='Fast tracking'){ov.setAttribute('x',X(2));ov.setAttribute('width',X(4)-X(2))}else ov.setAttribute('width',0);
+    $('crc').style.width=m.c+'%';$('crr').style.width=m.r+'%';$('crtxt').innerHTML=m.t;
+    bt.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.textContent===k))}
+  Object.keys(M).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>show(k);bt.appendChild(b)});show('Normal plan')})();
+
+(function(){const days=[8,5,4,3.5,3.5],fmt=v=>String(v).replace('.',',');
+  function up(){const n=+$('dmk').value,dd=days[n-1],pd=n*dd;
+    $('dmd').style.width=(dd/8*100)+'%';$('dmc').style.width=(pd/17.5*100)+'%';$('dmdt').textContent=fmt(dd)+' gün';$('dmct').textContent=fmt(pd)+' kişi-gün';
+    $('dmtxt').innerHTML='<b>'+n+' kişi</b>: boya '+fmt(dd)+' günde biter, toplam emek '+fmt(pd)+' kişi-gün. '+(n===1?'Başlangıç noktası.':n===2?'Kişi 2 katına çıktı ama süre yarıya (4 güne) inmedi: birbirinizi beklemeye başladınız.':n<5?'Her yeni kişi bir öncekinden daha az kazandırıyor: <b>azalan marjinal fayda</b>.':'5. kişi hiç gün kazandırmadı ama maliyeti artırdı. Crashing\'in sınırı burası.')}
+  $('dmk').oninput=up;up()})();
+
+buckets($('bk2'),{id:'bk2',buckets:['Crashing <small>(kaynak ekle)</small>','Fast tracking <small>(paralel yap)</small>','Resource leveling <small>(kaynağa göre kaydır)</small>'],items:[
+  {t:'Kritik işe 2 yazılımcı daha eklemek',b:'0',h:'Kaynak ekleniyor: crashing.'},
+  {t:'Fazla mesai ödeyip kritik işi 3 gün kısaltmak',b:'0',h:'Para karşılığı ek kaynak (mesai): crashing.'},
+  {t:'Neredeyse her zaman maliyeti artırır',b:'0',h:'Slayt: crashing almost always increases cost.'},
+  {t:'Kaynak 2 katına çıkar ama süre yarıya inmez',b:'0',h:'Azalan marjinal fayda: crashing.'},
+  {t:'Tasarım bitmeden kodlamaya başlamak',b:'1',h:'Art arda olan iki iş paralel yapılıyor: fast tracking.'},
+  {t:'Yeniden yapma (rework) riskini artırır',b:'1',h:'Fast tracking\'in bedeli risktir.'},
+  {t:'Yalnızca üst üste bindirilebilen işlerde olur',b:'1',h:'Slayt: it will only work for activities that can be overlapped.'},
+  {t:'Tek test uzmanı var; aynı haftaya düşen iki testten biri sonraya kaydırılır',b:'2',h:'Kaynak sınırlı olduğu için iş kaydırılıyor: resource leveling.'},
+  {t:'Projeyi uzatabilir ve kritik yolu değiştirebilir',b:'2',h:'Slayt: resource leveling may lengthen the project and change the critical path.'}],
+  explain:'Crashing = para ↑, fast tracking = risk ↑. Resource leveling ise kısaltmak için değil, kaynak yetmediği için yapılır.'});
+
+mcq($('mc6'),[
+ {q:'Proje 2 hafta gecikti. Sponsor: “Ek bütçe veririm ama risk almak istemiyorum.” Hangisini seçersin?',o:['Crashing','Fast tracking','Resource leveling','İşler arasına lag eklemek'],w:'Crashing maliyeti artırır ama işlerin sırasını bozmaz. Fast tracking ise riski artırır.',x:{1:'Fast tracking parasızdır ama riski (rework) artırır; sponsor risk istemiyor.',2:'Resource leveling takvimi kısaltmaz, uzatabilir.'}},
+ {q:'Kritik yolda OLMAYAN bir aktiviteye kaynak ekleyip kısaltmak projeyi kısaltır mı?',o:['Hayır; proje süresini kritik yol belirler','Evet, her zaman','Evet, ama fast tracking ile birlikte yapılırsa','Hayır, çünkü crashing maliyeti düşürür'],w:'Kritik olmayan işin zaten float\'u var; onu kısaltmak sadece float\'unu büyütür. Crashing kritik işlere uygulanır.'},
+ {q:'Resource leveling için hangisi doğrudur?',o:['Kaynak ihtiyacını kurumun sağlayabildiğiyle eşitler; proje uzayabilir ve kritik yol değişebilir','Projeyi her zaman kısaltır','Scope\'u küçültür','Kaynak ekleyerek kritik işleri kısaltır'],w:'Sonuç “resource-limited schedule”dır.',x:{3:'Bu crashing.'}}]);
+
+/* ================= Durak 6 ================= */
+mcq($('mc7'),[
+ {q:'Schedule baseline için hangisi doğrudur?',o:['Onaylanmış takvimdir; yalnızca resmi olarak onaylanan değişikliklerle değişir','Proje yöneticisi istediği zaman güncelleyebilir','Network diagram ile aynı şeydir','Proje bitince hazırlanır'],w:'Baseline proje yönetim planının parçasıdır; ileride ilerlemeyi ona göre ölçersin.'},
+ {q:'Yönetime ve müşteriye raporlamak için hocanın önerdiği takvim gösterimi hangisi?',o:['Milestone chart','Network diagram','RBS','Activity list'],w:'Milestone chart sadece önemli anları gösterir; ayrıntıya boğmadan durum anlatır.'},
+ {q:'Control Schedule sürecinin temel fikri nedir?',o:['Plana karşı ölçmek: gerçekleşeni baseline ile karşılaştırıp gerekirse önlem almak','Yeni aktiviteler tanımlamak','Kritik yolu ilk kez hesaplamak','Kaynakları kategorilere ayırmak'],w:'Hoca: “Control means measure, which means measure against the plan.”'},
+ {q:'Schedule baseline\'ı değiştirmek isteyen bir change request hangi süreçten geçer?',o:['Perform Integrated Change Control','Sequence Activities','Estimate Activity Durations','Define Activities'],w:'Değişiklik istekleri tek bir merkezde, Integrated Change Control\'de değerlendirilir.'}]);
+
+/* ================= Karışık test ================= */
+mcq($('mc8'),[
+ {q:'Three-point estimate: O = 3, M = 6, P = 15 gün. Expected duration?',o:['7 gün','8 gün','6 gün','24 gün'],w:'(15 + 4×6 + 3) / 6 = 42 / 6 = 7.',x:{1:'Düz ortalama (3 + 6 + 15) / 3 = 8. Ama PERT\'te M\'nin ağırlığı 4\'tür.',2:'6 = M. Formül M\'ye 4 kat ağırlık verir ama O ve P de hesaba girer.'}},
+ {q:'Float nasıl hesaplanır?',o:['LS − ES (ya da LF − EF)','EF − ES','LF − ES','ES − LS'],w:'İkisi her zaman aynı sonucu verir.',x:{1:'EF − ES aktivitenin süresidir.'}},
+ {q:'Projenin bitiş tarihi değişirse network diagram (kutular ve oklar) değişir mi?',o:['Hayır; diyagram işleri ve bağımlılıkları gösterir, tarihleri değil','Evet, bütün oklar değişir','Evet, kritik yoldaki kutular silinir','Sadece FS okları değişir'],w:'Hocanın derste sorduğu soru. Tarih değişince ES/EF/LS/LF ve float değişebilir, ama işler ve aralarındaki bağımlılıklar aynı kalır.'},
+ {q:'Fast tracking hangi bağımlılık türündeki işlere uygulanabilir?',o:['Discretionary (soft logic)','Mandatory (hard logic)','Hepsine','Hiçbirine'],w:'Sadece tercihe bağlı sıralar üst üste bindirilebilir. Mandatory sıra bozulamaz.'},
+ {q:'SPI = 0,8 ne anlama gelir?',o:['Takvimin gerisindesin','Takvimin ilerisindesin','Bütçenin altındasın','Tam olarak plandasın'],w:'SPI < 1 → planlanandan daha az iş yapılmış.'},
+ {q:'Hangisi schedule network analysis tekniklerinden biri DEĞİLDİR?',o:['Decomposition','Critical path method','What-if scenario analysis','Resource leveling'],w:'Decomposition, Define Activities\'in tekniğidir (iş paketlerini aktivitelere bölmek). Listede: CPM, schedule compression, what-if scenario analysis, resource leveling, critical chain method.'},
+ {q:'Team 9 projesinde 3.2.2 (12 haftalık kayıt) ve 3.3.2 (komşu ilçe kaydı) aynı tarihlerde yürüyor ve ikisinin de float\'u 0. Bu ne demek?',o:['Paralel iki kritik kol var; ikisinden biri gecikirse proje gecikir, takvim riski artar','İkisi de kritik değil','Biri crashing ile kaldırılabilir','Float 0 olduğu için ikisi de kesin zamanında biter'],w:'Birden fazla kritik yol = daha yüksek takvim riski (hocanın slaytı).'},
+ {q:'Team 9\'da 1.2.2 (haftalık toplantılar) total float\'u 2 gün. 1 gün gecikirse proje bitişi ne olur?',o:['Değişmez; gecikme float\'tan küçük','1 gün kayar','2 gün kayar','Kritik yol hemen değişir'],w:'Gecikme total float\'u aşmadıkça proje bitişi kaymaz.'}]);
+</script>
+</body>
+</html>

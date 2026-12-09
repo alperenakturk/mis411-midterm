@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIS411 · 4. Ders: Risk Management ve EMV</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+/* olasılık-etki matrisi */
+.pimwrap{overflow-x:auto}
+table.pim{border-collapse:separate;border-spacing:4px;margin:6px 0}
+table.pim th{font-size:12px;color:var(--muted);font-weight:600;padding:2px 4px;text-align:center}
+table.pim td.cell{width:84px;height:54px;background:#eef0f4;border-radius:7px;cursor:pointer;text-align:center;vertical-align:middle;font-size:12px;color:#5d6675;transition:background .45s,color .45s;border:2px solid transparent}
+table.pim td.cell:hover{border-color:var(--accent)}
+table.pim td.cell.on.L{background:#8fd99b;color:#1d2330}
+table.pim td.cell.on.M{background:#ffe27a;color:#1d2330}
+table.pim td.cell.on.H{background:#ff8a80;color:#1d2330}
+table.pim td.cell.pick{border-color:var(--accent)}
+.tok{display:inline-block;background:#1d2330;color:#fff;border-radius:10px;padding:0 7px;font-size:12px;font-weight:700;margin:1px}
+.tok.ok{background:var(--ok)} .tok.bad{background:var(--bad)}
+.rchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.rchip{border:1px solid #c9cfd8;background:#fff;border-radius:18px;padding:6px 12px;font-size:14px;text-align:left}
+.rchip.sel{outline:3px solid var(--accent)}
+.rchip.ok{background:var(--ok-soft);border-color:var(--ok)} .rchip.bad{background:var(--bad-soft);border-color:var(--bad)}
+.rchip b{margin-right:4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:9px}
+.badge.L{background:#8fd99b}.badge.M{background:#ffe27a}.badge.H{background:#ff8a80}
+/* EMV tablosu ve risk register */
+table.emv input{width:92px;font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px}
+table.rr input{width:76px;font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px}
+table.emv td,table.rr td{font-size:14px;vertical-align:middle}
+table.emv tr.grp td{background:#f3f5f8;font-weight:700;font-size:13px}
+table.emv td.num,table.rr td.num{text-align:right;white-space:nowrap}
+table.rr select{font-size:13px}
+table.rr td,table.rr th{padding:6px 4px}
+table.rr .btn{padding:5px 9px}
+.rrwrap{overflow-x:auto}
+.rr th small{display:block;font-weight:400}
+.cmp td:first-child{font-weight:700;width:130px}
+</style>
+</head>
+<body data-page="ders4">
+<header class="top"><div class="in">
+  <h1><a class="home" href="index.html">← Ana sayfa</a>4. Ders: Risk Management ve EMV</h1>
+  <nav><a href="#s0">Başla</a><a href="#s1">1 Risk nedir</a><a href="#s2">2 Bulmak</a><a href="#s3">3 Matris</a><a href="#s4">4 EMV</a><a href="#s5">5 Yanıtlar</a><a href="#s6">6 Register</a><a href="#s7">Test</a></nav>
+  <div class="prog"><div class="bar"><i id="pb"></i></div><span id="pn">0 / 0</span></div>
+</div></header>
+
+<main>
+
+<section id="s0">
+  <div class="card lesson intro">
+    <div class="kicker">Hoş geldin 👋</div>
+    <h2>Bugünkü ders: Ters gidebilecek şeyleri önceden yönetmek (Risk Management)</h2>
+    <p><b>Hangi slayt?</b> Hocanın <b>“06 – Risk Management”</b> slaytının tamamı.</p>
+    <p><b>Ne kadar sürer?</b> Yaklaşık <b>40 dakika</b>: 15 dakika okuma, 25 dakika alıştırma.</p>
+    <p><b>Bu konu sınav için neden önemli? Üç sebep:</b></p>
+    <div class="step"><b class="n">1</b><div><b>Hoca tablolu hesap gösterdi.</b> Slayttaki olasılık-etki matrisi ve EMV tablosu (toplam 98.750 $) hesap sorusuna çok uygun. Sınavda benzer bir tablo verip “skoru bul, EMV'yi bul, hangisi high?” diye sorabilir.</div></div>
+    <div class="step"><b class="n">2</b><div><b>Strateji adları sık karıştırılıyor.</b> Avoid, transfer, mitigate, accept (tehditler için) ve exploit, share, enhance, accept (fırsatlar için). Sınavda bir durum verilir, “bu hangi strateji?” diye sorulur. Burada örneklerle ayırmayı öğreneceğiz.</div></div>
+    <div class="step"><b class="n">3</b><div><b>Risk register'ı doldurabilmek.</b> Hoca, derste arada risk register üzerinde çalışmamızı istedi. Sınavda bir risk register'ı doldurmak ya da kendi projenden bir risk örneği yazmak çıkabilir.</div></div>
+    <p style="margin-top:12px"><b>Yol haritası: 6 durak</b></p>
+    <table class="t road">
+      <tr><td>Durak 1</td><td>Risk nedir? Hocanın felsefesi ve 6 süreç</td><td>~5 dk</td></tr>
+      <tr><td>Durak 2</td><td>Riskleri bulmak: risk türleri, kategoriler, araçlar</td><td>~6 dk</td></tr>
+      <tr><td>Durak 3</td><td>Riskleri sıralamak: olasılık-etki matrisi (qualitative)</td><td>~8 dk</td></tr>
+      <tr><td>Durak 4</td><td>Riskleri parayla ölçmek: EMV (quantitative)</td><td>~8 dk</td></tr>
+      <tr><td>Durak 5</td><td>Riske ne yapacağız? 8 yanıt stratejisi</td><td>~7 dk</td></tr>
+      <tr><td>Durak 6</td><td>Risk register'ı doldurmak ve riskleri izlemek</td><td>~6 dk</td></tr>
+    </table>
+    <div class="story"><h4>📖 Ders boyunca tek bir hikâye kullanacağız</h4>
+      4 arkadaş, arabayla <b>hafta sonu Kapadokya gezisi</b> planlıyorsunuz: 2 gece otel, cumartesi sabahı <b>balon turu</b>, peribacalarında yürüyüş. Bu küçük bir proje. Ve her gezide olduğu gibi bazı şeyler ters gidebilir: rüzgâr çıkar, balon kalkmaz; araba bozulur; biri son anda gelemez. Bazen de güzel sürprizler olur: otel ücretsiz oda yükseltmesi yapar. Her kavramı önce bu geziyle anlatacağım, sonra hocanın resmi adını vereceğim, en son da bizim projeden örnek göstereceğim.</div>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="kicker">Durak 1 / 6 · ~5 dk</div>
+  <h2>Risk nedir? Hocanın felsefesi ve 6 süreç</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Riskin tanımı ve parçaları, hocanın “önle, uğraşma” felsefesi, risk yönetiminin 6 süreci.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 İki tür gezgin</h4>
+      <p>🙈 <b>Birinci arkadaş</b> hiç düşünmeden yola çıkar. Balon turu iptal olunca orada panikler, ne yapacağını bilemez. Bütün hafta sonu <b>sorunlarla uğraşır</b>. Gezi onu yönetir.</p>
+      <p>🧭 <b>İkinci arkadaş</b> yola çıkmadan oturur ve sorar: “Ne ters gidebilir?” Balon iptal olursa diye yedek bir program bulur. Sorunları <b>önceden önler</b>. Geziyi o yönetir.</p>
+      <p>Hoca ikinci arkadaşı istiyor. Şimdi bir riske yakından bakalım: <b>“Rüzgâr yüzünden balon turu iptal olur.”</b></p>
+      <div class="step"><b class="n">1</b><div><b>Olay:</b> balon turu iptal olur. Henüz olmadı, ama olabilir.</div></div>
+      <div class="step"><b class="n">2</b><div><b>Olasılık:</b> bu mevsimde aşağı yukarı %30 (0,3).</div></div>
+      <div class="step"><b class="n">3</b><div><b>Ortadaki para:</b> iade edilmeyen bilet, 3.000 TL.</div></div>
+      <div class="step"><b class="n">4</b><div><b>Riskin büyüklüğü:</b> 0,3 × 3.000 = <b>900 TL</b>.</div></div>
+      <p>Bir de <b>iyi sürprizler</b> var: “Otel boş oda kalırsa ücretsiz oda yükseltmesi yapabilir.” Bu da belirsiz bir olay, ama olursa sevinirsin. Yani risk her zaman kötü bir şey değildir.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><b>Felsefe</b> (slayttaki cümleler):</p>
+    <ul>
+      <li>PM'in işi <b>sorunlarla uğraşmak değil, sorunları önlemek</b>tir.</li>
+      <li>Risk yönetimi sayesinde proje PM'i yönetmez, <b>PM projeyi yönetir</b> (<span class="en">PM in control of the project</span>).</li>
+      <li>Belirsizlik azalınca tahminler de küçülür. Bu yüzden risk yönetimi <b>zaman ve para kazandırır</b>.</li>
+      <li>Riskler proje başında belirlenir ve proje boyunca <b>sürekli güncellenir</b>.</li>
+      <li>Kötü olayların (<span class="en">threats</span>, tehditler) olasılığı ve etkisi <b>azaltılır</b>; iyi olayların (<span class="en">opportunities</span>, fırsatlar) olasılığı ve etkisi <b>artırılır</b>.</li>
+    </ul>
+    <p><b>Risk</b>: proje sırasında olma olasılığı olan ve projeye <b>etkisiyle ölçülen</b> olay ya da sonuç. Proje boyunca değişir.</p>
+    <table class="t">
+      <tr><th style="width:230px">Bileşen (component)</th><th>Gezideki karşılığı</th></tr>
+      <tr><td><span class="en">Risk event</span></td><td>Balon turu iptal olur</td></tr>
+      <tr><td><span class="en">Risk event probability</span></td><td>0,3</td></tr>
+      <tr><td><span class="en">Amount at stake</span> (risk outcome, consequence)</td><td>3.000 TL</td></tr>
+      <tr><td><span class="en">Risk event status</span> = probability × amount at stake</td><td>0,3 × 3.000 = 900 TL</td></tr>
+    </table>
+    <p style="margin-top:12px"><b>6 süreç</b> (5'i planlamada, 1'i izlemede):</p>
+    <div class="flow"><span>Plan Risk Management</span><b>→</b><span>Identify Risks</span><b>→</b><span>Perform Qualitative Risk Analysis</span><b>→</b><span>Perform Quantitative Risk Analysis</span><b>→</b><span>Plan Risk Responses</span><b>→</b><span class="hl">Monitor and Control Risks</span></div>
+    <p>İlk beşi <b>Planning</b> grubunda, sonuncusu <b>Monitoring &amp; Controlling</b> grubunda.</p>
+    <div class="tip">🗺️ <b>Plan Risk Management</b>: diğer 5 sürecin nasıl yapılacağını planlar. Çıktısı <b>risk management plan</b>: diğer 5 sürecin <b>yol haritası</b>. Hangi risk seviyesi kabul edilebilir, riskler nasıl yönetilecek, kim sorumlu, risk işlerine ne kadar zaman ve para ayrılacak, sonuçlar nasıl paylaşılacak. Genel ve üst düzey bir belgedir.<br>
+    Planın içinde bir de <b>RAM</b> (<span class="en">Responsibility Assignment Matrix</span>, sorumluluk atama matrisi) var: satırlarda işler, sütunlarda kişiler, hücrelerde harfler. Hocanın örneğindeki harfler: <b>S</b> sign-off (onaylar), <b>R</b> review (gözden geçirir), <b>A</b> accountable (hesap verir), <b>P</b> participant (katılır), <b>I</b> input (bilgi verir).</div>
+    </div>
+    <div class="proj">📁 <b>Sınavda kendi projenden örnek vermek istersen:</b> Bizim en önemli riskimiz <b>“kayıt scripti çalışmayı bırakır”</b> (örneğin Şarj@TR uygulaması güncellenince). Risk event: script durur. Probability: 0,4. Amount at stake: 8 kişi-saat ek iş. Status: 0,4 × 8 = <b>3,2 kişi-saat</b>. Bizde bütçe para değil kişi-saat olduğu için “para” yerine “saat” kullandık.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Risk event status nasıl hesaplanır?” (probability × amount at stake) · “Hangi risk süreci Monitoring &amp; Controlling grubundadır?” · “Risk yönetimi neden zaman ve para kazandırır?”</div>
+  </div>
+  <div class="card ex"><span class="tag">Sıralama</span>
+    <h3>6 risk sürecini doğru sıraya koy</h3>
+    <div class="how">Oklarla yukarı ve aşağı taşı, sonra “Kontrol et”e bas.</div>
+    <div id="ord1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc1"></div></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="kicker">Durak 2 / 6 · ~6 dk</div>
+  <h2>Riskleri bulmak: türler, kategoriler, araçlar (Identify Risks)</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Riskler nasıl bulunur, hangi türe ve kategoriye girer, bulunan riskler nereye yazılır.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Yola çıkmadan önce bir akşam</h4>
+      <p>🗣️ 4 arkadaş oturup “neler ters gidebilir?” diye fikir atıyorsunuz. Herkes aklına geleni söylüyor, kimse “saçma” demiyor. → <b>Brainstorming</b></p>
+      <p>📞 Geçen yıl Kapadokya'ya giden bir arkadaşı arayıp soruyorsunuz. → <b>Interviewing</b></p>
+      <p>📏 Bazı şeyler <b>kesin</b>: yol 8 saat sürecek. Bunda belirsizlik yok, risk de yok. → <b>Known known</b></p>
+      <p>🎈 Bazı şeylerin <b>olabileceğini biliyorsun</b> ama olup olmayacağını bilmiyorsun: balon rüzgârda iptal olabilir. Bunu tahmin edip yönetebilirsin. → <b>Known unknown</b></p>
+      <p>❓ Bazı şeyler <b>aklına bile gelmez</b>: bir sabah yol hiç beklenmedik bir sebeple kapanır. Önceden bulamazsın. → <b>Unknown unknown</b></p>
+      <p>🌧️ Bazı riskler <b>senin elinde değil</b>: hava, yeni bir yasak, fiyat artışı. Bazıları ise <b>senin elinde</b>: kötü plan, birinin bileti almayı unutması.</p>
+      <p>📒 Bulduğunuz her riski bir deftere yazıyorsunuz. Gezi boyunca bu defter hep elinizde, yeni bir şey öğrendikçe ekliyorsunuz. → <b>Risk register</b></p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><b>Identify Risks</b>: projeyi etkileyebilecek riskleri bulan planlama süreci. Genelde proje başında yapılır, ama riskler zamanla değişir ve yenileri çıkar. <b>Risk register'ı oluşturur</b>; kalan 4 süreç bu register olmadan yapılamaz.</p>
+    <table class="t">
+      <tr><th style="width:190px">Risk türü (risk type)</th><th>Ne demek?</th></tr>
+      <tr><td><span class="en">Known known</span><br><small>total certainty</small></td><td>Her şey belli. Risk yönetimine gerek yok.</td></tr>
+      <tr><td><span class="en">Known unknown</span><br><small>degree of uncertainty</small></td><td>Risk durumu: risk bulunabilir, analiz edilebilir ve yönetilebilir. <b>Risk yönetimi bunlarla uğraşır.</b></td></tr>
+      <tr><td><span class="en">Unknown unknown</span><br><small>total uncertainty</small></td><td>Belirsizlik durumu: risk ne bulunabilir ne analiz edilebilir.</td></tr>
+    </table>
+    <table class="t" style="margin-top:12px">
+      <tr><th style="width:190px">Risk kategorisi</th><th>Hocanın örnekleri</th></tr>
+      <tr><td><b>External</b> (dış)</td><td>Ekibin kontrolü dışında: yasal düzenleme (<span class="en">regulatory</span>), çevre, devlet, piyasa değişimleri (<span class="en">market shifts</span>)</td></tr>
+      <tr><td><b>Internal, non-technical</b></td><td>Ekibin kontrolünde, teknik olmayan: kötü planlama, insanlar, kadro (<span class="en">staffing</span>)</td></tr>
+      <tr><td><b>Internal, technical</b></td><td>Ekibin kontrolünde, teknik: teknoloji, tasarım, gereksinim (<span class="en">requirements</span>), performans, kalite değişiklikleri</td></tr>
+      <tr><td><b>Unforeseeable</b></td><td>Öngörülemeyen riskler. Slaytta “(%10)” yazıyor: risklerin küçük bir kısmı.</td></tr>
+    </table>
+    <p style="margin-top:12px"><b>Riskleri bulma araçları</b> (<span class="en">tools &amp; techniques</span>):</p>
+    <ul>
+      <li><b>Diagramming techniques</b>: <span class="en">cause and effect diagram</span> (neden-sonuç, balık kılçığı şekilli) ve <span class="en">flow chart</span> (akış şeması)</li>
+      <li><b>SWOT analysis</b>: güçlü yanlar, zayıf yanlar, fırsatlar, tehditler</li>
+      <li><b>Information gathering</b>: <span class="en">brainstorming</span> (beyin fırtınası), <span class="en">interviewing</span> (görüşme)</li>
+      <li>Hocanın notu: riskleri bulurken <b>deneyimini kullan</b>.</li>
+    </ul>
+    <p>Riskler nereden gelir? Slayttaki alanlar: scope, time, cost, technology, resources, organizational, external factors.</p>
+    <div class="tip">📒 <b>Risk register</b>: projedeki <b>bütün risklerin listesi</b>; olası tepkiler, kök nedenler (<span class="en">root causes</span>) ve kategoriler de yazılır. Risk bilgisinin çoğu burada durur. Hocanın tarifi: <b>tüm risk süreci için tek bir belge</b>. Identify Risks onu oluşturur, sonraki her süreç onu <b>günceller</b>.</div>
+    </div>
+    <div class="proj">📁 <b>Sınavda kendi projenden örnek vermek istersen:</b> EPDK (Enerji Piyasası Düzenleme Kurumu) bize doğrudan veri erişim izni <b>vermedi</b>. Bu bir <b>external</b> risk: karar bir devlet kurumunda, bizim kontrolümüzde değil. Önceden biliyorduk ki olabilir, yani <b>known unknown</b>. Risk gerçekleşti, biz de kaydı uygulamanın herkese açık ekranlarını okuyan bir script ile yapmaya geçtik.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Hangi risk türünde risk yönetimi yapılabilir?” (known unknown) · “Yeni bir yönetmelik hangi kategoride?” (external) · “Identify Risks'in çıktısı?” (risk register) · “Cause and effect diagram hangi süreçte kullanılır?” (Identify Risks)</div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Known known mı, known unknown mı, unknown unknown mı?</h3>
+    <div class="how">Kendine sor: “Bu kesin mi? Değilse, önceden aklıma gelebilir miydi?”</div>
+    <div id="sel1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Riski doğru kategoriye koy</h3>
+    <div class="how">Bir karta tıkla, sonra kutuya tıkla (sürüklemek de olur). Önce sor: “Ekibin kontrolünde mi?” Sonra: “Teknik mi?”</div>
+    <div id="bk1"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc2"></div></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="kicker">Durak 3 / 6 · ~8 dk</div>
+  <h2>Riskleri sıralamak: olasılık-etki matrisi (Qualitative)</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Her riske skor vermek, hocanın eşikleriyle low/medium/high demek, en önemli riskleri seçmek.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 15 risk var, enerjin sınırlı</h4>
+      <p>Listende 15 risk var. Hepsine aynı enerjiyi harcayamazsın. O yüzden her riske <b>iki not</b> veriyorsun:</p>
+      <div class="step"><b class="n">1</b><div><b>Ne kadar olası?</b> (0 ile 1 arası)</div></div>
+      <div class="step"><b class="n">2</b><div><b>Olursa ne kadar kötü?</b> (çok az … çok büyük)</div></div>
+      <p>İki notu <b>çarpıyorsun</b> ve bir skor buluyorsun. Skoru büyük olanla önce ilgileniyorsun.</p>
+      <p>🚗 <b>Trafikte 1 saat gecikmek</b> neredeyse kesin (0,9), ama etkisi çok küçük (0,05): skor 0,045, düşük.<br>
+      🔧 <b>Arabanın yolda bozulması</b> az olası (0,1), ama olursa gezi biter (0,8): skor 0,08, orta.<br>
+      Yani <b>“çok olası” tek başına “önemli” demek değil</b>. İkisinin çarpımına bakılır.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><b>Perform Qualitative Risk Analysis</b>: <b>hızlı</b> yapılır. Amacı riskleri <b>sıralamak ve önceliklendirmek</b> (<span class="en">rank and prioritize</span>), yani doğru risklere doğru önemi vermek. Sonunda bulunan risklerden <b>kısa bir liste</b> (<span class="en">short list</span>) çıkar.</p>
+    <p>Araçlar: <span class="en">risk probability and impact assessment</span> ve <span class="en">probability and impact matrix</span>. Register'daki her risk için olasılık ve etki puanlanır, <b>çarpılır</b>, <span class="en">risk score</span> bulunur.</p>
+    <table class="t">
+      <tr><th style="width:150px">Ölçek</th><th>Değerler</th></tr>
+      <tr><td><b>Probability</b></td><td>0,0 (hiç olmaz) ile 1,0 (kesin olur) arası. Matriste 0,1 / 0,3 / 0,5 / 0,7 / 0,9 (<span class="en">linear</span>, eşit aralıklı)</td></tr>
+      <tr><td><b>Impact</b></td><td>Very low 0,05 · Low 0,10 · Moderate 0,20 · High 0,40 · Very high 0,80 (<span class="en">nonlinear</span>: her basamak iki katı)</td></tr>
+      <tr><td><b>Impact örneği (cost)</b></td><td>Önemsiz artış = 0,05 · %5'ten az = 0,10 · %5–10 = 0,20 · %10–20 = 0,40 · %20'den fazla = 0,80. Schedule, scope ve quality için de benzer satırlar var.</td></tr>
+    </table>
+    <div class="tip">🧮 <b>Formül:</b> Risk score = Probability × Impact<br>
+    <b>Hocanın eşikleri</b> (<span class="en">threshold limits</span>): <span class="badge L">Low &lt; 0,05</span> <span class="badge M">Medium 0,06–0,17</span> <span class="badge H">High ≥ 0,18</span><br>
+    <small>Tam 0,05 çıkan hücre (0,5 × 0,1) hocanın matrisinde yeşil, yani <b>Low</b>. Matrisin bir yarısı tehditler (<span class="en">threats</span>), öbür yarısı fırsatlar (<span class="en">opportunities</span>) için; skorlar ve renkler aynı.</small></div>
+    </div>
+    <div class="proj">📁 <b>Sınavda kendi projenden örnek vermek istersen:</b> Project charter'ımızda 3 risk var: kayıt scriptinin durması, “in use” (kullanımda) durumunun şarjı bitmiş ama fişte duran arabaları da sayması, küçük örneklem. Bunlardan yalnızca <b>kayıt riski</b> sayısal analize (Durak 4) taşındı. Qualitative analizin “kısa liste” fikri tam bu: her riske sayı hesaplanmaz, yalnızca öne çıkanlara.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Olasılığı 0,7, etkisi 0,4 olan riskin skoru ve seviyesi?” (0,28, High) · “Qualitative analizin amacı?” (rank and prioritize) · “Çok olası ama etkisi çok düşük risk high mıdır?” (hayır, çarpıma bakılır)</div>
+  </div>
+
+  <div class="card ex"><span class="tag">Matris</span>
+    <h3>Gezi risklerini olasılık-etki matrisine yerleştir</h3>
+    <div class="how">Önce aşağıdan bir riske tıkla, sonra matriste doğru hücreye tıkla (satır = olasılık, sütun = etki). Risk seçmeden bir hücreye tıklarsan o hücrenin hesabını görürsün. Hepsini yerleştirince “Kontrol et”e bas.</div>
+    <div class="rchips" id="pimchips"></div>
+    <div class="pimwrap"><table class="pim" id="pimtab"></table></div>
+    <div class="legend"><span><i style="background:#8fd99b"></i>Low ≤ 0,05</span><span><i style="background:#ffe27a"></i>Medium 0,06–0,17</span><span><i style="background:#ff8a80"></i>High ≥ 0,18</span></div>
+    <div class="row"><button class="btn primary" id="pimchk">Kontrol et</button><button class="btn" id="pimcol">Eşikleri uygula (renklendir)</button><button class="btn" id="pimrst">Sıfırla</button></div>
+    <div class="msg" id="pimmsg"></div>
+    <div class="vizt" id="piminfo"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Hesap</span>
+    <h3>Risk skorunu hesapla</h3>
+    <div class="how">Ondalık için nokta kullan (ör. 0.28). Enter'a bas.</div>
+    <div id="calc1"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Low mu, medium mu, high mı? (hocanın eşikleri)</h3>
+    <div class="how">Önce çarp, sonra eşiğe bak: ≤ 0,05 Low · 0,06–0,17 Medium · ≥ 0,18 High.</div>
+    <div id="sel2"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc3"></div></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="kicker">Durak 4 / 6 · ~8 dk</div>
+  <h2>Riskleri parayla ölçmek: EMV (Quantitative)</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> EMV'nin ne demek olduğunu “10 gezi” örneğiyle anlamak, hocanın tablosunu doldurup toplam EMV'yi (98.750 $) bulmak.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Aynı geziye 10 kez gitsen?</h4>
+      <p>Balon iptal olma olasılığı 0,3, kaybın 3.000 TL. Bu geziye <b>10 kez</b> gittiğini düşün. Yaklaşık 3'ünde tur iptal olur, toplam kaybın 3 × 3.000 = 9.000 TL olur. <b>Gezi başına ortalama kayıp</b> 9.000 / 10 = <b>900 TL</b>. Bu sayı, riskin “ortalama değeri”dir. Kaydırıcıyla dene:</p>
+      <input type="range" id="trp" min="0" max="10" step="1" value="3">
+      <svg class="viz" id="trsvg" viewBox="0 0 600 120"></svg>
+      <div class="vizt" id="trtxt"></div>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><b>Perform Quantitative Risk Analysis</b>: qualitative analizde sıralanmış risklere <b>sayısal bir değer</b> verir (<span class="en">quantify</span>). Olasılığı ve etkiyi (<span class="en">amount at stake</span>) sayılarla analiz eder. Risk register'ı günceller; bu bilgi sonraki iki süreçte (Plan Risk Responses, Monitor and Control Risks) kullanılır.</p>
+    <p>Araç: <b>Expected Monetary Value analysis (EMV)</b>. Belirsiz olaylara en olası bir para değeri (ör. dolar) verir.</p>
+    <div class="tip">🧮 <b>Formül:</b> EMV = Risk probability × Amount at stake<br>
+    <b>Total EMV</b> = bütün risklerin EMV'lerinin toplamı. Hocanın tablosunda <b>98.750 $</b>.</div>
+    <table class="t cmp">
+      <tr><th></th><th>Qualitative</th><th>Quantitative</th></tr>
+      <tr><td>Soru</td><td>Hangi risk daha önemli?</td><td>Bu risk kaç para (ya da kaç saat) eder?</td></tr>
+      <tr><td>Sonuç</td><td>Low / Medium / High, sıralama</td><td>Sayı: EMV</td></tr>
+      <tr><td>Hangi riskler?</td><td>Register'daki bütün riskler, hızlıca</td><td>Qualitative'den gelen kısa liste</td></tr>
+    </table>
+    </div>
+    <div class="proj">📁 <b>Sınavda kendi projenden örnek vermek istersen:</b> Cost Breakdown Structure (sheet 6) altında EMV'yi <b>para yerine kişi-saatle</b> uyguladık, çünkü bütçemiz kişi-saat. Sonuç: <b>contingency reserve</b> (yedek akçe: risk olursa kullanılacak ek saat).
+      <table class="t data" style="margin-top:8px">
+        <tr><th>Risk</th><th>Olasılık</th><th>Etki (kişi-saat)</th><th>Beklenen değer</th><th>Strateji</th></tr>
+        <tr><td>R1: script durur, uyarlanır</td><td>0,4</td><td>8</td><td>3,2</td><td>Mitigate</td></tr>
+        <tr><td>R2: script onarılamaz, 12 hafta elle kayıt</td><td>0,1</td><td>162</td><td>16,2</td><td>Accept (rezerv ayrıldı)</td></tr>
+        <tr><td colspan="3"><b>Contingency reserve (toplam)</b></td><td><b>19,4</b></td><td></td></tr>
+      </table>
+      Cost baseline = planlanan iş 848 + rezerv 19,4 = <b>867,4 kişi-saat</b>. Rezerv haftalara dağıtılmadı; proje yöneticisinde durur, yalnızca risk olursa kullanılır.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> Hocanın tablosu gibi bir tablo verilir: “Her riskin EMV'sini ve toplam EMV'yi bul.” · “En büyük EMV hangi work package'ta?” · “Quantitative analiz qualitative'den farkı?”</div>
+  </div>
+
+  <div class="card ex"><span class="tag">Tablo</span>
+    <h3>Hocanın EMV tablosunu doldur</h3>
+    <div class="how">Her satırda Probability × Amount at stake. Doğru sayı girince kutu yeşil olur. Binlik ayırıcı nokta da olur (7.000 ya da 7000). En sonda toplamı yaz.</div>
+    <div class="rrwrap"><table class="t emv" id="emvtab"></table></div>
+    <div class="msg" id="emvmsg"></div>
+    <svg class="viz" id="emvbar" viewBox="0 0 600 260" style="display:none;margin-top:10px"></svg>
+  </div>
+
+  <div class="card ex"><span class="tag">Hesap</span>
+    <h3>Tablodan ve bizim projeden hesaplar</h3>
+    <div class="how">Ondalık için nokta kullan (ör. 3.2).</div>
+    <div id="calc2"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc4"></div></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="kicker">Durak 5 / 6 · ~7 dk</div>
+  <h2>Riske ne yapacağız? 8 yanıt stratejisi (Plan Risk Responses)</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Tehditler için 4, fırsatlar için 4 strateji. Bir de yanıttan sonra kalan risk (residual) ve yanıtın doğurduğu yeni risk (secondary).</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Gezide kötü olasılıklara karşı (tehditler)</h4>
+      <p>⛈️ Hava tahmini o hafta sonu fırtına diyor. Geziyi <b>başka bir hafta sonuna alıyorsun</b>. Risk tamamen ortadan kalktı. → <b>Avoid</b> (kaçın)</p>
+      <p>🧾 Balon turu için <b>iptal sigortası</b> alıyorsun. Tur iptal olursa parayı sigorta şirketi öder. Riskin sonucu başkasına geçti. → <b>Transfer</b> (aktar)</p>
+      <p>🔧 Yola çıkmadan <b>arabayı servise götürüyorsun</b>. Bozulma olasılığı düştü (ama sıfır olmadı). → <b>Mitigate</b> (azalt)</p>
+      <p>🌦️ Biraz yağmur yağabilir. Hiçbir şey yapmıyorsun; yağarsa şemsiye alırsın. → <b>Accept</b> (kabul et)</p>
+    </div>
+    <div class="story"><h4>📖 Gezide iyi olasılıklara karşı (fırsatlar)</h4>
+      <p>🏷️ Otel bugün erken rezervasyona %30 indirim veriyor. <b>Hemen rezervasyon yapıyorsun</b>; fırsat kesinleşti. → <b>Exploit</b> (kesinleştir, kullan)</p>
+      <p>🤝 Balon şirketi 8 kişilik gruba indirim veriyor, siz 4 kişisiniz. <b>Başka bir arkadaş grubuyla birleşip</b> indirimi paylaşıyorsunuz. → <b>Share</b> (paylaş)</p>
+      <p>⏰ Otel “boş oda kalırsa ücretsiz yükseltme” yapıyor. Şansını artırmak için <b>erken giriş</b> yapıyorsun. Fırsatın olasılığı arttı. → <b>Enhance</b> (artır)</p>
+      <p>🎪 Yolda bir festival olabilir. Denk gelirse uğrarsınız, ama bunun için <b>hiçbir şey yapmıyorsun</b>. → <b>Accept</b></p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><b>Plan Risk Responses</b>: her riskin nasıl ele alınacağını planlar. Plan <b>uygulanabilir</b>dir (<span class="en">actionable</span>): belirli görevleri ve sorumlulukları <b>belirli ekip üyelerine</b> atar. Diğer bütün risk planlama süreçleri bittikten <b>sonra</b> yapılır.</p>
+    <table class="t">
+      <tr><th style="width:140px">Tehdit (threat)</th><th>Ne yapar?</th><th style="width:140px">Fırsat (opportunity)</th><th>Ne yapar?</th></tr>
+      <tr><td><b>Avoid</b></td><td>Planı değiştirip riski <b>tamamen ortadan kaldırır</b></td><td><b>Exploit</b></td><td>Fırsatın <b>kesin olmasını</b> sağlar</td></tr>
+      <tr><td><b>Transfer</b></td><td>Riskin sonucunu <b>başkasına</b> verir (sigorta, sözleşme)</td><td><b>Share</b></td><td>Fırsatı yakalamak için <b>bir ortakla</b> paylaşır</td></tr>
+      <tr><td><b>Mitigate</b></td><td>Olasılığı ya da etkiyi <b>azaltır</b></td><td><b>Enhance</b></td><td>Olasılığı ya da etkiyi <b>artırır</b></td></tr>
+      <tr><td><b>Accept</b></td><td>Bir şey yapmaz, olursa karşılar</td><td><b>Accept</b></td><td>Bir şey yapmaz, olursa yararlanır</td></tr>
+    </table>
+    <div class="tip">💡 <b>Ezber hilesi:</b> Mitigate ↔ Enhance birbirinin tersi (azalt / artır). Avoid ↔ Exploit birbirinin tersi (sıfıra indir / kesinleştir). Transfer ↔ Share ikisi de başka birini işin içine katar. <b>Accept iki listede de var.</b></div>
+    <p><b>Çıktılar</b>: <span class="en">risk register updates</span> ve <span class="en">project management plan updates</span>. Register'a eklenen iki önemli şey:</p>
+    <table class="t">
+      <tr><th style="width:160px">Terim</th><th>Ne demek?</th><th>Örnek</th></tr>
+      <tr><td><span class="en">Residual risk</span></td><td>Yanıt planlandıktan <b>sonra da kalan</b> risk. Kabul edilmiş (accept) riskler de buna girer; bunlar için <span class="en">contingency plan</span> (yedek plan) yapılabilir.</td><td>Araba servise gitti, ama yine de küçük bir bozulma ihtimali var.</td></tr>
+      <tr><td><span class="en">Secondary risk</span></td><td>Seçilen yanıtın <b>uygulanmasından doğan yeni</b> risk.</td><td>Hocanın örneği: <b>yangına karşı sigorta</b> yaptırmak için para bulmak, para sıkıntısı olan dönemde bir <b>finansal risk</b> olur. Gezide: sigorta parası bütçeyi sıkıştırır.</td></tr>
+    </table>
+    </div>
+    <div class="proj">📁 <b>Sınavda kendi projenden örnek vermek istersen:</b> <b>R1</b> (script durur) için <b>Mitigate</b>: kayıtlar her gün kontrol ediliyor, bozulma aynı gün fark edilip script uyarlanıyor; böylece etki küçük kalıyor. <b>R2</b> (script onarılamaz) için <b>Accept</b>: olasılık düşük (0,1); bir şey yapmıyoruz ama olursa diye 16,2 kişi-saat rezerv ayırdık. Olursa yedek plan hazır: ekip nöbetleşe <b>elle kayıt</b> yapar. Bu, önceden hazırlanmış bir <b>contingency plan</b>.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> Bir durum verilir: “Şirket riski sigortaya devretti. Hangi strateji?” (transfer) · “Fırsatın olasılığını artırmak?” (enhance) · “Sigorta parası yüzünden doğan finansal risk ne tür risktir?” (secondary)</div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Hangi strateji kimin listesinde?</h3>
+    <div class="how">Bir karta tıkla, sonra kutuya tıkla.</div>
+    <div id="bk2"></div>
+  </div>
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Her durumun stratejisini seç</h3>
+    <div class="how">Önce sor: “Bu kötü bir olay mı (threat), iyi bir olay mı (opportunity)?” Sonra: “Olasılığı/etkiyi ne yapıyor?”</div>
+    <div id="sel3"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc5"></div></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="kicker">Durak 6 / 6 · ~6 dk</div>
+  <h2>Risk register'ı doldurmak ve riskleri izlemek</h2>
+  <div class="goal">🎯 <b>Bu durakta öğreneceğin:</b> Hocanın risk register şablonunu satır satır doldurmak. Bir de Monitor and Control Risks ile contingency ve workaround farkı.</div>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Defter gezi boyunca elinde</h4>
+      <p>Risk defteri gezide çantanda. Her riskin yanına şunları yazdın: ne olabilir, olursa kaç para, olasılık, ortalama kayıp, ne yapacağın, yaptıktan sonra kalan kayıp.</p>
+      <p>🎈 Cumartesi sabahı rüzgâr çıktı, balon iptal. Defterde bunun için <b>önceden yazılmış</b> bir yedek plan var: ATV turuna gidiyorsunuz. → <b>Contingency response</b></p>
+      <p>🛞 Dönüşte lastik patladı. Bu defterde <b>yoktu</b>, kimse düşünmemişti. Oracıkta bir çözüm buluyorsunuz: yakındaki köydeki tamirciyi arıyorsunuz. → <b>Workaround</b></p>
+      <p>📝 Akşam deftere yeni riski ekliyorsun, olanları işaretliyorsun. Defter hep güncel.</p>
+    </div>
+    <div class="formal"><h4>🎓 Hocanın resmi adlarıyla</h4>
+    <p><b>Hocanın risk register şablonu</b> (slayttaki tablo):</p>
+    <table class="t data">
+      <tr><th>Risk</th><th>Description of impact</th><th>Monetary impact (A)</th><th>Probability (B)</th><th>EMV (A×B)</th><th>Response</th><th>New monetary impact (C)</th><th>New probability (D)</th><th>EMV2 (C×D)</th></tr>
+    </table>
+    <p>Yani register hem riski, hem EMV'yi, hem yanıtı, hem de <b>yanıttan sonraki</b> yeni EMV'yi tutar. EMV2, yanıttan sonra kalan riskin (residual risk) parasal büyüklüğüdür.</p>
+    <p><b>Monitor and Control Risks</b> (Monitoring &amp; Controlling grubundaki tek risk süreci):</p>
+    <ul>
+      <li>Yeni çıkan riskleri bulmak, analiz etmek ve planlamak</li>
+      <li>Bulunmuş riskleri ve izleme listesindekileri (<span class="en">watchlist</span>) takip etmek, eski riskleri yeniden analiz etmek</li>
+      <li>Contingency planların <b>tetikleyici koşullarını</b> (<span class="en">trigger conditions</span>) ve residual riskleri izlemek</li>
+      <li>Risk yanıtlarının uygulanışını gözden geçirmek</li>
+    </ul>
+    <table class="t">
+      <tr><th style="width:170px"></th><th>Ne zaman hazırlanır?</th><th>Hangi risk için?</th></tr>
+      <tr><td><span class="en">Contingency response</span></td><td><b>Önceden</b> (planlamada)</td><td>Bilinen, register'da olan risk</td></tr>
+      <tr><td><span class="en">Workaround</span></td><td><b>Plansız</b>, olay olunca</td><td>Beklenmeyen (<span class="en">unanticipated</span>) risk olayı</td></tr>
+    </table>
+    <p>Workaround, düzeltici faaliyet (<span class="en">corrective action</span>) önerilerinin bir parçası olabilir.</p>
+    </div>
+    <div class="proj">📁 <b>Sınavda kendi projenden örnek vermek istersen:</b> Sheet 6'daki rezerv tablomuz küçük bir risk register gibi: Risk ID, risk ve yanıt, etkilenen aktiviteler ve sorumlu, olasılık, etki, beklenen değer, strateji. EPDK örneği de güzel bir <b>contingency</b> örneği: planda “EPDK zamanında izin vermezse kayıt başka yolla yapılır” diye <b>önceden</b> yazmıştık. İzin gelmeyince bu yol devreye girdi. Önceden planlandığı için bu bir workaround değil.</div>
+    <div class="exam">📝 <b>Sınavda böyle çıkar:</b> “Contingency response ile workaround farkı?” (önceden planlı / plansız) · Yarım bir risk register verilip “EMV ve EMV2'yi hesapla, yanıt hangi strateji?” · “Trigger conditions hangi süreçte izlenir?”</div>
+  </div>
+  <div class="card ex"><span class="tag">Risk register</span>
+    <h3>Mini risk register'ı doldur</h3>
+    <div class="how">İlk üç satır hocanın slaytındaki örnek. Her satırda: EMV = A × B yaz, yapılan işe bakıp stratejiyi seç, EMV2 = C × D yaz. Satırın sonundaki “Kontrol”e bas.</div>
+    <div class="rrwrap"><table class="t rr" id="rrtab"></table></div>
+    <div class="msg" id="rrmsg"></div>
+  </div>
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="mc6"></div></div>
+</section>
+
+<!-- ============ test ============ -->
+<section id="s7">
+  <div class="kicker">Son</div>
+  <h2>Karışık test</h2>
+  <div class="card ex"><div id="mc7"></div></div>
+
+  <div class="card lesson summary">
+    <h3 style="margin-top:0">🏁 Bugün öğrendiklerimiz (tek ekranda)</h3>
+    <ul>
+      <li><b>Felsefe</b>: sorunlarla uğraşma, onları önle. PM projeyi yönetir. Tehditleri azalt, fırsatları artır.</li>
+      <li><b>Risk event status</b> = probability × amount at stake.</li>
+      <li><b>6 süreç</b>: Plan Risk Management → Identify Risks → Qualitative → Quantitative → Plan Risk Responses (hepsi planning) → Monitor and Control Risks.</li>
+      <li><b>Identify Risks</b> risk register'ı oluşturur; register tek ve canlı bir belgedir, her süreç onu günceller. Risk yönetimi <b>known unknown</b>larla yapılır.</li>
+      <li><b>Kategoriler</b>: external (kontrol dışı), internal non-technical (planlama, insan), internal technical (teknoloji, tasarım, kalite), unforeseeable.</li>
+      <li><b>Qualitative</b>: score = P × I. Low ≤ 0,05 · Medium 0,06–0,17 · High ≥ 0,18. Amaç sıralamak.</li>
+      <li><b>Quantitative</b>: EMV = P × amount at stake. Hocanın tablosunda toplam 98.750 $. Bizde kişi-saatle: rezerv 19,4, baseline 867,4.</li>
+      <li><b>Tehdit</b>: avoid, transfer, mitigate, accept · <b>Fırsat</b>: exploit, share, enhance, accept.</li>
+      <li><b>Residual</b> = yanıttan sonra kalan · <b>Secondary</b> = yanıtın doğurduğu yeni risk (sigorta parası örneği).</li>
+      <li><b>Contingency</b> = önceden planlı · <b>Workaround</b> = plansız, beklenmeyen olay için.</li>
+    </ul>
+    <p>👏 4. ders bitti. Sıradaki ders: <b>Integration ve Scope Management</b>.</p>
+  </div>
+</section>
+<div class="pager"><a href="ders3.html"><small>← Önceki ders</small>3. Cost Management ve earned value</a><a href="index.html" style="text-align:center"><small>⌂</small>Ana sayfa</a><a class="next" href="ders5.html"><small>Sonraki ders →</small>5. Integration ve Scope Management</a></div>
+</main>
+
+<script src="assets/engine.js"></script>
+<script>
+/* ---------- Durak 1 ---------- */
+order($("ord1"),{id:"ord1",items:["Plan Risk Management","Identify Risks","Perform Qualitative Risk Analysis","Perform Quantitative Risk Analysis","Plan Risk Responses","Monitor and Control Risks"],
+  explain:"Önce nasıl yapılacağı planlanır, sonra riskler bulunur, önce hızlıca sıralanır (qualitative), sonra öne çıkanlar sayıyla ölçülür (quantitative), sonra yanıt planlanır. İzleme proje boyunca sürer.",
+  hint:"İpucu: önce sırala (hızlı), sonra say (ayrıntılı). Yanıt, bütün analizler bittikten sonra planlanır."});
+
+mcq($("mc1"),[
+ {q:"Hocanın felsefesine göre bir PM'in işi neye odaklanmalıdır?",o:["Sorunları önlemeye","Ortaya çıkan sorunları hızlıca çözmeye","Yalnızca maliyeti düşürmeye","Riskleri müşteriye bildirmeye"],w:"Slayt: “A PM's work should not focus on dealing with problems; it should focus on preventing them.”"},
+ {q:"Risk event status nasıl hesaplanır?",o:["Probability × amount at stake","Probability + amount at stake","Amount at stake ÷ probability","Impact × duration"],w:"Örnek: 0,3 × 3.000 TL = 900 TL."},
+ {q:"Risk yönetimi neden zaman ve para kazandırır?",o:["Belirsizlik azalınca iş tahminleri de küçülür","Riskli işler projeden çıkarılır","Ekip daha az toplantı yapar","Sigorta her riski karşılar"],w:"Slayt: “When you eliminate uncertainties, the estimates for work can decrease.”"},
+ {q:"6 risk sürecinden hangisi Monitoring & Controlling grubundadır?",o:["Monitor and Control Risks","Plan Risk Responses","Perform Quantitative Risk Analysis","Identify Risks"],w:"Diğer beşi Planning grubunda."},
+ {q:"Risk management plan'ın içinde, risk işlerinde kimin hangi rolü (sign-off, review, accountable…) üstlendiğini gösteren tablo hangisidir?",o:["RAM (Responsibility Assignment Matrix)","Risk register","Probability and impact matrix","EMV tablosu"],w:"RAM: satırlarda işler, sütunlarda kişiler, hücrelerde S/R/A/P/I harfleri."}]);
+
+/* ---------- Durak 2 ---------- */
+selects($("sel1"),{id:"sel1",choices:["Known known","Known unknown","Unknown unknown"],rows:[
+ {t:"İstanbul–Kapadokya yolu 8 saat sürecek.",a:"Known known",h:"Yol 8 saat: kesin bilgi, belirsizlik yok. Known known."},
+ {t:"Rüzgâr çıkarsa balon turu iptal olabilir.",a:"Known unknown",h:"Olabileceğini biliyoruz, olasılığını tahmin edebiliriz. Known unknown."},
+ {t:"Kimsenin aklına gelmeyen bir olay yolu bir anda kapatır.",a:"Unknown unknown",h:"Önceden bulunamaz, analiz edilemez. Unknown unknown."},
+ {t:"EPDK veri erişim izni vermeyebilir.",a:"Known unknown",h:"Bunun olabileceğini biliyorduk, yönetebildik. Known unknown."},
+ {t:"Dönem 14 hafta sürüyor.",a:"Known known",h:"Takvimde yazıyor, kesin. Known known."}]});
+
+buckets($("bk1"),{id:"bk1",buckets:["External <small>(kontrol dışı)</small>","Internal, non-technical <small>(planlama, insan)</small>","Internal, technical <small>(teknoloji, tasarım, kalite)</small>"],items:[
+ {t:"EPDK veri erişim izni vermedi",b:"0",h:"Karar bir devlet kurumunda: external (government/regulatory)."},
+ {t:"Yeni bir yönetmelik veri paylaşımını yasakladı",b:"0",h:"Yasal düzenleme (regulatory): external."},
+ {t:"Döviz kuru arttı, donanım pahalandı",b:"0",h:"Piyasa değişimi (market shift): external."},
+ {t:"Sel yüzünden saha ziyareti yapılamadı",b:"0",h:"Çevre (environmental): external."},
+ {t:"Süreler çok iyimser tahmin edildi",b:"1",h:"Kötü planlama (poor planning): internal, non-technical."},
+ {t:"Bir ekip üyesi dönem ortasında dersi bıraktı",b:"1",h:"Kadro (staffing): internal, non-technical."},
+ {t:"Ekip içinde iletişim kopukluğu",b:"1",h:"İnsanlar (people): internal, non-technical."},
+ {t:"Müşteri gereksinimleri değişti, tasarım yeniden yapılacak",b:"2",h:"Gereksinim ve tasarım değişikliği: internal, technical."},
+ {t:"Yazılımın performansı beklenenden düşük çıktı",b:"2",h:"Performans: internal, technical."},
+ {t:"Testlerde kalite hataları çıktı",b:"2",h:"Kalite: internal, technical."}],
+ explain:"Önce “ekibin kontrolünde mi?” (değilse external), sonra “teknik mi?” diye sor."});
+
+mcq($("mc2"),[
+ {q:"Identify Risks sürecinin ana çıktısı nedir?",o:["Risk register","Risk management plan","Probability and impact matrix","Contingency reserve"],w:"Identify Risks risk register'ı oluşturur; kalan 4 süreç bu register olmadan yapılamaz.",x:{1:"Risk management plan, Plan Risk Management'ın çıktısıdır."}},
+ {q:"Risk register için hangisi doğrudur?",o:["Tüm risk süreci için tek bir belgedir; sonraki her süreçte güncellenir","Yalnızca proje bitince doldurulur","Yalnızca yüksek (high) riskleri içerir","Her süreç için ayrı bir register açılır"],w:"Hocanın tarifi: “one document for the whole risk management process that will be constantly updated”."},
+ {q:"Hangisi hocanın listesinde bir risk bulma (Identify Risks) aracı DEĞİLDİR?",o:["Expected monetary value analysis","Cause and effect diagram","SWOT analysis","Brainstorming"],w:"EMV, Perform Quantitative Risk Analysis'in aracıdır. Diğerleri Identify Risks araçlarıdır.",x:{1:"Cause and effect diagram, Identify Risks'teki diagramming technique'lerden biridir.",2:"SWOT, Identify Risks araçlarından biridir.",3:"Brainstorming, information gathering tekniklerinden biridir."}}]);
+
+/* ---------- Durak 3: olasılık-etki matrisi ---------- */
+const PROB=[0.9,0.7,0.5,0.3,0.1],IMP=[0.05,0.1,0.2,0.4,0.8],IMPN=["Very low","Low","Moderate","High","Very high"];
+function rscore(p,i){return Math.round(p*i*1000)/1000}
+function rclass(s){return s<=0.05?"L":(s<0.18?"M":"H")}
+const CN={L:"Low",M:"Medium",H:"High"};
+function tr(x){return String(x).replace(".",",")}
+(function(){
+  const id="pim";reg(id);
+  const R=[
+    {k:"T1",t:"Balon turu rüzgâr yüzünden iptal (gezinin asıl amacı)",p:0.3,i:0.8},
+    {k:"T2",t:"Araba yolda bozulur",p:0.1,i:0.8},
+    {k:"T3",t:"Otelde oda karışıklığı",p:0.3,i:0.1},
+    {k:"T4",t:"Trafikte 1 saat gecikme",p:0.9,i:0.05},
+    {k:"T5",t:"Bir arkadaş son anda gelemez",p:0.3,i:0.4},
+    {k:"T6",t:"Yağmur, açık hava yürüyüşü iptal",p:0.7,i:0.2}];
+  const pos={};let sel=null,done=false;
+  const chipBox=$("pimchips"),tab=$("pimtab"),msg=$("pimmsg"),info=$("piminfo");
+  const chips={};
+  R.forEach(r=>{const b=document.createElement("button");b.className="rchip";
+    b.innerHTML="<b>"+r.k+"</b>"+r.t+" · olasılık "+tr(r.p)+" · etki "+tr(r.i);
+    b.onclick=()=>{if(done)return;if(sel===r.k){sel=null}else{sel=r.k}
+      Object.values(chips).forEach(c=>c.classList.remove("sel"));if(sel)b.classList.add("sel")};
+    chips[r.k]=b;chipBox.appendChild(b)});
+  let h="<tr><th>Probability ↓</th><th colspan='5'>Threats: Impact →</th></tr>";
+  PROB.forEach(p=>{h+="<tr><th>"+tr(p)+"</th>";IMP.forEach(i=>{const s=rscore(p,i);h+="<td class='cell "+rclass(s)+"' data-p='"+p+"' data-i='"+i+"'><div class='sc'></div><div class='tk'></div></td>"});h+="</tr>"});
+  h+="<tr><th>Impact</th>"+IMP.map((i,k)=>"<th>"+tr(i)+"<br><small>"+IMPN[k]+"</small></th>").join("")+"</tr>";
+  tab.innerHTML=h;
+  const cells=[...tab.querySelectorAll("td.cell")];
+  function draw(){cells.forEach(c=>{const p=+c.dataset.p,i=+c.dataset.i;
+    c.querySelector(".tk").innerHTML=R.filter(r=>pos[r.k]&&pos[r.k][0]===p&&pos[r.k][1]===i).map(r=>"<span class='tok' data-k='"+r.k+"'>"+r.k+"</span>").join("")})}
+  cells.forEach(c=>{c.onclick=()=>{const p=+c.dataset.p,i=+c.dataset.i,s=rscore(p,i),cl=rclass(s);
+    if(sel&&!done){pos[sel]=[p,i];chips[sel].classList.remove("sel","ok","bad");sel=null;msg.textContent="";draw();return}
+    info.innerHTML="Bu hücre: olasılık <b>"+tr(p)+"</b> × etki <b>"+tr(i)+"</b> = <b>"+tr(s)+"</b> → <span class='badge "+cl+"'>"+CN[cl]+"</span>"+(cl==="L"?" (≤ 0,05)":cl==="M"?" (0,06–0,17 arası)":" (≥ 0,18)")}});
+  function colorize(on){if(!on){cells.forEach(c=>{c.classList.remove("on");c.querySelector(".sc").textContent=""});return}
+    cells.forEach((c,k)=>setTimeout(()=>{c.querySelector(".sc").textContent=tr(rscore(+c.dataset.p,+c.dataset.i));c.classList.add("on")},k*60))}
+  let colored=false;
+  $("pimcol").onclick=()=>{colored=!colored;colorize(colored);$("pimcol").textContent=colored?"Renkleri gizle":"Eşikleri uygula (renklendir)"};
+  $("pimrst").onclick=()=>{if(done)return;for(const k in pos)delete pos[k];sel=null;Object.values(chips).forEach(c=>c.classList.remove("sel","ok","bad"));msg.textContent="";draw()};
+  $("pimchk").onclick=()=>{const left=R.filter(r=>!pos[r.k]);const wrong=R.filter(r=>pos[r.k]&&(pos[r.k][0]!==r.p||pos[r.k][1]!==r.i));
+    R.forEach(r=>{if(!pos[r.k])return;const ok=!wrong.includes(r);chips[r.k].classList.toggle("ok",ok);chips[r.k].classList.toggle("bad",!ok)});
+    tab.querySelectorAll(".tok").forEach(t=>{const r=R.find(x=>x.k===t.dataset.k);t.classList.toggle("ok",!wrong.includes(r));t.classList.toggle("bad",wrong.includes(r))});
+    if(!left.length&&!wrong.length){done=true;win(id);if(!colored){colored=true;colorize(true);$("pimcol").textContent="Renkleri gizle"}
+      const rank=R.map(r=>({...r,s:rscore(r.p,r.i)})).sort((a,b)=>b.s-a.s);
+      msg.className="msg ok";msg.innerHTML="✅ Hepsi doğru yerde! Şimdi skora göre sıralayalım (öncelik listesi):<ol>"+rank.map(r=>"<li><b>"+r.k+"</b> "+r.t+": "+tr(r.p)+" × "+tr(r.i)+" = <b>"+tr(r.s)+"</b> <span class='badge "+rclass(r.s)+"'>"+CN[rclass(r.s)]+"</span></li>").join("")+"</ol>Dikkat: T4 (trafik) en olası risk ama sondan ikinci, çünkü etkisi çok küçük. T2 (araba) çok az olası ama etkisi büyük olduğu için orta seviyede."}
+    else{msg.className="msg bad";msg.innerHTML=(left.length?left.length+" risk yerleştirilmedi. ":"")+(wrong.length?"Yanlış yerde: <ul>"+wrong.map(r=>"<li><b>"+r.k+"</b>: satır = olasılık "+tr(r.p)+", sütun = etki "+tr(r.i)+"</li>").join("")+"</ul>Doğru yeri bulmak için önce satıra (olasılık), sonra sütuna (etki) bak.":"")}};
+})();
+
+calc($("calc1"),{id:"cs",items:[
+ {t:"Olasılık <b>0,7</b>, etki <b>0,4</b> (high). Risk skoru kaç?",a:0.28,w:"0,7 × 0,4 = 0,28. Eşik 0,18'in üstünde: <b>High</b>.",h:"Risk score = Probability × Impact"},
+ {t:"Olasılık <b>0,3</b>, etki <b>0,2</b> (moderate). Risk skoru kaç?",a:0.06,w:"0,3 × 0,2 = 0,06. 0,06–0,17 arası: <b>Medium</b>.",h:"0,3 × 0,2"},
+ {t:"Olasılık <b>0,9</b>, etki <b>0,2</b>. Risk skoru kaç?",a:0.18,w:"0,9 × 0,2 = 0,18. Eşik “≥ 0,18” olduğu için tam sınırda ama <b>High</b>.",h:"0,9 × 0,2"}]});
+
+selects($("sel2"),{id:"sel2",choices:["Low","Medium","High"],rows:[
+ {t:"Olasılık 0,9 × etki 0,2",a:"High",h:"0,9 × 0,2 = 0,18 → ≥ 0,18 olduğu için High."},
+ {t:"Olasılık 0,9 × etki 0,1",a:"Medium",h:"0,9 × 0,1 = 0,09 → Medium."},
+ {t:"Olasılık 0,1 × etki 0,8",a:"Medium",h:"0,1 × 0,8 = 0,08 → Medium. Az olası ama etkisi çok büyük."},
+ {t:"Olasılık 0,3 × etki 0,8",a:"High",h:"0,3 × 0,8 = 0,24 → High."},
+ {t:"Olasılık 0,5 × etki 0,1",a:"Low",h:"0,5 × 0,1 = 0,05 → hocanın matrisinde yeşil, Low."},
+ {t:"Olasılık 0,7 × etki 0,05",a:"Low",h:"0,7 × 0,05 = 0,035 → Low."},
+ {t:"Olasılık 0,3 × etki 0,4",a:"Medium",h:"0,3 × 0,4 = 0,12 → Medium."}]});
+
+mcq($("mc3"),[
+ {q:"Perform Qualitative Risk Analysis'in asıl amacı nedir?",o:["Riskleri sıralamak ve önceliklendirmek (rank and prioritize)","Her riske kesin bir para değeri vermek","Risklere yanıt stratejisi seçmek","Yeni riskleri bulmak"],w:"Hızlı yapılır; doğru risklere doğru önemi vermek için kısa bir liste çıkarır.",x:{1:"Para değeri vermek quantitative analizin (EMV) işidir."}},
+ {q:"Olasılığı 0,9 olan bir risk her zaman “high” mıdır?",o:["Hayır; skor olasılık × etkidir, etki çok küçükse skor düşük kalır","Evet; olasılık 0,5'ten büyükse risk high'dır","Evet; olasılık tek başına belirler","Hayır; yalnızca etki belirler"],w:"Örnek: 0,9 × 0,05 = 0,045 → Low."}]);
+
+/* ---------- Durak 4 ---------- */
+(function(){const svg=$("trsvg"),amt=3000;const boxes=[];
+  for(let k=0;k<10;k++){const g=S("g",{});const r=S("rect",{x:20+k*57,y:14,width:48,height:48,rx:8,fill:"#7c9be6"});const t=S("text",{x:44+k*57,y:44,"text-anchor":"middle","font-size":20},"🎈");
+    g.append(r,t);svg.appendChild(g);boxes.push([r,t]);svg.appendChild(S("text",{x:44+k*57,y:80,"text-anchor":"middle","font-size":11,fill:"#8a93a1"},(k+1)+". gezi"))}
+  const lbl=S("text",{x:20,y:108,"font-size":13,fill:"#1d2330"});svg.appendChild(lbl);
+  function up(){const n=+$("trp").value,p=n/10;boxes.forEach(([r,t],k)=>{const bad=k<n;r.setAttribute("fill",bad?"#ff8a80":"#7c9be6");t.textContent=bad?"❌":"🎈"});
+    lbl.textContent="Kırmızı = balon iptal (kayıp 3.000 TL)";
+    $("trtxt").innerHTML="Olasılık <b>"+tr(p)+"</b>: 10 geziden "+n+" tanesinde iptal → toplam kayıp "+(n*amt).toLocaleString("tr-TR")+" TL → gezi başına ortalama <b>"+(n*amt/10).toLocaleString("tr-TR")+" TL</b>. Formülle: EMV = "+tr(p)+" × 3.000 = <b>"+(p*amt).toLocaleString("tr-TR")+" TL</b>. Aynı sayı!"}
+  $("trp").oninput=up;up()})();
+
+(function(){const id="emvt";reg(id);
+  const rows=[["1. DELIVERABLE A"],["1.1 Work Package A"],["Risk A",0.35,20000],["Risk B",0.25,15000],["1.2 Work Package B"],["Risk C",0.40,10000],["1.3 Work Package C"],["Risk D",0.25,10000],
+    ["1.4 Work Package D"],["Risk E",0.20,50000],["1.5 Work Package E"],["Risk F",0.15,50000],["Risk G",0.20,50000],["1.6 Work Package F"],["Risk H",0.25,100000],["Risk I",0.25,100000],["Risk J",0.20,20000]];
+  const tab=$("emvtab"),msg=$("emvmsg");let n=0,h="<tr><th>Item</th><th>Risk name</th><th>Risk probability</th><th>Amount at stake ($)</th><th>Expected monetary value ($)</th></tr>";
+  const ans=[];
+  rows.forEach(r=>{if(r.length===1){h+="<tr class='grp'><td colspan='5'>"+r[0]+"</td></tr>";return}
+    n++;const e=Math.round(r[1]*r[2]);ans.push({e,name:r[0]});
+    h+="<tr><td>"+n+"</td><td>"+r[0]+"</td><td class='num'>"+tr(r[1].toFixed(2))+"</td><td class='num'>"+r[2].toLocaleString("tr-TR")+"</td><td class='num'><input type='text' inputmode='numeric' data-k='"+(n-1)+"'></td></tr>"});
+  const total=ans.reduce((a,b)=>a+b.e,0);
+  h+="<tr class='grp'><td colspan='4'>TOTAL EMV ($)</td><td class='num'><input type='text' inputmode='numeric' id='emvtot'></td></tr>";
+  tab.innerHTML=h;
+  const parse=v=>{const d=String(v).replace(/[^0-9]/g,"");return d===""?NaN:Number(d)};
+  const ins=[...tab.querySelectorAll("input[data-k]")],tot=$("emvtot");let solved=false;
+  function chk(){let okc=0;ins.forEach(inp=>{const v=parse(inp.value),a=ans[+inp.dataset.k].e;if(inp.value===""){inp.className="";return}const ok=v===a;inp.className=ok?"ok":"bad";if(ok)okc++});
+    const tv=parse(tot.value);if(tot.value!=="")tot.className=tv===total?"ok":"bad";else tot.className="";
+    if(okc===ins.length&&tv===total){if(!solved){solved=true;win(id);bars()}msg.className="msg ok";msg.innerHTML="✅ Tablo tamam! Total EMV = <b>98.750 $</b>, hocanın slaytıyla aynı. En büyük EMV'ler Risk H ve Risk I (25.000 $): olasılıkları düşük (0,25) ama ortadaki para çok büyük."}
+    else{msg.className="msg";msg.innerHTML=okc+" / "+ins.length+" satır doğru"+(tot.value!==""&&tv!==total?" · Toplam henüz tutmuyor: bütün EMV'leri topla.":"")}}
+  ins.concat([tot]).forEach(i=>i.oninput=chk);
+  function bars(){const svg=$("emvbar");svg.style.display="block";svg.innerHTML="";const max=25000,X=v=>110+v/max*440;
+    svg.appendChild(S("text",{x:10,y:16,"font-size":13,"font-weight":700},"EMV'ler (büyükten küçüğe): dikkat en çok nereye?"));
+    ans.map((a,k)=>({...a,k})).sort((a,b)=>b.e-a.e).forEach((a,k)=>{const y=28+k*22;
+      svg.appendChild(S("text",{x:10,y:y+14,"font-size":12},a.name));
+      const r=S("rect",{class:"b",x:110,y,width:0,height:16,rx:3,fill:a.e>=25000?"#ff8a80":a.e>=10000?"#ffe27a":"#7c9be6"});svg.appendChild(r);
+      setTimeout(()=>r.setAttribute("width",X(a.e)-110),50+k*60);
+      svg.appendChild(S("text",{x:X(a.e)+6,y:y+13,"font-size":12,fill:"#5d6675"},a.e.toLocaleString("tr-TR")+" $"))})}
+})();
+
+calc($("calc2"),{id:"cp",items:[
+ {t:"Hocanın tablosunda <b>Work Package F</b>'nin (Risk H, I, J) toplam EMV'si kaç $?",a:54000,w:"25.000 + 25.000 + 4.000 = 54.000 $. En riskli iş paketi F.",h:"Önce H, I ve J'nin EMV'lerini bul, sonra topla."},
+ {t:"Bizim projede <b>R1</b>: olasılık 0,4, etki 8 kişi-saat. Beklenen değer kaç kişi-saat?",a:3.2,w:"0,4 × 8 = 3,2 kişi-saat.",h:"EMV = probability × amount at stake (burada saat)"},
+ {t:"<b>R2</b>: olasılık 0,1, etki 162 kişi-saat. Beklenen değer kaç?",a:16.2,w:"0,1 × 162 = 16,2 kişi-saat.",h:"0,1 × 162"},
+ {t:"Contingency reserve = R1 + R2. Planlanan iş 848 kişi-saat. <b>Cost baseline</b> kaç kişi-saat?",a:867.4,w:"Rezerv 3,2 + 16,2 = 19,4. Baseline = 848 + 19,4 = 867,4 kişi-saat.",h:"Önce rezervi bul (3,2 + 16,2), sonra 848'e ekle."}]});
+
+mcq($("mc4"),[
+ {q:"EMV formülü hangisidir?",o:["Risk probability × amount at stake","Amount at stake − probability","Probability × impact score (0,05–0,80)","Toplam bütçe × olasılık"],w:"Hocanın tablosu: Risk A = 0,35 × 20.000 = 7.000 $.",x:{2:"Bu qualitative analizdeki risk score'dur; EMV'de etki para olarak yazılır."}},
+ {q:"Perform Quantitative Risk Analysis için hangisi doğrudur?",o:["Qualitative analizde sıralanan risklere sayısal (ör. parasal) değer verir ve risk register'ı günceller","Bütün riskleri low/medium/high diye hızlıca sınıflar","Riskleri ilk kez bulan süreçtir","Monitoring & Controlling grubundadır"],w:"Sonuçları Plan Risk Responses ve Monitor and Control Risks'te kullanılır."}]);
+
+/* ---------- Durak 5 ---------- */
+buckets($("bk2"),{id:"bk2",buckets:["Yalnızca tehditler (threats)","Yalnızca fırsatlar (opportunities)","İkisinde de"],items:[
+ {t:"Avoid",b:"0",h:"Avoid tehdidi ortadan kaldırır: threats."},
+ {t:"Transfer",b:"0",h:"Transfer tehdidin sonucunu başkasına verir: threats."},
+ {t:"Mitigate",b:"0",h:"Mitigate tehdidin olasılığını ya da etkisini azaltır: threats."},
+ {t:"Exploit",b:"1",h:"Exploit fırsatı kesinleştirir: opportunities."},
+ {t:"Share",b:"1",h:"Share fırsatı bir ortakla paylaşır: opportunities."},
+ {t:"Enhance",b:"1",h:"Enhance fırsatın olasılığını ya da etkisini artırır: opportunities."},
+ {t:"Accept",b:"2",h:"Accept iki listede de var."}],
+ explain:"Tehdit: avoid, transfer, mitigate, accept. Fırsat: exploit, share, enhance, accept."});
+
+selects($("sel3"),{id:"sel3",choices:["Avoid","Transfer","Mitigate","Accept","Exploit","Share","Enhance"],rows:[
+ {t:"Fırtına bekleniyor; gezi başka hafta sonuna alındı, risk tamamen kalktı.",a:"Avoid",h:"Plan değişti, risk sıfırlandı: Avoid."},
+ {t:"Şirket, yangın riskine karşı sigorta yaptırdı.",a:"Transfer",h:"Sonuç sigorta şirketine geçti: Transfer."},
+ {t:"Zor bir modülün yapımı sabit fiyatlı sözleşmeyle uzman bir firmaya verildi.",a:"Transfer",h:"Riskin sonucu sözleşmeyle başka bir tarafa geçti: Transfer."},
+ {t:"Kayıtlar her gün kontrol ediliyor, script bozulursa aynı gün uyarlanıyor (bizim R1).",a:"Mitigate",h:"Etkiyi küçültüyor ama riski yok etmiyor: Mitigate."},
+ {t:"Yola çıkmadan araba servise götürüldü; bozulma olasılığı düştü.",a:"Mitigate",h:"Olasılık azaldı ama sıfır olmadı: Mitigate."},
+ {t:"Biraz yağmur olabilir; bir şey yapılmıyor, olursa şemsiye alınacak.",a:"Accept",h:"Hiçbir önlem yok, olursa karşılanacak: Accept."},
+ {t:"Otelin bugünkü erken rezervasyon indirimi hemen kullanıldı; indirim kesinleşti.",a:"Exploit",h:"Fırsatın kesin olması sağlandı: Exploit."},
+ {t:"İki şirket büyük bir ihaleye ortak girip kazancı paylaşıyor.",a:"Share",h:"Fırsat bir ortakla paylaşıldı: Share."},
+ {t:"Ücretsiz oda yükseltmesi şansını artırmak için erken giriş yapıldı.",a:"Enhance",h:"Fırsatın olasılığı arttı (kesinleşmedi): Enhance."},
+ {t:"Proje erken biterse bonus var; işe ek kişi verilerek erken bitme ihtimali artırıldı.",a:"Enhance",h:"Fırsatın olasılığı artırıldı: Enhance."}]});
+
+mcq($("mc5"),[
+ {q:"Hocanın örneği: “Yangına karşı sigorta parasını bulmak, para sıkıntısı olan dönemde finansal bir risk oluşturabilir.” Bu ne tür risktir?",o:["Secondary risk","Residual risk","Unknown unknown","External risk"],w:"Secondary risk: seçilen yanıtın (sigorta = transfer) uygulanmasından doğan yeni risk.",x:{1:"Residual risk, yanıttan sonra kalan risktir; burada ise yanıtın kendisi yeni bir risk doğuruyor."}},
+ {q:"Residual risk nedir?",o:["Risk yanıtı planlandıktan sonra da kalan risk","Yanıtın uygulanmasından doğan yeni risk","Hiç bulunamayan risk","Gerçekleşmiş risk"],w:"Kabul edilen riskler de residual'dır; onlar için contingency plan hazırlanabilir."},
+ {q:"Plan Risk Responses'un sonucunda çıkan plan için hangisi doğrudur?",o:["Uygulanabilirdir (actionable): görevleri ve sorumlulukları belirli ekip üyelerine atar","Genel ve üst düzeydir, kişi adı içermez","Identify Risks'ten önce yapılır","Yalnızca fırsatları kapsar"],w:"Slayt: “The resulting plan is actionable… assigns specific tasks and responsibilities to specific team members.”",x:{1:"Genel ve üst düzey olan, Plan Risk Management'ın çıktısı olan risk management plan'dır."}}]);
+
+/* ---------- Durak 6: mini risk register ---------- */
+(function(){const RR=[
+  {r:"Kritik bir uzmanın projeden ayrılması",d:"Takvimde 2 ay gecikme",A:50000,B:0.3,act:"İş, uzmana bağlı olmayan bir yöntemle yapılacak şekilde plan değişti",C:50000,D:0,s:"Avoidance"},
+  {r:"Sunucunun geç teslim edilmesi",d:"Kurulum gecikir",A:30000,B:0.4,act:"Sipariş erken veriliyor, yedek tedarikçi ayarlandı",C:20000,D:0.1,s:"Mitigation"},
+  {r:"Testlerde başarısızlık",d:"Yeniden çalışma",A:30000,B:0.7,act:"Testten önce kod incelemesi ve ara testler eklendi",C:10000,D:0.2,s:"Mitigation"},
+  {r:"Ekipmanın hasar görmesi",d:"Yeni ekipman alınır",A:40000,B:0.2,act:"Sigorta yaptırıldı; hasarın çoğunu sigorta öder, bize 5.000 kalır",C:5000,D:0.2,s:"Transference"},
+  {r:"Döviz kurunun artması",d:"Lisans pahalanır",A:10000,B:0.5,act:"Hiçbir önlem alınmıyor; olursa bütçeden karşılanacak",C:10000,D:0.5,s:"Acceptance"}];
+  const opts=["Avoidance","Transference","Mitigation","Acceptance"];
+  const fm=v=>v.toLocaleString("tr-TR");
+  let h="<tr><th>Risk</th><th>Description of impact</th><th>Monetary impact<small>A</small></th><th>Probability<small>B</small></th><th>EMV<small>A×B</small></th><th>Response (yapılan iş → strateji)</th><th>New monetary impact<small>C</small></th><th>New probability<small>D</small></th><th>EMV2<small>C×D</small></th><th></th></tr>";
+  RR.forEach((x,k)=>{reg("rr"+k);h+="<tr data-k='"+k+"'><td>"+x.r+"</td><td>"+x.d+"</td><td class='num'>"+fm(x.A)+"</td><td class='num'>"+tr(x.B)+"</td><td><input type='text' inputmode='numeric' class='e1'></td><td><small>"+x.act+"</small><br><select class='st'><option value=''>seç…</option>"+opts.map(o=>"<option>"+o+"</option>").join("")+"</select></td><td class='num'>"+fm(x.C)+"</td><td class='num'>"+tr(x.D)+"</td><td><input type='text' inputmode='numeric' class='e2'></td><td><button class='btn primary'>Kontrol</button></td></tr>"});
+  $("rrtab").innerHTML=h;
+  const parse=v=>{const d=String(v).replace(/[^0-9]/g,"");return d===""?NaN:Number(d)};
+  const msg=$("rrmsg");
+  $("rrtab").querySelectorAll("tr[data-k]").forEach(row=>{const k=+row.dataset.k,x=RR[k];
+    row.querySelector("button").onclick=()=>{const e1=row.querySelector(".e1"),e2=row.querySelector(".e2"),st=row.querySelector(".st");
+      const a1=Math.round(x.A*x.B),a2=Math.round(x.C*x.D);
+      const o1=parse(e1.value)===a1,o2=parse(e2.value)===a2,o3=st.value===x.s;
+      e1.className=o1?"ok":"bad";e2.className=o2?"ok":"bad";st.className=o3?"ok":"bad";
+      if(o1&&o2&&o3){win("rr"+k);msg.className="msg ok";msg.innerHTML="✅ “"+x.r+"” satırı doğru. EMV "+fm(a1)+" → yanıttan sonra EMV2 "+fm(a2)+"."+(k===0?" Olasılık 0'a indiği için risk tamamen kalktı: avoidance.":k===3?" Transfer olasılığı değiştirmedi, bize kalan etkiyi küçülttü.":k===4?" Accept'te hiçbir şey değişmez: EMV2 = EMV.":" Olasılık ve etki azaldı ama sıfır olmadı: mitigation. Kalan 2.000 residual risk.")}
+      else{msg.className="msg bad";msg.innerHTML="❌ “"+x.r+"” satırında: "+[o1?"":"EMV = A × B = "+fm(x.A)+" × "+tr(x.B),o3?"":"Strateji: risk tamamen kalktı mı (avoid), başkasına mı geçti (transfer), azaldı mı (mitigate), hiçbir şey yapılmadı mı (accept)?",o2?"":"EMV2 = C × D"].filter(Boolean).join(" · ")}}})})();
+
+mcq($("mc6"),[
+ {q:"Contingency response ile workaround arasındaki fark nedir?",o:["Contingency önceden planlanır; workaround beklenmeyen bir olay olunca plansız üretilir","Workaround önceden planlanır; contingency plansızdır","İkisi aynı şeydir","Contingency yalnızca fırsatlar için kullanılır"],w:"Slayt: “Whereas contingency responses are developed in advance, workarounds are unplanned responses…”"},
+ {q:"Contingency planların tetikleyici koşullarını (trigger conditions) izlemek hangi sürecin işidir?",o:["Monitor and Control Risks","Plan Risk Management","Identify Risks","Perform Qualitative Risk Analysis"],w:"Monitor and Control Risks: yeni riskleri bulur, eski riskleri izler ve yeniden analiz eder, tetikleyicileri ve residual riskleri izler, yanıtları gözden geçirir."}]);
+
+/* ---------- Karışık test ---------- */
+mcq($("mc7"),[
+ {q:"Bir riskin olasılığı 0,2, ortadaki para 40.000 $. EMV kaç?",o:["8.000 $","40.200 $","20.000 $","200.000 $"],w:"0,2 × 40.000 = 8.000 $."},
+ {q:"Olasılık 0,5, etki 0,4. Hocanın eşiklerine göre risk seviyesi?",o:["High (0,20)","Medium (0,20)","Low (0,20)","Medium (0,90)"],w:"0,5 × 0,4 = 0,20 ≥ 0,18 → High.",x:{3:"Olasılık ile etki toplanmaz, çarpılır."}},
+ {q:"Kalan dört risk sürecinin yapılabilmesi için önce hangi belge gerekir?",o:["Risk register","RAM","Contingency plan","EMV tablosu"],w:"Identify Risks register'ı oluşturur; diğer süreçler onu kullanıp günceller."},
+ {q:"Proje ekibinin kontrolü dışında olan risklere ne denir?",o:["External risks","Internal technical risks","Internal non-technical risks","Residual risks"],w:"Ör. yasal düzenlemeler, devlet, piyasa değişimleri. Bizde: EPDK'nın izin vermemesi."},
+ {q:"Fırsatın olasılığını artırmaya yönelik strateji hangisidir?",o:["Enhance","Exploit","Mitigate","Share"],w:"Enhance artırır; exploit kesinleştirir; mitigate tehditler için azaltır; share bir ortakla paylaşır.",x:{1:"Exploit fırsatı kesinleştirir (olasılığı 1'e çıkarır); sadece “artırmak” enhance'tir.",2:"Mitigate tehditler içindir ve azaltır."}},
+ {q:"Hangisi “known unknown” için doğrudur?",o:["Risk bulunabilir, analiz edilebilir ve yönetilebilir","Her şey kesindir, risk yönetimine gerek yoktur","Risk ne bulunabilir ne analiz edilebilir","Yalnızca fırsatlar için geçerlidir"],w:"Risk yönetimi known unknown'larla yapılır."},
+ {q:"Beklenmeyen bir olay olunca ekip oracıkta bir çözüm buldu. Buna ne denir?",o:["Workaround","Contingency response","Mitigation","Risk transfer"],w:"Plansız ve beklenmeyen olay için: workaround."},
+ {q:"Bizim projede kişi-saatle hesaplanan contingency reserve (19,4) hangi tekniğin uygulamasıdır?",o:["Expected monetary value (EMV) analysis","Probability and impact matrix","SWOT analysis","Brainstorming"],w:"Olasılık × etki (kişi-saat): 0,4 × 8 + 0,1 × 162 = 19,4. Para yerine saatle uygulanmış EMV."}]);
+</script>
+</body>
+</html>
