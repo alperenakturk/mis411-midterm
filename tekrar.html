@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIS411 · Hata tekrarı: 1-3. ders</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.f{background:#eef8f1;border-left:4px solid var(--ok);padding:8px 12px;border-radius:6px;margin:8px 0;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.7}
+.trap{background:#fdeeee;border-left:4px solid var(--bad);padding:7px 11px;border-radius:6px;margin:8px 0;font-size:15px}
+.card ul{margin:4px 0;padding-left:20px}.card li{margin:3px 0}
+</style>
+</head>
+<body data-page="tekrar">
+<header class="top"><div class="in">
+  <h1><a class="home" href="index.html">← Ana sayfa</a>Hata tekrarı: 1-3. ders</h1>
+  <nav><a href="#t1">1 SS/FF</a><a href="#t2">2 Süreçler</a><a href="#t3">3 Tahmin</a><a href="#t4">4 WBS</a><a href="#t5">5 Kısaltma</a><a href="#t6">6 EVM</a><a href="#t7">7 Bağımlılık</a></nav>
+  <div class="prog"><div class="bar"><i id="pb"></i></div><span id="pn">0 / 0</span></div>
+</div></header>
+<main>
+
+<section id="t0">
+<div class="card lesson intro">
+  <div class="kicker">Tekrar · ~20 dk</div>
+  <h2>İlk üç derste en çok karıştırılan 7 nokta</h2>
+  <p>Her bölümde önce kısa bir hatırlatma, sonra <b>yeni</b> sorular var. Eski sorular tekrar sorulmuyor, aynı fikir farklı sayılarla ve farklı cümlelerle geliyor. Yine yanlış yaparsan <b>📌 Hatanı kaydet</b>'e bas.</p>
+</div>
+</section>
+
+<section id="t1">
+<div class="kicker">1 · En önemlisi</div>
+<h2>SS / FF ve lag hesabı</h2>
+<div class="card lesson">
+<div class="f">FS+n → ES(B) = EF(A) + n<br>SS+n → ES(B) = <b>ES</b>(A) + n<br>FF+n → EF(B) = <b>EF</b>(A) + n → ES(B) = EF(B) − süre<br>Lag = +n · Lead = −n</div>
+<div class="trap">⚠️ İlk harf A'nın, ikinci harf B'nin hangi ucu olduğunu gösterir. Lag hep <b>eklenir</b>. Birden çok öncül varsa <b>en büyüğünü</b> al.</div>
+</div>
+<div class="card ex"><span class="tag">Hesap</span><h3>Sayıyı yaz, Enter'a bas</h3><div id="c1"></div></div>
+<div class="card ex"><span class="tag">Şıklı</span><h3>Kavram</h3><div id="q1"></div></div>
+</section>
+
+<section id="t2">
+<div class="kicker">2</div>
+<h2>Hangi iş hangi süreçte?</h2>
+<div class="card lesson">
+<div class="f">Time: Define Activities → Sequence Activities → Estimate Durations → Develop Schedule → Control Schedule<br>(böl → ok çiz → süre → tarih → kontrol)</div>
+<ul>
+<li><b>Network diagram</b> → Sequence Activities (üzerinde tarih yok)</li>
+<li><b>Tarihler, schedule baseline, CPM</b> → Develop Schedule</li>
+<li><b>Decomposition</b> (iş paketini aktivitelere bölmek) → Define Activities. Takvim analizi tekniği değildir.</li>
+<li><b>Herhangi bir baseline değişikliği</b> → Perform Integrated Change Control</li>
+<li>Cost: tahmin → <b>Estimate Costs</b> · topla ve yay, cost baseline → <b>Determine Budget</b> · EVM, EAC/ETC → <b>Control Costs</b></li>
+</ul>
+</div>
+<div class="card ex"><span class="tag">Sıralama</span><h3>Time süreçlerini sıraya koy</h3><div id="o2"></div></div>
+<div class="card ex"><span class="tag">Şıklı</span><h3>Hangi süreç?</h3><div id="q2"></div></div>
+</section>
+
+<section id="t3">
+<div class="kicker">3</div>
+<h2>Analogous mı, bottom-up mı?</h2>
+<div class="card lesson">
+<ul>
+<li><b>Analogous (top-down):</b> benzer eski projeye bakar. Hızlı, ucuz, az doğru; proje başında, bilgi azken kullanılır.</li>
+<li><b>Bottom-up:</b> her aktiviteyi tek tek tahmin eder, yukarı toplar. En doğru ama yavaş; WBS ve aktiviteler hazır olmalı. Doğruluğu aktivitelerin büyüklüğüne ve karmaşıklığına bağlı.</li>
+</ul>
+<div class="trap">⚠️ "Tek tek / aktiviteler / topla" görürsen bottom-up. "Benzer / geçmiş proje" görürsen analogous.</div>
+</div>
+<div class="card ex"><span class="tag">Kutulara yerleştir</span><h3>Hangi tahmin tekniği?</h3><div id="b3"></div></div>
+<div class="card ex"><span class="tag">Şıklı</span><h3>Senaryo</h3><div id="q3"></div></div>
+</section>
+
+<section id="t4">
+<div class="kicker">4</div>
+<h2>Work package · activity · milestone · CPM sırası</h2>
+<div class="card lesson">
+<ul>
+<li><b>Work package:</b> WBS'in en alt seviyesi; teslimat, isim gibi durur. <b>Activity:</b> onu bitirmek için yapılacak iş, fiille başlar. <b>Milestone:</b> olay, süresi 0.</li>
+<li><b>CPM sırası:</b> ileri geçiş → <b>proje süresi</b> (en büyük EF) → geri geçiş (son işin LF'si = proje süresi) → float = LS − ES → float 0 = kritik yol.</li>
+</ul>
+</div>
+<div class="card ex"><span class="tag">Kutulara yerleştir</span><h3>Hangisi ne?</h3><div id="b4"></div></div>
+<div class="card ex"><span class="tag">Şıklı</span><h3>CPM</h3><div id="q4"></div></div>
+</section>
+
+<section id="t5">
+<div class="kicker">5</div>
+<h2>Crashing · fast tracking · resource leveling</h2>
+<div class="card lesson">
+<table class="t"><tr><th>Teknik</th><th>Ne yapar?</th><th>Bedeli</th></tr>
+<tr><td>Crashing</td><td>Kritik işe kaynak ekler</td><td><b>Maliyet</b> ↑</td></tr>
+<tr><td>Fast tracking</td><td>Sıralı işleri paralel yapar (yalnızca discretionary oklarda)</td><td><b>Risk ve rework</b> ↑</td></tr>
+<tr><td>Resource leveling</td><td>Kaynak yetmeyince işleri kaydırır</td><td>Süre ↑</td></tr></table>
+</div>
+<div class="card ex"><span class="tag">Kutulara yerleştir</span><h3>Hangisinin özelliği?</h3><div id="b5"></div></div>
+<div class="card ex"><span class="tag">Şıklı</span><h3>Senaryo</h3><div id="q5"></div></div>
+</section>
+
+<section id="t6">
+<div class="kicker">6</div>
+<h2>EVM: adlar, işaretler, VAC</h2>
+<div class="card lesson">
+<div class="f">PV = BCWS (…Work <b>Scheduled</b>) · EV = BCWP (…Work <b>Performed</b>) · AC = ACWP (<b>Actual</b>) · BAC = toplam bütçe<br>SV = EV − PV · CV = EV − AC (eksi = kötü)<br>SPI = EV / PV · CPI = EV / AC (&lt; 1 = kötü)<br>VAC (hoca) = EAC − BAC → <b>artı = bütçe aşılacak</b></div>
+<ul>
+<li><b>Cost baseline</b> = proje takvimi + aktivite maliyet tahminleri (planlanan harcamanın zamana yayılmış hali, S-curve). AC ve EV plana girmez, sonradan ölçülür.</li>
+</ul>
+</div>
+<div class="card ex"><span class="tag">Eşleştir</span><h3>Hangi tanım hangi sayı?</h3><div id="s6"></div></div>
+<div class="card ex"><span class="tag">Hesap</span><h3>PV = 200, EV = 160, AC = 180, BAC = 1.000</h3><div id="c6"></div></div>
+<div class="card ex"><span class="tag">Şıklı</span><h3>Yorum</h3><div id="q6"></div></div>
+</section>
+
+<section id="t7">
+<div class="kicker">7</div>
+<h2>Bağımlılık türleri</h2>
+<div class="card lesson">
+<ul>
+<li><b>Mandatory</b> (hard logic): işin doğası gereği zorunlu sıra ("yazılmadan test edilemez").</li>
+<li><b>Discretionary</b> (soft logic): ekibin tercihi, "başka türlü de yapılabilirdi". Fast tracking yalnızca bu oklarda yapılır.</li>
+<li><b>External</b>: proje dışı bir tarafa bağlı (izin, tedarikçi, devlet kurumu).</li>
+</ul>
+</div>
+<div class="card ex"><span class="tag">Şıklı</span><h3>Hangi bağımlılık?</h3><div id="q7"></div></div>
+<div class="pager"><a href="index.html"><small>⌂</small>Ana sayfa</a><a class="next" href="ozet.html"><small>→</small>Genel özet</a></div>
+</section>
+</main>
+
+<script src="assets/engine.js"></script>
+<script>
+/* 1 */
+calc($('c1'),{id:'tc1',items:[
+ {t:'X\'in ES\'i 4, EF\'i 9. Y, X\'e <b>SS3</b> ile bağlı. Y\'nin ES\'i kaç?',a:7,w:'SS → X\'in <b>başlangıcı</b>: 4 + 3 = 7.',h:'SS\'de A\'nın ES\'ine bak, lag\'i ekle.'},
+ {t:'K\'nin EF\'i 15. L, K\'ye <b>FF2</b> ile bağlı ve 4 gün sürüyor. L\'nin <b>ES</b>\'i kaç?',a:13,w:'FF → EF(L) = 15 + 2 = 17. ES = 17 − 4 = 13.',h:'Önce L\'nin EF\'ini bul (EF(K) + lag), sonra süreyi çıkar.'},
+ {t:'M\'nin iki öncülü var: P (0–8) FS ile, R (ES 2, EF 5) <b>SS4</b> ile. M\'nin ES\'i kaç?',a:8,w:'FS\'den 8, SS4\'ten 2 + 4 = 6. En büyüğü: 8.',h:'Her öncülden ayrı hesapla, en büyüğünü al.'},
+ {t:'A\'nın EF\'i 12. B, A\'ya <b>FS−2</b> (lead) ile bağlı. B\'nin ES\'i kaç?',a:10,w:'Lead öne almaktır: 12 − 2 = 10.',h:'Lead = −n.'},
+ {t:'A (ES 6, EF 14) ile B arasında <b>SS2</b>, C (EF 7) ile B arasında FS var. B\'nin ES\'i kaç?',a:8,w:'SS2: 6 + 2 = 8. FS: 7. En büyüğü 8.',h:'SS\'de A\'nın başlangıcı (6), FS\'de C\'nin bitişi (7).'}]});
+mcq($('q1'),[
+ {q:'B, A\'ya <b>FF5</b> ile bağlı. Hesapta A\'nın hangi tarihine bakılır, B\'nin hangisi bulunur?',o:['A\'nın EF\'i → B\'nin EF\'i','A\'nın ES\'i → B\'nin ES\'i','A\'nın EF\'i → B\'nin ES\'i','A\'nın ES\'i → B\'nin EF\'i'],w:'FF: Finish-to-Finish. Her iki harf de bitiş.'},
+ {q:'"A başladıktan 3 gün sonra B başlayabilir." Bu ilişki nasıl yazılır?',o:['SS + 3','FS + 3','FF + 3','SS − 3'],w:'İki başlangıç arasında bekleme: SS, lag +3.'}]);
+
+/* 2 */
+order($('o2'),{id:'to2',items:['Define Activities (aktivitelere böl)','Sequence Activities (okları çiz)','Estimate Activity Durations (süreleri tahmin et)','Develop Schedule (tarihleri koy)','Control Schedule (izle)'],explain:'Böl → ok çiz → süre → tarih → kontrol.',hint:'Network diagram tarihlerden önce gelir.'});
+mcq($('q2'),[
+ {q:'Ekip "veritabanı" iş paketini "tabloları tasarla", "indeksleri oluştur" diye aktivitelere bölüyor. Hangi süreç?',o:['Define Activities','Sequence Activities','Develop Schedule','Create WBS'],w:'İş paketini aktivitelere bölmek (decomposition) Define Activities\'tir. Create WBS ise teslimatları iş paketlerine kadar böler.'},
+ {q:'Schedule baseline hangi sürecin çıktısıdır?',o:['Develop Schedule','Sequence Activities','Define Activities','Control Schedule'],w:'Tarihler ve onaylı takvim Develop Schedule\'da çıkar.'},
+ {q:'Sponsor maliyet baseline\'ını %10 artırmak istiyor. Bu talep hangi süreçten geçer?',o:['Perform Integrated Change Control','Control Costs','Determine Budget','Estimate Costs'],w:'Baseline türü fark etmez: her baseline değişikliği Perform Integrated Change Control\'den geçer.'},
+ {q:'Hangisi Develop Schedule\'da kullanılan bir teknik <b>DEĞİLDİR</b>?',o:['Decomposition','Critical path method','Resource leveling','Fast tracking'],w:'Decomposition bölme tekniğidir (Create WBS, Define Activities).'},
+ {q:'Cost baseline (S-curve) hangi süreçte ortaya çıkar?',o:['Determine Budget','Estimate Costs','Control Costs','Develop Schedule'],w:'Determine Budget, tahminleri toplar ve zamana yayar.'},
+ {q:'Forecasting (EAC, ETC hesaplamak) hangi sürecin işidir?',o:['Control Costs','Estimate Costs','Determine Budget','Perform Integrated Change Control'],w:'EVM, variance analysis ve forecasting: hepsi Control Costs.'}]);
+
+/* 3 */
+buckets($('b3'),{id:'tb3',buckets:['Analogous (top-down)','Bottom-up'],items:[
+ {t:'Benzer eski projenin gerçek maliyetini temel alır',b:'0',h:'Geçmiş projeye bakmak = analogous.'},
+ {t:'Her aktiviteyi tek tek tahmin edip toplar',b:'1',h:'Tek tek topla = bottom-up.'},
+ {t:'Proje başında, bilgi azken kullanılır',b:'0',h:'Aktiviteler henüz yok, ancak analogous yapılabilir.'},
+ {t:'En doğru ama en zaman alıcı',b:'1',h:'Her aktiviteye ayrı bakıldığı için yavaş ama doğru.'},
+ {t:'Hızlı ve ucuz ama daha az doğru',b:'0',h:'Analogous kısa yoldur.'},
+ {t:'Doğruluğu aktivitelerin büyüklüğüne ve karmaşıklığına bağlı',b:'1',h:'Aktivitelerden söz ediyorsa bottom-up.'},
+ {t:'WBS ve aktivite listesi hazır olmalı',b:'1',h:'Toplamak için önce parçalar lazım.'}],explain:'Analogous = yukarıdan, geçmişe bakarak. Bottom-up = aşağıdan, tek tek.'});
+mcq($('q3'),[
+ {q:'PM, şirketin 2 yıl önce yaptığı benzer CRM projesinin maliyetini yeni projeye uyguluyor. Hangi teknik?',o:['Analogous (top-down) estimating','Bottom-up estimating','Three-point estimating','Parametric estimating'],w:'Geçmiş, benzer bir projeyi örnek almak analogous\'tur.'},
+ {q:'Ekip 48 aktivitenin her birine kişi-saat yazıp toplamı proje bütçesi yapıyor. Hangi teknik?',o:['Bottom-up estimating','Analogous estimating','ROM estimate','Reserve analysis'],w:'Tek tek tahmin edip toplamak bottom-up\'tır. Bizim projede de böyle yapıldı.'}]);
+
+/* 4 */
+buckets($('b4'),{id:'tb4',buckets:['Work package','Activity','Milestone'],items:[
+ {t:'Kullanıcı kılavuzu',b:'0',h:'Teslimat, isim gibi: work package.'},
+ {t:'Kılavuzun ekran görüntülerini çek',b:'1',h:'Fiil, yapılacak iş: activity.'},
+ {t:'Sponsor onayı alındı',b:'2',h:'Süresi 0 olan olay: milestone.'},
+ {t:'Test raporu',b:'0',h:'Teslimat: work package.'},
+ {t:'Test senaryolarını yaz',b:'1',h:'Yapılacak iş: activity.'},
+ {t:'Testler tamamlandı',b:'2',h:'Bir olay, süre 0: milestone.'}],explain:'İsim = teslimat (work package), fiil = iş (activity), "…ldı / tamamlandı" = olay (milestone).'});
+mcq($('q4'),[
+ {q:'Geri geçişe (backward pass) başlamak için önce neyi bilmen gerekir?',o:['Proje süresini (en büyük EF): son işin LF\'si buna eşittir','Her işin float\'ını','Kritik yolu','Her işin LS\'ini'],w:'Geri geçiş, proje süresinden geriye doğru gider. Float ve kritik yol en son bulunur.'},
+ {q:'Bir işin ES\'i 5, LS\'i 9. Ne anlama gelir?',o:['Float\'ı 4; 4 gün gecikse proje uzamaz','Kritik yoldadır','Proje 4 gün uzar','Float\'ı 14'],w:'Float = LS − ES = 4. Float\'ı 0 olmadığı için kritik değil.'}]);
+
+/* 5 */
+buckets($('b5'),{id:'tb5',buckets:['Crashing','Fast tracking','Resource leveling'],items:[
+ {t:'Maliyeti artırır',b:'0',h:'Ek kaynak = para.'},
+ {t:'Yeniden yapma (rework) riskini artırır',b:'1',h:'Paralel yapılan iş sonradan değişebilir.'},
+ {t:'Projeyi uzatabilir',b:'2',h:'İşler kaydırıldığı için.'},
+ {t:'Kritik işe fazla mesai ya da ek eleman',b:'0',h:'Kaynak eklemek crashing\'tir.'},
+ {t:'Sıralı işleri üst üste bindirir',b:'1',h:'Paralel yapmak fast tracking\'tir.'},
+ {t:'Aşırı yüklenmiş bir kişinin işlerini dengeler',b:'2',h:'Kaynağa göre kaydırmak resource leveling\'dir.'}],explain:'Para ↑ crashing · risk ↑ fast tracking · süre ↑ leveling.'});
+mcq($('q5'),[
+ {q:'Tasarım bitmeden kodlamaya başlandı. Sonra tasarım değişti, kodun bir kısmı çöpe gitti. Hangi teknik kullanılmıştı?',o:['Fast tracking','Crashing','Resource leveling','Lag eklemek'],w:'Paralel çalışmanın bedeli rework\'tür.'},
+ {q:'Projeyi kısaltmak gerekiyor ama bütçede hiç para yok. Hangisi denenebilir?',o:['Fast tracking','Crashing','Kritik olmayan işlere kaynak eklemek','Resource leveling'],w:'Crashing para ister. Fast tracking para istemez ama riski artırır. Resource leveling ise projeyi kısaltmaz, uzatabilir.'}]);
+
+/* 6 */
+selects($('s6'),{id:'ts6',choices:['PV','EV','AC','BAC'],rows:[
+ {t:'Budgeted Cost of Work Performed (BCWP)',a:'EV',h:'Performed = yapılan iş = EV.'},
+ {t:'Budgeted Cost of Work Scheduled (BCWS)',a:'PV',h:'Scheduled = planlanan = PV.'},
+ {t:'Actual Cost of Work Performed (ACWP)',a:'AC',h:'Actual = gerçek harcama = AC.'},
+ {t:'Projenin toplam bütçesi',a:'BAC',h:'Budget at Completion.'},
+ {t:'Bugüne kadar yapılan işin bütçedeki değeri',a:'EV',h:'Earned value: kazanılan değer.'},
+ {t:'Bugüne kadar gerçekten harcanan para',a:'AC',h:'Actual cost.'}]});
+calc($('c6'),{id:'tc6',items:[
+ {t:'SV kaç?',a:-40,w:'SV = EV − PV = 160 − 200 = −40 → takvimin gerisindeyiz.',h:'SV = EV − PV'},
+ {t:'CV kaç?',a:-20,w:'CV = EV − AC = 160 − 180 = −20 → bütçe aşılıyor.',h:'CV = EV − AC'},
+ {t:'CPI kaç? (ondalık, örn. 0.89)',a:0.89,w:'CPI = 160 / 180 = 0,888… ≈ 0,89 (< 1, kötü).',h:'CPI = EV / AC, iki basamağa yuvarla.'},
+ {t:'Sorun devam ederse (typical) EAC kaç? (BAC / CPI, CPI\'yı 160/180 al, tam sayıya yuvarla)',a:1125,w:'EAC = 1.000 / (160/180) = 1.125.',h:'1.000 × 180 / 160'},
+ {t:'Hocanın formülüyle VAC kaç?',a:125,w:'VAC = EAC − BAC = 1.125 − 1.000 = +125 → bütçeyi 125 aşacağız.',h:'VAC = EAC − BAC'}]});
+mcq($('q6'),[
+ {q:'Hocanın formülüyle VAC = EAC − BAC = <b>+1.500</b>. Anlamı nedir?',o:['Proje bittiğinde bütçeyi yaklaşık 1.500 aşmış olacağız','Bütçenin 1.500 altında kalacağız','Takvimin 1.500 gün gerisindeyiz','Bugüne kadar 1.500 harcadık'],w:'EAC, BAC\'tan büyük: tahmini harcama bütçeyi geçiyor. Hocanın VAC\'sinde artı = aşım.'},
+ {q:'Cost performance baseline nasıl kurulur?',o:['Aktivite maliyet tahminleri proje takvimine yayılarak','AC ile EV toplanarak','Yalnızca BAC\'tan','Gerçekleşen harcamalardan'],w:'Baseline plandır: tahmin + takvim. AC ve EV proje başladıktan sonra ölçülür.'},
+ {q:'SPI = 0,9 ve CPI = 1,1. Durum ne?',o:['Takvimin gerisindeyiz ama bütçenin altındayız','Takvimin önündeyiz ama bütçeyi aşıyoruz','Her şey kötü','Her şey iyi'],w:'SPI < 1 → geride. CPI > 1 → bütçenin altında.'}]);
+
+/* 7 */
+mcq($('q7'),[
+ {q:'Ekip duvarları boyamadan önce parkeyi döşemeyi tercih ediyor; tersi de olabilirdi. Bağımlılık türü?',o:['Discretionary','Mandatory','External','Lead'],w:'"Tercih ediyor, tersi de olabilirdi" = discretionary (soft logic).'},
+ {q:'Belediye ruhsatı gelmeden inşaata başlanamıyor. Bağımlılık türü?',o:['External','Mandatory','Discretionary','Lag'],w:'Proje dışı bir kuruma bağlı: external. Bizim projede EPDK izni de böyleydi.'},
+ {q:'Yazılım yazılmadan test edilemez. Bağımlılık türü?',o:['Mandatory','Discretionary','External','SS'],w:'İşin doğası gereği zorunlu: mandatory (hard logic).'},
+ {q:'Fast tracking hangi bağımlılık türünde yapılabilir?',o:['Discretionary','Mandatory','External','Hiçbiri'],w:'Yalnızca tercihe bağlı oklar paralele alınabilir.'}]);
+</script>
+</body>
+</html>

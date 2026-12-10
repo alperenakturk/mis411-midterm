@@ -125,6 +125,10 @@
 <div class="f">SV = EV − PV  · SPI = EV / PV<br>CV = EV − AC  · CPI = EV / AC<br>Eksi ya da &lt; 1 → kötü (geride / bütçe aşıldı)</div>
 <div class="f">EAC (sorun devam ediyor, typical) = BAC / CPI<br>EAC (sorun bitti, atypical) = (BAC + AC) − EV<br>ETC = EAC − AC · VAC (hoca) = EAC − BAC</div>
 <div class="trap">⚠️ Hocanın VAC'si: <b>artı = bütçe aşılacak</b> (kötü), eksi = bütçenin altında. Baseline (S-curve) = schedule + activity cost estimates. EVM, <b>Control Costs</b>'un aracıdır.</div>
+<table class="t"><tr><th>Süreç</th><th>Ne yapar?</th><th>Aklında kalsın</th></tr>
+<tr><td>Estimate Costs</td><td>Her aktivitenin maliyetini tahmin eder</td><td>Analogous, bottom-up, three-point, ROM/definitive</td></tr>
+<tr><td>Determine Budget</td><td>Tahminleri toplar, takvime yayar</td><td>Cost aggregation → <b>cost baseline</b> (S-curve)</td></tr>
+<tr><td>Control Costs</td><td>Gerçekleşeni planla karşılaştırır</td><td><b>EVM</b>, variance analysis, forecasting (EAC, ETC)</td></tr></table>
 <p class="lead">Örnek: SPI 1,2 ve CPI 0,9 → takvimin önündeyiz ama bütçeyi aşıyoruz.</p>
 </div>
 </section>
