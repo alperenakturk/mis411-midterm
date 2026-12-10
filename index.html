@@ -36,6 +36,10 @@ h2.sec{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing
     <div class="facts"><span>📅 Perşembe 10 Aralık, 13:45</span><span>⚖️ %35</span><span>🎯 Ezber değil: kavramı anlayıp kullanabilmek</span></div>
   </div>
 
+  <h2 class="sec">⚡ Kısa sürümler (yolda tekrar için)</h2>
+  <p class="sub" style="margin:-4px 0 8px;color:var(--muted);font-size:14px">Aynı anlatım, yalnızca sınavda çıkma olasılığı yüksek olanlar.</p>
+  <div class="grid" id="g0"></div>
+
   <h2 class="sec">Önce sayısal konular</h2>
   <div class="grid" id="g1"></div>
   <h2 class="sec">Sonra sözel konular</h2>
@@ -63,6 +67,9 @@ const L=[
  {g:'g1',id:'ders4',no:'4. ders',t:'Risk Management ve EMV',d:'Risk register, olasılık-etki matrisi, EMV hesabı, yanıt stratejileri, residual/secondary risk, contingency ve workaround.',m:'~40 dk'},
  {g:'g2',id:'ders5',no:'5. ders',t:'Integration ve Scope Management',d:'Project charter, PM plan, kısıt ve varsayımlar, product/project scope, scope statement, WBS ve WBS dictionary, baseline, gold plating.',m:'~40 dk'},
  {g:'g2',id:'ders6',no:'6. ders',t:'Giriş: proje yönetiminin temelleri',d:'Proje, operasyon, program, portfolyo; organizasyon yapıları; PMO; süreç grupları ve bilgi alanları; temel terimler.',m:'~35 dk'},
+ {g:'g0',id:'ders4-kisa',no:'4. ders · kısa',t:'Risk ve EMV (kısa)',d:'Risk register, olasılık × etki, EMV, yanıt stratejileri, contingency/workaround, residual/secondary.',m:'~15 dk'},
+ {g:'g0',id:'ders5-kisa',no:'5. ders · kısa',t:'Integration ve Scope (kısa)',d:'Charter, PM plan, kısıt/varsayım, product/project scope, WBS, scope baseline, change control.',m:'~15 dk'},
+ {g:'g0',id:'ders6-kisa',no:'6. ders · kısa',t:'Giriş (kısa)',d:'Proje/operasyon, program/portfolio, organizasyon yapıları, süreç grupları, OPA/EEF.',m:'~12 dk'},
  {g:'g3',id:'final',no:'Final',t:'Karışık final testi',d:'Altı dersin hepsinden karışık sorular ve hesaplar (mini CPM, earned value, EMV). Sonunda bölüm bölüm sonuç ve hangi derse dönmen gerektiği.',m:'~40 dk'},
  {g:'g3',id:'proje',no:'Proje',t:'Projemiz: Team 9 EV şarj',d:'Bütün kavramlar bizim belgelerimizde: charter, WBS, network ve CPM, CBS ve haftalık baseline, rezerv ve riskler. Gerçek verimizle sınav tarzı sorular.',m:'~40 dk'}];
 async function exists(u){try{const r=await fetch(u,{method:'HEAD'});return r.ok}catch(e){return false}}
