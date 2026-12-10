@@ -145,3 +145,11 @@ function renderNotes(secId){const box=document.querySelector('.notes[data-sec="'
 (function(){document.querySelectorAll('main > section').forEach(sec=>{if(!sec.id||!sec.querySelector('.card.ex'))return;
   const box=document.createElement('div');box.className='notes';box.dataset.sec=sec.id;const pg=sec.querySelector(':scope > .pager');
   if(pg)sec.insertBefore(box,pg);else sec.appendChild(box);renderNotes(sec.id)})})();
+
+/* ---------- telefon: geniş şemaları küçültmek yerine yana kaydırılabilir yap ---------- */
+document.addEventListener('DOMContentLoaded',()=>{if(window.innerWidth>600)return;
+  document.querySelectorAll('main svg[viewBox]').forEach(s=>{const vb=s.viewBox.baseVal;if(!vb||vb.width<520)return;
+    const box=s.parentElement;if(box.classList.contains('hscroll'))return;
+    const w=document.createElement('div');w.className='hscroll';box.insertBefore(w,s);w.appendChild(s);
+    s.style.minWidth=Math.min(1000,Math.round(vb.width*.72))+'px';s.style.maxWidth='none';
+    const h=document.createElement('div');h.className='hhint';h.textContent='↔ Şemayı yana kaydırabilirsin';w.after(h)})});
