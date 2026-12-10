@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIS411 · 5. Ders (kısa): Integration ve Scope</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+/* WBS kurma */
+.wtree{margin-top:14px}
+.wroot{margin:0 auto;width:max-content;max-width:100%;background:#7a5af8;color:#fff;border-radius:8px;padding:8px 16px;font-weight:700;position:relative;text-align:center}
+.wroot::after{content:'';position:absolute;left:50%;top:100%;height:14px;border-left:2px solid #b9aef5}
+.wcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px;border-top:2px solid #b9aef5;padding-top:12px}
+.wcol{position:relative}
+.wcol::before{content:'';position:absolute;left:50%;top:-12px;height:12px;border-left:2px solid #b9aef5}
+.wslot{border:2px dashed var(--line);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;cursor:pointer}
+.wslot.hover{border-color:var(--accent);background:var(--accent-soft)}
+.wslot:empty::before{content:attr(data-ph);color:#9aa3b0;font-size:12px;margin:auto}
+.wslot.head{min-height:50px;background:#f4f1ff;justify-content:center}
+.wslot.kids{min-height:110px;margin-top:8px;flex-direction:column}
+.wslot.out{min-height:56px;background:#fdf3f2}
+.wout{margin-top:14px}
+.wout h4{margin:0 0 6px;font-size:14px}
+@media (max-width:760px){.wcols{grid-template-columns:1fr 1fr}}
+.docs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.docs span{background:#fff;border:1px solid #b9aef5;border-radius:8px;padding:4px 10px;font-size:14px}
+.docs b{color:var(--muted)}
+</style>
+</head>
+<body data-page="ders5-kisa">
+<header class="top"><div class="in">
+  <h1><a class="home" href="index.html">← Ana sayfa</a>5. Ders (kısa): Integration ve Scope</h1>
+  <nav><a href="#s0">Başla</a><a href="#s1">1 Charter</a><a href="#s2">2 PM Plan</a><a href="#s3">3 Kapsam</a><a href="#s4">4 WBS</a><a href="#s5">Test</a></nav>
+  <div class="prog"><div class="bar"><i id="pb"></i></div><span id="pn">0 / 0</span></div>
+</div></header>
+
+<main>
+
+<section id="s0">
+  <div class="card lesson intro">
+    <div class="kicker">Kısa sürüm ⚡</div>
+    <h2>Sınav yolunda: sadece çıkma ihtimali yüksek olanlar</h2>
+    <p><b>Ne kadar sürer?</b> Yaklaşık <b>15 dakika</b>. Uzun listeler, nadir terimler yok; sadece hocanın “temel prensip + pratik uygulama” dediği türden sorular.</p>
+    <table class="t road">
+      <tr><td>Durak 1</td><td>Project charter, kısıt (constraint) ve varsayım (assumption)</td><td>~4 dk</td></tr>
+      <tr><td>Durak 2</td><td>Project management plan ve değişiklik kontrolü (change control)</td><td>~3 dk</td></tr>
+      <tr><td>Durak 3</td><td>Kapsam: product/project scope, gold plating, scope creep</td><td>~4 dk</td></tr>
+      <tr><td>Durak 4</td><td>Scope statement, WBS, WBS dictionary, scope baseline</td><td>~4 dk</td></tr>
+    </table>
+    <div class="story"><h4>📖 Hikâye aynı: mutfak</h4>
+      Annen <b>mutfağı yeniletmek</b> istiyor. Parayı o veriyor, işi <b>sen</b> yürütüyorsun. <b>Annen = sponsor</b>, <b>sen = proje yöneticisi</b> (PM, <span class="en">project manager</span>), <b>ustalar = ekip</b>.</div>
+    <p style="margin-top:10px">Tam sürüm (bütün ayrıntılar, süreç tabloları): <a href="ders5.html">ders5.html</a></p>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="kicker">Durak 1 / 4 · ~4 dk</div>
+  <h2>Project charter, kısıtlar ve varsayımlar</h2>
+  <div class="card lesson">
+    <div class="story"><h4>📖 İşe başlamadan önce tek bir sayfa</h4>
+      <p>Annenle oturup bir sayfa yazıyorsunuz: “<b>Mutfak yenilenecek</b>, çünkü dolaplar çürüdü. Bütçe en fazla <b>150 bin TL</b>, <b>bayramdan önce</b> bitsin. İşi <b>oğlum yürütecek</b>, 150 bine kadar harcama yapabilir.” Altına <b>annen imza atıyor</b>.</p>
+      <p>Sayfayı <b>sen yazdın</b>, ama <b>annen imzaladı</b>. Artık ustaya “annem onayladı” diyebilirsin: bu sayfa sana <b>yetki</b> verdi.</p>
+      <p>“150 bin, bayrama kadar” <b>kesin sınır</b>. “Tezgahçı siparişi 1 haftada getirir” ise <b>doğru kabul ettiğin ama emin olmadığın</b> bir şey.</p>
+    </div>
+    <div class="formal"><h4>🎓 Resmi adlarıyla</h4>
+    <div class="step"><b class="n">1</b><div><span class="en">Project charter</span>: <b>PM hazırlar, sponsor yayınlar</b> (<span class="en">created by the PM, issued by the sponsor</span>). Süreci <span class="en">Develop Project Charter</span>, grubu <b>Initiating</b>.</div></div>
+    <div class="step"><b class="n">2</b><div>Projeyi <b>resmen başlatır</b> (<span class="en">formally authorizes the project</span>) ve PM'e <b>para harcama ve kaynak kullanma yetkisi</b> verir.</div></div>
+    <div class="step"><b class="n">3</b><div>İçeriği <b>üst seviye</b> (<span class="en">high-level</span>): amaç/gerekçe, ölçülebilir hedefler, üst seviye gereksinimler ve riskler, <b>özet</b> kilometre taşı takvimi (<span class="en">summary milestone schedule</span>), <b>özet</b> bütçe, atanan PM ve yetkisi. Ayrıntı yok.</div></div>
+    <p style="margin-top:10px"><b>Kısıt (<span class="en">constraint</span>)</b> = uymak zorunda olduğun <b>sınır</b>: zaman (<span class="en">time</span>), bütçe (<span class="en">budget</span>), kalite (<span class="en">quality</span>), kaynak (<span class="en">resource</span>), teknoloji (<span class="en">technological</span>), yönetimin talimatı (<span class="en">management's instructions</span>).</p>
+    <p><b>Varsayım (<span class="en">assumption</span>)</b> = doğru kabul ettiğin ama <b>kesin olmayan</b> şey (usta müsait olacak, tedarikçi zamanında getirir). Ana varsayımlar <b>yazılır ve paydaşlarca kabul edilir</b>; yanlış çıkarsa risk olur.</p>
+    <div class="tip">🔑 <b>Tek soru:</b> “Bu bir <b>sınır</b> mı, yoksa <b>doğru olduğunu umduğumuz</b> bir şey mi?” Sınırsa constraint, umuyorsak assumption.</div>
+    </div>
+    <div class="exam">📝 <b>Sınavda böyle sorulur:</b> “Who issues the project charter?” (sponsor) · “Charter PM'e ne verir?” (yetki) · Bir cümle verilir: “Constraint mı, assumption mı?”</div>
+  </div>
+
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Constraint mı, assumption mı?</h3>
+    <div class="how">Bir karta tıkla, sonra kutuya tıkla.</div>
+    <div id="k5bk1"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="k5mc1"></div></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="kicker">Durak 2 / 4 · ~3 dk</div>
+  <h2>Project management plan ve değişiklik kontrolü</h2>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Tek sayfadan kalın bir klasöre</h4>
+      <p>İmzalı sayfa “ne, neden, kim” diyordu. Şimdi <b>“nasıl?”</b> klasörünü açıyorsun: 📅 hangi usta hangi gün · 💰 para hangi hafta · ✅ kalite nasıl kontrol edilecek · ⚠️ boru çürük çıkarsa ne yapılacak.</p>
+      <p>Klasör <b>bir günde bitmez</b>; tezgah seçilince, usta değişince güncellenir.</p>
+      <p>Annen “tezgah uzasın” derse hemen ustaya söylemezsin: önce <b>süreye ve paraya etkisini</b> hesaplarsın, annen onaylarsa planı güncellersin.</p>
+    </div>
+    <div class="formal"><h4>🎓 Resmi adlarıyla</h4>
+    <div class="step"><b class="n">1</b><div><span class="en">Project management plan</span>: bütün alt planları (<span class="en">subsidiary plans</span>: scope, schedule, cost, quality, risk…) ve <b>baseline'ları</b> tek bir bütünde <b>birleştirir</b>. Bu yüzden bir <b>integration</b> işidir.</div></div>
+    <div class="step"><b class="n">2</b><div><b>Sadece bir takvim değildir!</b> (<span class="en">a series of plans and baselines, rather than just a schedule</span>)</div></div>
+    <div class="step"><b class="n">3</b><div><b>Aşama aşama geliştirilir</b> (<span class="en">progressively elaborated</span>); onaylı, gerçekçi ve resmi olmalı.</div></div>
+    <div class="step"><b class="n">4</b><div><span class="en">Perform Integrated Change Control</span> (grubu <b>Monitoring &amp; Controlling</b>): <b>baseline'ı değiştiren her talep</b> buradan geçer. Yol: talep → etkisi (süre, maliyet, kalite, risk) → sponsor onay/ret → plan ve baseline güncellenir. “Integrated”, çünkü etkiye <b>bütün alanlarda birlikte</b> bakılır.</div></div>
+    <p style="margin-top:10px"><b>Üç belgeyi karıştırma:</b></p>
+    <table class="t">
+      <tr><th style="width:150px">Belge</th><th>Sorusu</th></tr>
+      <tr><td><b>Charter</b></td><td>Proje var mı, neden, kim yönetir, yetkisi ne? (özet)</td></tr>
+      <tr><td><b>Scope statement</b></td><td>Tam olarak ne teslim edilecek, ne <b>edilmeyecek</b>, nasıl kabul edilecek? (ayrıntılı)</td></tr>
+      <tr><td><b>PM plan</b></td><td>Bütün projeyi nasıl yöneteceğiz? (bütün planlar + baseline'lar)</td></tr>
+    </table>
+    </div>
+    <div class="exam">📝 <b>Sınavda böyle sorulur:</b> “PM plan sadece schedule mıdır?” (hayır) · “Değişiklik talebi hangi süreçte değerlendirilir?” (Perform Integrated Change Control) · “Bu bilgi charter'da mı, scope statement'ta mı?”</div>
+  </div>
+
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Charter mı, scope statement mı, PM plan mı?</h3>
+    <div class="how">İpucu: “özet ve yetki” → charter; “ayrıntılı teslimat ve sınır” → scope statement; “her şeyi birleştiren” → PM plan.</div>
+    <div id="k5bk2"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="k5mc2"></div></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="kicker">Durak 3 / 4 · ~4 dk</div>
+  <h2>Kapsam: bütün iş ve sadece o iş</h2>
+  <div class="card lesson">
+    <div class="story"><h4>📖 “Mutfak” dedik ama ne kadar mutfak?</h4>
+      <p>🔦 Usta, kimse istemediği halde “hediyem olsun” deyip tezgah altına <b>LED şerit</b> döşedi. Güzel ama istenmedi, zaman yedi: <b>gold plating</b>. Hoca: <b>yasak!</b></p>
+      <p>🛁 Annen her gün ustaya yeni bir şey söylüyor: “bir raf daha”, “banyoyu da yap”. Kimse süreye ve paraya etkisini hesaplamıyor: <b>scope creep</b> (kapsam sessizce kayıyor).</p>
+      <p>İki şeyi ayrı ölçersin: <b>mutfağın kendisi</b> istendiği gibi mi (3 m beyaz tezgah)? <b>Yapılacak işler</b> yapıldı mı (söküm, montaj)?</p>
+    </div>
+    <div class="formal"><h4>🎓 Resmi adlarıyla</h4>
+    <p><span class="en">Project Scope Management</span>: <b>bütün işi ve sadece o işi</b> yapmak (<span class="en">all the work and only the work</span>). Değişiklikler kontrollü yapılır.</p>
+    <table class="t">
+      <tr><th style="width:130px">Terim</th><th>Ne demek?</th></tr>
+      <tr><td><span class="en">Gold plating</span></td><td>İstenmeyen ekstrayı <b>ekibin kendiliğinden</b> eklemesi. Yasak.</td></tr>
+      <tr><td><span class="en">Scope creep</span></td><td>Kapsamın <b>onaysız, kontrolsüz</b>, küçük küçük büyümesi (genelde müşteri istekleri).</td></tr>
+      <tr><td>Doğru değişiklik</td><td>Talep → etki hesabı → sponsor onayı → plan güncellenir ✅</td></tr>
+    </table>
+    <p style="margin-top:10px"><b>Product scope</b> ile <b>project scope</b> (hocanın araç örneği):</p>
+    <table class="t">
+      <tr><th style="width:110px"></th><th>Product scope</th><th>Project scope</th></tr>
+      <tr><td>Ne?</td><td>Ürünün özellikleri: “sonunda ne istiyoruz?”</td><td>Ürünü teslim etmek için <b>yapılan iş</b></td></tr>
+      <tr><td>Araç</td><td>Maksimum hız, yakıt tüketimi, aerodinamik direnç</td><td>Tasarım, satın alma, prototip, testler</td></tr>
+      <tr><td>Neye karşı ölçülür?</td><td><b>Gereksinimlere</b> (requirements)</td><td><b>Project management plan</b>'a</td></tr>
+    </table>
+    <p style="margin-top:10px"><b>Verify Scope</b> (yeni adı <span class="en">Validate Scope</span>) ile <b>Control Scope</b>, ikisi de Monitoring &amp; Controlling:</p>
+    <div class="step"><b class="n">✔</b><div><b>Verify/Validate Scope</b>: biten teslimatı müşteri/sponsor <b>resmen kabul eder</b> (<span class="en">formal acceptance</span>). Annen mutfağa bakıp “tamam” der.</div></div>
+    <div class="step"><b class="n">🛡</b><div><b>Control Scope</b>: kapsamı proje boyunca <b>izler</b>, değişiklikleri kontrol eder; scope creep'i durdurur.</div></div>
+    </div>
+    <div class="exam">📝 <b>Sınavda böyle sorulur:</b> Bir senaryo verilir: “Gold plating mi, scope creep mi?” · “Maksimum hız product mı project scope mu?” · “Müşterinin teslimatı resmen kabul etmesi hangi süreç?” (Verify/Validate Scope)</div>
+  </div>
+
+  <div class="card ex"><span class="tag">Eşleştirme</span>
+    <h3>Product scope mu, project scope mu?</h3>
+    <div class="how">Soru: “Bu <b>ürünün bir özelliği</b> mi, yoksa ürünü yapmak için <b>yapılan bir iş</b> mi?”</div>
+    <div id="k5bk3"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Senaryo</span>
+    <h3>Gold plating mi, scope creep mi, doğru değişiklik mi?</h3>
+    <div class="how">Ekstrayı ekip kendiliğinden mi ekledi? Kapsam onaysız mı büyüyor? Yoksa talep, etki ve onayla mı değişti?</div>
+    <div id="k5sel1"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="k5mc3"></div></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="kicker">Durak 4 / 4 · ~4 dk</div>
+  <h2>Scope statement, WBS, WBS dictionary, scope baseline</h2>
+  <div class="card lesson">
+    <div class="story"><h4>📖 Tarif, ağaç, kartlar ve imza</h4>
+      <div class="step"><b class="n">1</b><div><b>Tarif:</b> Ne yapılacak (tesisat, dolaplar, tezgah, zemin), ne <b>yapılmayacak</b> (banyo yok, salon yok), nasıl kabul edilecek (musluk sızdırmaz, annen bakıp onaylar).</div></div>
+      <div class="step"><b class="n">2</b><div><b>Ağaç:</b> “Mutfak” büyük iş. 4 büyük parçaya, her parçayı da usta verebileceğin küçük <b>paketlere</b> bölersin.</div></div>
+      <div class="step"><b class="n">3</b><div><b>Kartlar:</b> Her paket için bir kart: “Yer fayansı: 12 m², beyaz, usta Ali.”</div></div>
+      <div class="step"><b class="n">4</b><div><b>İmza:</b> Tarif + ağaç + kartlar, annen onaylayınca <b>“anlaştığımız kapsam”</b> olur. Sonra sadece <b>onaylı</b> değişiklikler eklenir.</div></div>
+    </div>
+    <div class="formal"><h4>🎓 Resmi adlarıyla</h4>
+    <p><b>1) <span class="en">Project scope statement</span></b> (Define Scope'un çıktısı): teslimatları ve işi <b>ayrıntılı</b> anlatır. İçinde: product scope, project scope, teslimatlar (<span class="en">deliverables</span>), <b>kabul kriterleri</b> (<span class="en">acceptance criteria</span>), <b>kapsam dışı olanlar</b> (<span class="en">exclusions / what is not part of the project</span>), kısıtlar ve varsayımlar.</p>
+    <p><b>2) <span class="en">WBS (work breakdown structure)</span></b>: işin <b>teslimat odaklı</b> (<span class="en">deliverable-oriented</span>), hiyerarşik bölünmesi. Bölme tekniğinin adı <span class="en">decomposition</span>; en alt seviye <b>work package</b>'tır, orada durulur. <b>WBS'te olmayan iş projede yoktur</b> (toplam kapsamı tanımlar).</p>
+    <p><b>3) <span class="en">WBS dictionary</span></b>: her work package'ın <b>ayrıntılı tarifi</b> (ne yapılacak, kim, hangi kaynakla). Ağaçtaki her yaprağın kartı.</p>
+    <p><b>4) <span class="en">Scope baseline</span></b>:</p>
+    <div class="docs"><span>Scope statement</span><b>+</b><span>WBS</span><b>+</b><span>WBS dictionary</span><b>=</b><span style="background:#7a5af8;color:#fff;border-color:#7a5af8">Scope baseline</span></div>
+    <p>Baseline = <b>orijinal plan + onaylı değişiklikler</b>; sponsor onaylar. Onaysız iş (gold plating, scope creep) baseline'a girmez.</p>
+    </div>
+    <div class="exam">📝 <b>Sınavda böyle sorulur:</b> “Scope baseline'ın üç parçası?” · “WBS'in en alt seviyesi?” (work package) · Bir iş listesi verilir: “WBS'ini kur, kapsam dışını ayır.”</div>
+  </div>
+
+  <div class="card ex"><span class="tag">WBS kur</span>
+    <h3>Mutfak projesinin WBS'ini kur</h3>
+    <div class="how">Bir karta tıkla, sonra yerine tıkla. <b>Üst satıra 4 ana teslimatı</b>, her birinin altına <b>2 work package</b> koy. Kapsamda olmayanları <b>🚫 Kapsam dışı</b> kutusuna at.</div>
+    <div id="k5wb1"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Hesap</span>
+    <h3>Sayıyı yaz, Enter'a bas</h3>
+    <div id="k5calc"></div>
+  </div>
+
+  <div class="card ex"><span class="tag">Şıklı sorular</span><h3>Kendini dene</h3><div id="k5mc4"></div></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="kicker">Son</div>
+  <h2>Karışık test</h2>
+  <div class="card ex"><div id="k5mc5"></div></div>
+
+  <div class="card lesson summary">
+    <h3 style="margin-top:0">🏁 Sadece bunları bil</h3>
+    <ul>
+      <li><b>Charter</b>: PM hazırlar, <b>sponsor yayınlar</b>. Projeyi resmen başlatır, PM'e yetki verir. Üst seviye (özet), Initiating.</li>
+      <li><b>Constraint</b> = sınır (time, budget, quality, resource…). <b>Assumption</b> = doğru sanılan, kesin olmayan; yazılır, kabul ettirilir.</li>
+      <li><b>PM plan</b>: bütün alt planlar + baseline'lar; <b>sadece takvim değil</b>; progressively elaborated.</li>
+      <li><b>Perform Integrated Change Control</b> (M&amp;C): baseline'ı değiştiren her talep: etki → onay/ret → güncelle.</li>
+      <li><b>Scope</b>: bütün iş ve sadece o iş. <b>Gold plating</b> = ekibin istenmeyen ekstrası (yasak). <b>Scope creep</b> = onaysız kontrolsüz büyüme.</li>
+      <li><b>Product scope</b> = ürünün özellikleri (gereksinimlere karşı) · <b>project scope</b> = yapılan iş (PM plan'a karşı).</li>
+      <li><b>Scope statement</b>: ayrıntılı kapsam + teslimatlar + kabul kriterleri + <b>kapsam dışı</b>.</li>
+      <li><b>WBS</b>: teslimat odaklı, decomposition, en alt = <b>work package</b>; WBS'te yoksa projede yok. <b>WBS dictionary</b> = her paketin tarifi.</li>
+      <li><b>Scope baseline</b> = scope statement + WBS + WBS dictionary = orijinal plan + onaylı değişiklikler.</li>
+      <li><b>Verify/Validate Scope</b> = müşterinin resmi kabulü · <b>Control Scope</b> = kapsamı izlemek, değişikliği kontrol etmek.</li>
+    </ul>
+  </div>
+</section>
+<div class="pager"><a href="ders4-kisa.html"><small>← Önceki ders</small>4. Ders (kısa)</a><a href="index.html" style="text-align:center"><small>⌂</small>Ana sayfa</a><a class="next" href="ders6-kisa.html"><small>Sonraki ders →</small>6. Ders (kısa)</a></div>
+</main>
+
+<script src="assets/engine.js"></script>
+<script>
+/* ---------- Durak 1 ---------- */
+buckets($("k5bk1"),{id:"k5bk1",buckets:["Constraint <small>(kısıt: uymak zorunda olduğumuz sınır)</small>","Assumption <small>(varsayım: doğru kabul ettik, kesin değil)</small>"],items:[
+  {t:"Bütçe en fazla 150 bin TL",b:"0",h:"Aşamayacağımız bir sınır: budget constraint."},
+  {t:"İş bayramdan önce bitmeli",b:"0",h:"Zaman sınırı: time constraint."},
+  {t:"Annen: “Sadece yerli marka dolap kullanılacak”",b:"0",h:"Sponsorun talimatı: management's instructions türünde bir kısıt."},
+  {t:"Ekipte sadece 2 usta var",b:"0",h:"Kaynak sınırı: resource constraint."},
+  {t:"Tezgah tedarikçisi siparişi 1 haftada getirir",b:"1",h:"Tedarikçinin teslim süresi: doğru kabul ediyoruz ama garanti değil."},
+  {t:"Usta Pazartesi işe başlayabilir",b:"1",h:"Kaynak müsaitliği ve başlangıç tarihi: varsayım. Usta gelmezse plan kayar."}]});
+
+mcq($("k5mc1"),[
+ {q:"Project charter'ı kim hazırlar, kim yayınlar (issue)?",o:["PM hazırlar, sponsor yayınlar","Sponsor hazırlar, PM yayınlar","Ekip hazırlar, müşteri yayınlar","PM hem hazırlar hem kendisi onaylar"],w:"“Created by the PM, issued by the sponsor.” Mutfakta: sayfayı sen yazdın, annen imzaladı."},
+ {q:"Charter'ın en önemli işlevi hangisidir?",o:["Projeyi resmen başlatır (formally authorizes) ve PM'e para harcama ve kaynak kullanma yetkisi verir","Her aktivitenin süresini ve tarihini verir","Projenin bütün ayrıntılı kapsamını ve WBS'ini içerir","Proje bittikten sonra öğrenilen dersleri yazar"],x:{1:"Bu takvimin (schedule) işi.",2:"Charter yalnızca üst seviye bilgi verir; ayrıntı scope statement ve WBS'tedir."}},
+ {q:"Varsayımlar (assumptions) için hangisi doğrudur?",o:["Yazılı hale getirilmeli ve paydaşlarca kabul edilmelidir; yanlış çıkarsa projeyi riske atar","Kesin bilgiler oldukları için yazmaya gerek yoktur","Sadece PM'in aklında olması yeterlidir","Varsayım ile kısıt aynı şeydir"],w:"“Main project assumptions should be documented and agreed by stakeholders.”"}]);
+
+/* ---------- Durak 2 ---------- */
+buckets($("k5bk2"),{id:"k5bk2",buckets:["Project charter","Project scope statement","Project management plan"],items:[
+  {t:"Projeyi resmen başlatır",b:"0",h:"Projeyi başlatan belge charter'dır."},
+  {t:"PM'e para harcama ve kaynak kullanma yetkisi verir",b:"0",h:"Yetki charter'dan gelir."},
+  {t:"Özet kilometre taşı takvimi ve özet bütçe",b:"0",h:"“Özet” (summary) kelimesi charter'ı işaret eder."},
+  {t:"Teslimatları ve gereken işi AYRINTILI anlatır",b:"1",h:"Ayrıntılı kapsam: scope statement."},
+  {t:"Ürün kabul kriterleri (acceptance criteria)",b:"1",h:"Scope statement'ın içeriğinde var."},
+  {t:"Projede olmayanlar (exclusions): “banyo yapılmayacak”",b:"1",h:"Kapsam dışı olanlar scope statement'ta yazılır."},
+  {t:"Bütün alt planları ve baseline'ları birleştirir",b:"2",h:"Birleştiren belge PM plan'dır: integration işi."},
+  {t:"Bir anda yazılmaz, progressive elaboration ile geliştirilir",b:"2",h:"PM plan “progressively elaborated”."}],
+  explain:"Charter = başlatır ve yetki verir (özet). Scope statement = ayrıntılı kapsam ve sınır. PM plan = her şeyi birleştirir."});
+
+mcq($("k5mc2"),[
+ {q:"Project management plan için hangisi YANLIŞTIR?",o:["Sadece bir takvimden (schedule) ibarettir","Bütün alt yönetim planlarını ve baseline'ları birleştirir","Progressive elaboration ile geliştirilir ve güncellenir","Onaylı, gerçekçi ve resmi (formal) olmalıdır"],w:"“A series of plans and baselines, rather than just a schedule!” Diğer üç şık doğru."},
+ {q:"Proje sırasında müşteri, süreyi ve maliyeti de etkileyecek bir kapsam değişikliği istedi. Talep nerede değerlendirilip onaylanır ya da reddedilir?",o:["Perform Integrated Change Control","Develop Project Charter","Direct and Manage Project Execution","Close Project or Phase"],w:"Etkisi bütün alanlarda birlikte değerlendirilir; onaylanırsa baseline güncellenir. Grubu: Monitoring & Controlling.",x:{2:"Direct and Manage Project Execution planı uygular; değişikliğe karar vermez."}}]);
+
+/* ---------- Durak 3 ---------- */
+buckets($("k5bk3"),{id:"k5bk3",buckets:["Product scope <small>(ürünün özellikleri)</small>","Project scope <small>(ürünü yapmak için yapılan iş)</small>"],items:[
+  {t:"Maksimum hız (araç)",b:"0",h:"Aracın bir özelliği: product scope."},
+  {t:"Ortalama yakıt tüketimi (araç)",b:"0",h:"Aracın bir özelliği: product scope."},
+  {t:"Mutfak: tezgah 3 metre ve beyaz olacak",b:"0",h:"Mutfağın (ürünün) bir özelliği: product scope."},
+  {t:"Tasarım (design)",b:"1",h:"Ürünü yapmak için yapılan iş: project scope."},
+  {t:"Prototip üretimi ve testler",b:"1",h:"Yapılan iş: project scope."},
+  {t:"Mutfak: eski dolapları sökmek",b:"1",h:"Yapılan bir iş: project scope."},
+  {t:"Haftalık ilerleme toplantıları yapmak",b:"1",h:"Yapılan iş: project scope."}],
+  explain:"Product scope gereksinimlere karşı, project scope PM plan'a karşı ölçülür."});
+
+selects($("k5sel1"),{id:"k5sel1",choices:["Gold plating","Scope creep","Doğru değişiklik"],rows:[
+  {t:"Usta, kimse istemediği halde “hediyem olsun” diyerek tezgahın altına LED şerit döşedi.",a:"Gold plating",h:"LED şerit: ekip istenmeyen ekstrayı kendiliğinden ekledi. Gold plating."},
+  {t:"Annen her gün ustaya yeni bir istek söylüyor; kimse süreye ve bütçeye etkisini hesaplamıyor.",a:"Scope creep",h:"Her gün yeni istek: kapsam kontrolsüz büyüyor. Scope creep."},
+  {t:"Annen tezgahın 3,5 m olmasını istedi; sen süre ve maliyet etkisini yazdın, annen yazılı onayladı, plan güncellendi.",a:"Doğru değişiklik",h:"Talep → etki → sponsor onayı → plan güncellendi. Doğru yol."},
+  {t:"Bir yazılımcı, müşterinin istemediği bir “karanlık mod” özelliğini kendi fikriyle ekledi.",a:"Gold plating",h:"Karanlık mod: ekip kendiliğinden ekstra ekledi. Gold plating."},
+  {t:"Müşteri toplantıda “şunu da ekleyiverin” dedi; ekip yazılı talep ve etki hesabı olmadan ekledi, ertesi hafta bir istek daha geldi.",a:"Scope creep",h:"Onaysız, kontrolsüz büyüme. Scope creep."}]});
+
+mcq($("k5mc3"),[
+ {q:"Müşteri, biten bir teslimatı inceleyip resmen kabul ediyor. Bu hangi süreç?",o:["Verify Scope (Validate Scope)","Control Scope","Define Scope","Create WBS"],w:"Resmi kabul (formal acceptance) = Verify/Validate Scope.",x:{1:"Control Scope kapsamı izler ve değişiklikleri kontrol eder; kabulü almaz."}},
+ {q:"Scope management'ın temel cümlesi hangisidir?",o:["Gereken bütün işi ve SADECE o işi yapmak","Müşteriyi memnun etmek için mümkün olduğunca fazla özellik eklemek","Kapsamı proje boyunca serbestçe değiştirmek","Sadece WBS çizmek"],w:"“All the work and only the work.” Fazlası gold plating, kontrolsüz büyümesi scope creep.",x:{1:"Bu gold plating: hoca “not allowed” diyor."}}]);
+
+/* ---------- Durak 4: WBS kur (mutfak) ---------- */
+function wbsBuild(el,cfg){reg(cfg.id);const n=cfg.cols;
+  el.innerHTML='<div class="pool"></div><div class="wtree"><div class="wroot">'+cfg.root+'</div><div class="wcols">'+
+    Array.from({length:n},(_,i)=>'<div class="wcol"><div class="wslot head" data-ph="ana teslimat" data-c="'+i+'"></div><div class="wslot kids" data-ph="work package\'lar" data-c="'+i+'"></div></div>').join('')+
+    '</div></div><div class="wout"><h4>🚫 Kapsam dışı <small style="font-weight:400;color:var(--muted)">(WBS\'e girmez)</small></h4><div class="wslot out" data-ph="kapsamda olmayanlar"></div></div>'+
+    '<div class="row"><button class="btn primary chk">Kontrol et</button><button class="btn rst">Sıfırla</button></div><div class="msg"></div>';
+  const pool=el.querySelector(".pool"),msg=el.querySelector(".msg");let sel=null;
+  const chips=shuffle(cfg.items).map(it=>{const c=document.createElement("div");c.className="chip";c.draggable=true;c.textContent=it.t;c._it=it;
+    c.onclick=e=>{e.stopPropagation();if(sel===c){c.classList.remove("sel");sel=null;return}if(sel)sel.classList.remove("sel");sel=c;c.classList.add("sel")};
+    c.ondragstart=e=>{sel=c;e.dataTransfer.setData("text/plain","x")};pool.appendChild(c);return c});
+  [pool,...el.querySelectorAll(".wslot")].forEach(z=>{
+    const put=()=>{if(!sel)return;if(z.classList.contains("head")&&z.firstChild&&z.firstChild!==sel){pool.appendChild(z.firstChild)}
+      z.appendChild(sel);sel.classList.remove("sel","ok","bad");sel=null;msg.textContent=""};
+    z.onclick=put;z.ondragover=e=>{e.preventDefault();z.classList.add("hover")};z.ondragleave=()=>z.classList.remove("hover");
+    z.ondrop=e=>{e.preventDefault();z.classList.remove("hover");put()}});
+  el.querySelector(".chk").onclick=()=>{const wrong=[];const left=pool.children.length;
+    const mark=(c,ok,h)=>{c.classList.toggle("ok",ok);c.classList.toggle("bad",!ok);if(!ok)wrong.push([c,h])};
+    el.querySelectorAll(".wcol").forEach(col=>{const hd=col.querySelector(".head").firstChild,head=hd&&hd._it;
+      if(hd)mark(hd,head.k==="D",head.k==="W"?"Bu bir work package; bir ana teslimatın ALTINA gider.":"Bu kapsamda yok; Kapsam dışı kutusuna gider.");
+      [...col.querySelector(".kids").children].forEach(c=>{const it=c._it;
+        if(it.k==="D")mark(c,false,"Bu bir ana teslimat; üst satıra gider.");
+        else if(it.k==="X")mark(c,false,"Bu kapsamda yok; Kapsam dışı kutusuna gider.");
+        else if(!head||head.k!=="D")mark(c,false,"Önce bu sütunun üstüne doğru ana teslimatı koy.");
+        else mark(c,it.g===head.g,"Bu iş paketi “"+cfg.names[it.g]+"” teslimatının altına aittir.")})});
+    [...el.querySelector(".out").children].forEach(c=>mark(c,c._it.k==="X",c._it.k==="X"?"":"Bu kapsamda var; ağaçta yeri olmalı."));
+    if(!wrong.length&&!left){msg.className="msg ok";msg.innerHTML="✅ WBS doğru! "+(cfg.explain||"");win(cfg.id)}
+    else{msg.className="msg bad";msg.innerHTML=(wrong.length?wrong.length+" kart yanlış yerde":"")+(wrong.length&&left?", ":"")+(left?left+" kart yerleştirilmedi":"")+"."+(wrong.length?"<ul>"+wrong.map(w=>"<li><b>"+w[0].textContent+"</b>: "+w[1]+"</li>").join("")+"</ul>":"")}};
+  el.querySelector(".rst").onclick=()=>{chips.forEach(c=>{c.classList.remove("ok","bad","sel");pool.appendChild(c)});sel=null;msg.textContent=""}}
+
+wbsBuild($("k5wb1"),{id:"k5wb1",root:"Mutfak yenileme projesi",cols:4,
+  names:{A:"Tesisat",B:"Dolaplar",C:"Tezgah ve evye",D:"Zemin ve duvarlar"},
+  items:[
+  {t:"Tesisat",k:"D",g:"A"},{t:"Su boruları",k:"W",g:"A"},{t:"Elektrik ve prizler",k:"W",g:"A"},
+  {t:"Dolaplar",k:"D",g:"B"},{t:"Alt dolaplar",k:"W",g:"B"},{t:"Üst dolaplar",k:"W",g:"B"},
+  {t:"Tezgah ve evye",k:"D",g:"C"},{t:"Tezgah plakası",k:"W",g:"C"},{t:"Evye ve musluk",k:"W",g:"C"},
+  {t:"Zemin ve duvarlar",k:"D",g:"D"},{t:"Yer fayansı",k:"W",g:"D"},{t:"Duvar boyası",k:"W",g:"D"},
+  {t:"Banyo dolabı",k:"X"},{t:"Salon parkesi",k:"X"}],
+  explain:"Üst seviye teslimatlar (isimler), altları work package'lar. Banyo ve salon WBS'e girmez: WBS'te olmayan iş projede yoktur."});
+
+calc($("k5calc"),{id:"k5calc",items:[
+ {t:"Bir projenin orijinal planında <b>8</b> work package var. Sponsor <b>2</b> değişikliği onayladı, her biri 1 yeni work package ekledi. Ekip de kimseye sormadan <b>1</b> ekstra iş yaptı. Scope baseline'da kaç work package var?",a:10,w:"Baseline = orijinal plan + ONAYLI değişiklikler: 8 + 2 = 10. Onaysız ekstra (gold plating) baseline'a girmez.",h:"Sadece onaylı değişiklikler baseline'a girer."}]});
+
+mcq($("k5mc4"),[
+ {q:"Scope baseline hangi üç parçadan oluşur?",o:["Scope statement + WBS + WBS dictionary","Charter + WBS + schedule","Scope statement + charter + PM plan","WBS + cost baseline + risk register"],w:"Bu üçü sponsor onaylayınca scope baseline olur; sonra sadece onaylı değişiklikler eklenir."},
+ {q:"WBS için hangisi doğrudur?",o:["Teslimat odaklı (deliverable-oriented) hiyerarşik bölünmedir; en alt seviye work package'tır ve WBS'te olmayan iş projede yoktur","Aktivitelerin tarihli listesidir","Kimin hangi işi yapacağını gösteren organizasyon şemasıdır","Sadece proje bitince çizilir"],x:{1:"Bu takvim (schedule). WBS'te tarih yoktur.",2:"WBS işi böler, insanları değil."}}]);
+
+/* ---------- Karışık test ---------- */
+mcq($("k5mc5"),[
+ {q:"Hangisi project charter'ın içeriğinde YER ALMAZ?",o:["Her aktivitenin ayrıntılı süresi ve başlangıç/bitiş tarihleri","Projenin amacı ya da gerekçesi","Özet kilometre taşı takvimi (summary milestone schedule)","Atanan PM ve yetki seviyesi"],w:"Charter üst seviyedir; aktivite ayrıntısı takvimde (schedule) olur."},
+ {q:"“Projenin bütçesi kesinlikle 1 milyon TL'yi geçemez.” Bu bir…",o:["Constraint","Assumption","Deliverable","Milestone"],w:"Uyulması zorunlu bir sınır: budget constraint."},
+ {q:"“Tedarikçi sunucuları 2 hafta içinde teslim eder.” Bu bir…",o:["Assumption","Constraint","Deliverable","Baseline"],w:"Doğru kabul ediyoruz ama kesin değil: assumption."},
+ {q:"Ekip, müşteriyi etkilemek için istenmeyen ekstra bir rapor modülü ekledi. Buna ne denir?",o:["Gold plating: izin verilmez","İyi müşteri hizmeti: teşvik edilir","Scope creep","Progressive elaboration"],w:"“Gold plating is not allowed!” Kapsam = bütün iş ve sadece o iş.",x:{2:"Scope creep genelde müşterinin onaysız, küçük küçük istekleriyle olur; burada ekstrayı ekip kendisi ekledi."}},
+ {q:"Hangisi project scope statement'ta bulunur?",o:["Kapsam dışı olanlar (exclusions) ve ürün kabul kriterleri","PM'e kaynak kullanma yetkisi veren sponsor kararı","Her aktivitenin başlangıç/bitiş tarihleri","Bütün alt yönetim planları"],x:{1:"Yetki charter'dan gelir.",3:"Bütün alt planları birleştiren PM plan'dır."}},
+ {q:"Ürünün “maksimum hız 200 km/s” gereksinimi neye aittir?",o:["Product scope","Project scope","Project charter'daki yetki","WBS dictionary"],w:"Ürünün bir özelliği: product scope. Gereksinimlere karşı ölçülür."},
+ {q:"Decomposition (ayrıştırma) ne zaman durur?",o:["İş work package seviyesine kadar bölününce","Her iş 1 saatlik parçalara bölününce","WBS tam 10 seviye olunca","Sadece ilk seviyede"],w:"Work package: tahmin edilebilir, atanabilir, yönetilebilir en küçük WBS parçası."},
+ {q:"Onaylanmış bir kapsam değişikliğinden sonra scope baseline'a ne olur?",o:["Güncellenir: baseline = orijinal plan + onaylı değişiklikler","Hiç değişmez, sadece not düşülür","Silinip sıfırdan yazılır","Charter'a taşınır"],w:"Onaylı değişiklik baseline'a eklenir; onaysız iş eklenmez."}]);
+</script>
+</body>
+</html>
