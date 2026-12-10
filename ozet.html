@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIS411 · Genel özet (sınavdan önce son bakış)</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.f{background:#eef8f1;border-left:4px solid var(--ok);padding:8px 12px;border-radius:6px;margin:8px 0;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.7}
+.card h3{margin:0 0 6px;font-size:17px}
+.card ul{margin:4px 0;padding-left:20px}.card li{margin:3px 0}
+.trap{background:#fdeeee;border-left:4px solid var(--bad);padding:7px 11px;border-radius:6px;margin:8px 0;font-size:15px}
+.lead{color:var(--muted);font-size:14px;margin:2px 0 8px}
+.sec-l{font-size:13px;margin-left:6px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1><a class="home" href="index.html">← Ana sayfa</a>Genel özet</h1>
+  <nav><a href="#o1">Giriş</a><a href="#o2">Scope</a><a href="#o3">Network</a><a href="#o4">CPM</a><a href="#o5">Cost</a><a href="#o6">Risk</a><a href="#o7">Proje</a><a href="#o8">Tuzaklar</a></nav>
+</div></header>
+<main>
+
+<div class="card lesson intro">
+  <div class="kicker">Son bakış · ~15 dk</div>
+  <h2>Bilmen gereken her şey, tek sayfada</h2>
+  <p class="lead">Yalnızca sınavda çıkma olasılığı yüksek olanlar. Kırmızı kutular, senin hata yaptığın ya da sık karıştırılan yerler.</p>
+</div>
+
+<!-- 1 -->
+<section id="o1">
+<div class="kicker">1 · Giriş <a class="sec-l" href="ders6-kisa.html">ders →</a></div>
+<h2>Proje yönetiminin temelleri</h2>
+<div class="card">
+<ul>
+<li><b>Project:</b> <b>temporary</b> (geçici: başı ve sonu var) + <b>unique</b> (benzersiz ürün ya da hizmet). Plan zamanla netleşir: <b>progressive elaboration</b>.</li>
+<li><b>Operations:</b> sürekli ve tekrarlayan iş (her ay bordro, her gün kredi değerlendirme).</li>
+<li><b>Program:</b> birbiriyle ilişkili projeler, ortak fayda için birlikte yönetilir. <b>Portfolio:</b> stratejik hedef için proje ve programların toplamı; birbiriyle ilişkili olmaları gerekmez.</li>
+<li><b>Triple constraint:</b> scope, time, cost (+ quality). Biri değişirse ötekiler etkilenir.</li>
+<li><b>Stakeholders:</b> projeden etkilenen ya da projeyi etkileyen herkes. Etkileri <b>başta en yüksek</b>, zamanla azalır.</li>
+</ul>
+<table class="t"><tr><th>Yapı</th><th>PM'in yetkisi</th><th>Bütçeyi kim kontrol eder?</th></tr>
+<tr><td>Functional</td><td>Yok denecek kadar az</td><td>Functional manager</td></tr>
+<tr><td>Weak matrix</td><td>Düşük (koordinatör)</td><td>Functional manager</td></tr>
+<tr><td>Balanced matrix</td><td>Orta</td><td>Karışık</td></tr>
+<tr><td>Strong matrix</td><td>Orta-yüksek</td><td>Project manager</td></tr>
+<tr><td>Projectized</td><td><b>En yüksek</b></td><td>Project manager</td></tr></table>
+<ul>
+<li><b>PMO:</b> projeleri standartlaştıran, destekleyen ya da yöneten birim.</li>
+<li><b>5 process group:</b> Initiating → Planning → Executing → <b>Monitoring & Controlling</b> (bütün proje boyunca: ölç, planla karşılaştır, düzelt) → Closing.</li>
+<li><b>9 knowledge area</b> (hocanın slaytı): Integration, Scope, Time, Cost, Quality, HR, Communications, Risk, Procurement.</li>
+<li><b>OPA</b> = şirketin kendi birikimi: şablonlar, prosedürler, lessons learned. <b>EEF</b> = çevre koşulları: yasalar, piyasa, kültür.</li>
+</ul>
+</div>
+</section>
+
+<!-- 2 -->
+<section id="o2">
+<div class="kicker">2 · Integration ve Scope <a class="sec-l" href="ders5-kisa.html">ders →</a></div>
+<h2>Charter, plan, kapsam, WBS</h2>
+<div class="card">
+<ul>
+<li><b>Project charter:</b> <b>sponsor yayınlar</b> (issues), <b>PM hazırlar</b> (creates). Projeyi resmen başlatır (authorize) ve <b>PM'e yetki verir</b>. İçeriği yüksek seviyeli: amaç, ölçülebilir hedefler, özet bütçe ve milestone'lar, yüksek seviyeli riskler.</li>
+<li><b>Constraint:</b> projeyi sınırlayan şey ("en geç 10 Haziran'da bitmeli"). <b>Assumption:</b> doğru kabul edilen ama emin olunmayan şey ("veriye erişim olacak").</li>
+<li><b>PM plan:</b> bütün alt planları ve baseline'ları birleştirir, aşamalı geliştirilir. Bir takvimden ibaret değildir.</li>
+<li><b>Baseline</b> = onaylanmış plan. Değişiklik (change request) her zaman <b>Perform Integrated Change Control</b>'dan geçer.</li>
+<li><b>Product scope</b> = ürünün özellikleri (gereksinimlere göre ölçülür). <b>Project scope</b> = o ürünü çıkarmak için yapılacak iş (PM plana göre ölçülür).</li>
+<li><b>Scope statement:</b> teslimatlar, <b>kapsam dışı</b> olanlar (exclusions), kabul kriterleri (acceptance criteria), constraint ve assumption'lar.</li>
+<li><b>WBS:</b> teslimat odaklı (deliverable-oriented) hiyerarşi; tekniğin adı <b>decomposition</b>. En alt seviyesi <b>work package</b>. WBS'te olmayan iş projede de yoktur. <b>WBS dictionary</b>, her parçanın kimlik kartıdır.</li>
+<li><b>Scope baseline</b> = scope statement + WBS + WBS dictionary.</li>
+<li><b>Gold plating:</b> müşterinin istemediği ekstrayı ekibin eklemesi, yasaktır ("all the work and only the work"). <b>Scope creep:</b> kontrolsüz kapsam büyümesi.</li>
+<li><b>Validate Scope:</b> müşteri teslimatı resmi olarak kabul eder. <b>Control Scope:</b> kapsamı izler, değişikliği yönetir.</li>
+</ul>
+</div>
+</section>
+
+<!-- 3 -->
+<section id="o3">
+<div class="kicker">3 · Time I <a class="sec-l" href="ders1.html">ders →</a></div>
+<h2>Network diagram ve bağımlılıklar</h2>
+<div class="card">
+<div class="f">Define Activities → Sequence Activities → Estimate Durations → Develop Schedule → Control Schedule<br>(böl → ok çiz → süre → tarih → kontrol)</div>
+<div class="trap">⚠️ <b>Network diagram</b> = Sequence Activities'in çıktısı (üzerinde tarih yok). <b>Tarihler</b> = Develop Schedule. <b>Decomposition</b> = bölmek (WBS ve Define Activities), takvim analizi değil.</div>
+<ul>
+<li><b>Work package</b> = teslimat (isim, WBS numarası taşır). <b>Activity</b> = yapılacak iş (fiil). <b>Milestone</b> = olay, süresi <b>0</b>.</li>
+<li>Ok çeşitleri: <b>FS</b> (en yaygın), <b>SS</b>, <b>FF</b> ("testing bitmeden documentation bitemez"), SF (nadir).</li>
+<li><b>Mandatory</b> (hard logic) = işin doğası gereği zorunlu sıra. <b>Discretionary</b> (soft logic) = ekibin tercihi, "başka türlü de yapılabilirdi". <b>External</b> = proje dışı bir tarafa bağlı.</li>
+</ul>
+<div class="f">FS+n → ES(B) = EF(A) + n<br>SS+n → ES(B) = ES(A) + n<br>FF+n → EF(B) = EF(A) + n → ES(B) = EF(B) − süre<br>Lag (bekleme) = +n · Lead (öne alma) = −n</div>
+<div class="trap">⚠️ "S" gördüğün yerde Start'a, "F" gördüğün yerde Finish'e bak. Lag hep <b>eklenir</b>. Birden çok öncül varsa <b>en büyüğünü</b> al.</div>
+</div>
+</section>
+
+<!-- 4 -->
+<section id="o4">
+<div class="kicker">4 · Time II <a class="sec-l" href="ders2.html">ders →</a></div>
+<h2>CPM, float, takvimi kısaltma</h2>
+<div class="card">
+<div class="f">Başlangıç = 0. ES = öncüllerin en büyük EF'i · EF = ES + süre<br>Proje süresi = en büyük EF<br>LF = ardılların en küçük LS'i · LS = LF − süre<br>Float = LS − ES = LF − EF<br>Critical path = float'ı 0 olan en uzun yol</div>
+<div class="trap">⚠️ Sıra: ileri geçiş → <b>proje süresi</b> → geri geçiş → float → kritik yol.</div>
+<ul>
+<li>Critical path: projenin en kısa bitiş süresini belirler. <b>Birden fazla</b> olabilir, o zaman takvim riski artar. Kritik bir iş 1 gün kayarsa proje 1 gün uzar.</li>
+<li><b>PERT</b> = (O + 4M + P) / 6</li>
+</ul>
+<table class="t"><tr><th>Teknik</th><th>Ne yapar?</th><th>Bedeli</th></tr>
+<tr><td>Crashing</td><td>Kritik işe kaynak ekler</td><td><b>Maliyet</b> ↑</td></tr>
+<tr><td>Fast tracking</td><td>İşleri paralel yapar (yalnızca discretionary oklarda)</td><td><b>Risk ve rework</b> ↑</td></tr>
+<tr><td>Resource leveling</td><td>Kaynak yetmeyince işleri kaydırır</td><td>Süre ↑</td></tr></table>
+<p class="lead">İkisi de yalnızca <b>kritik yoldaki</b> işlerde süreyi kısaltır.</p>
+</div>
+</section>
+
+<!-- 5 -->
+<section id="o5">
+<div class="kicker">5 · Cost <a class="sec-l" href="ders3.html">ders →</a></div>
+<h2>Tahmin ve earned value</h2>
+<div class="card">
+<ul>
+<li>Sıra: önce <b>scope</b>, sonra <b>schedule</b>, en son <b>budget</b>. Maliyet aktivitelerden yukarıya toplanır (bottom-up, cost aggregation).</li>
+<li><b>Analogous (top-down):</b> benzer eski projeye bakar; hızlı, ucuz, az doğru, başta kullanılır. <b>Bottom-up:</b> her aktiviteyi tek tek tahmin edip toplar; en doğru ama yavaş. Doğruluğu aktivitelerin büyüklüğüne ve karmaşıklığına bağlı. <b>Three-point:</b> O, M ve P'nin ortalaması.</li>
+<li><b>ROM</b> (proje başı) ±%50 · <b>Definitive</b> (sonra) ±%10.</li>
+</ul>
+<div class="trap">⚠️ "Tek tek / aktiviteler / topla" görürsen bottom-up. "Benzer / geçmiş proje" görürsen analogous.</div>
+<div class="f">PV = BCWS (…Work <b>Scheduled</b>: planlanan)<br>EV = BCWP (…Work <b>Performed</b>: yapılan işin bütçe değeri)<br>AC = ACWP (<b>Actual</b>: gerçek harcama) · BAC = toplam bütçe</div>
+<div class="f">SV = EV − PV  · SPI = EV / PV<br>CV = EV − AC  · CPI = EV / AC<br>Eksi ya da &lt; 1 → kötü (geride / bütçe aşıldı)</div>
+<div class="f">EAC (sorun devam ediyor, typical) = BAC / CPI<br>EAC (sorun bitti, atypical) = (BAC + AC) − EV<br>ETC = EAC − AC · VAC (hoca) = EAC − BAC</div>
+<p class="lead">Örnek: SPI 1,2 ve CPI 0,9 → takvimin önündeyiz ama bütçeyi aşıyoruz.</p>
+</div>
+</section>
+
+<!-- 6 -->
+<section id="o6">
+<div class="kicker">6 · Risk <a class="sec-l" href="ders4-kisa.html">ders →</a></div>
+<h2>Risk ve EMV</h2>
+<div class="card">
+<ul>
+<li><b>Risk:</b> gerçekleşirse projeyi etkileyecek belirsiz olay; olumsuz (threat) ya da olumlu (opportunity) olabilir.</li>
+<li>Sıra: Plan Risk Management → Identify → <b>Qualitative</b> (hızlıca sırala, önceliklendir) → <b>Quantitative</b> (sayıyla ölç, EMV) → Plan Responses → Monitor & Control.</li>
+<li><b>Risk register:</b> bütün riskler, nedenleri ve yanıtları tek belgede. Proje boyunca güncellenir (living document).</li>
+</ul>
+<div class="f">Risk skoru = olasılık × etki<br>Low &lt; 0,05 · Medium 0,06–0,17 · High ≥ 0,18<br>EMV = olasılık × amount at stake<br>Contingency reserve = risklerin EMV toplamı</div>
+<table class="t"><tr><th>Threat (tehdit)</th><th>Opportunity (fırsat)</th></tr>
+<tr><td><b>Avoid:</b> planı değiştir, riski yok et (riskli özelliği çıkar)</td><td><b>Exploit:</b> fırsatı kesinleştir</td></tr>
+<tr><td><b>Transfer:</b> etkisini başkasına devret (sigorta, sözleşme)</td><td><b>Share:</b> bir ortakla paylaş</td></tr>
+<tr><td><b>Mitigate:</b> olasılığı ya da etkiyi azalt</td><td><b>Enhance:</b> olasılığı ya da etkiyi artır</td></tr>
+<tr><td><b>Accept:</b> kabul et (gerekirse contingency planla)</td><td><b>Accept</b></td></tr></table>
+<ul>
+<li><b>Contingency plan:</b> önceden hazırlanmış yanıt. <b>Workaround:</b> beklenmedik bir olay için sonradan bulunan plansız çözüm.</li>
+<li><b>Residual risk:</b> yanıttan sonra geriye kalan risk. <b>Secondary risk:</b> seçilen yanıtın kendisinin yarattığı yeni risk.</li>
+</ul>
+</div>
+</section>
+
+<!-- 7 -->
+<section id="o7">
+<div class="kicker">7 · Bizim proje <a class="sec-l" href="proje.html">sayfa →</a></div>
+<h2>"Give an example from your project"</h2>
+<div class="card">
+<ul>
+<li><b>Proje:</b> Beylikdüzü EV şarj istasyonları, "konum kullanımı açıklıyor mu?" 30 Ekim 2026 – 10 Haziran 2027, <b>160 iş günü</b>. Temporary + unique.</li>
+<li><b>Constraint:</b> 10 Haziran'da bitmeli. <b>Assumption:</b> veriye erişilebilecek.</li>
+<li><b>WBS:</b> 8 deliverable → 23 work package → 48 activity.</li>
+<li><b>Network:</b> bütün oklar FS. Kritik yol 1.1.2'den 8.2.2'ye 20 aktivite. Float'ı 2 olan 1.2.2 kritik değil.</li>
+<li><b>Cost:</b> para yok, <b>kişi-saat</b>. 848 saat iş + 19,4 saat contingency reserve = <b>867,4</b> saat cost baseline. Bottom-up toplandı, haftalara dağıtıldı.</li>
+<li><b>Reserve (EMV mantığı):</b> R1 0,4 × 8 = 3,2 · R2 0,1 × 162 = 16,2 → 19,4.</li>
+<li><b>External dependency:</b> EPDK'nın veri izni. İzin çıkmayınca kayıt elle yapıldı: önceden hazırlanmış bir contingency plan.</li>
+</ul>
+</div>
+</section>
+
+<!-- 8 -->
+<section id="o8">
+<div class="kicker">8 · Son kontrol</div>
+<h2>🚩 En sık tuzaklar</h2>
+<div class="card">
+<ol>
+<li>SS'de <b>başlangıca</b>, FF'de <b>bitişe</b> bak. Lag hep +.</li>
+<li>Network diagram → Sequence Activities · tarihler → Develop Schedule.</li>
+<li>Baseline değişikliği → Perform Integrated Change Control.</li>
+<li>Bottom-up = tek tek topla · Analogous = benzer proje.</li>
+<li>BCWP = EV · BCWS = PV · ACWP = AC.</li>
+<li>Rework riski = fast tracking · Maliyet = crashing.</li>
+<li>Discretionary = "başka türlü de yapılabilirdi".</li>
+<li>Charter: sponsor yayınlar, PM hazırlar.</li>
+<li>Gold plating yasak.</li>
+<li>Formüllerde EV hep başta: SV = EV − PV, CV = EV − AC.</li>
+</ol>
+</div>
+<div class="pager"><a href="index.html"><small>⌂</small>Ana sayfa</a><a class="next" href="final.html"><small>→</small>Final testi</a></div>
+</section>
+</main>
+</body>
+</html>
