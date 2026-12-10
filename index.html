@@ -43,11 +43,18 @@ h2.sec{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing
   <h2 class="sec">En son</h2>
   <div class="grid" id="g3"></div>
 
+  <div class="card lesson" id="sync">
+    <h3 style="margin-top:0">📲 İlerlemeni başka cihaza taşı</h3>
+    <p>Çözdüklerin ve hata defterin yalnızca bu tarayıcıda duruyor. Bilgisayardan telefona (ya da tersine) geçeceksen: burada <b>Link oluştur</b>a bas, linki kendine gönder (WhatsApp, not, mail), diğer cihazda aç. Oradaki ilerlemeyle <b>birleşir</b>, hiçbir şey silinmez.</p>
+    <div class="row"><button class="btn primary" id="shareBtn">🔗 Link oluştur</button><span id="shareOut" style="font-size:14px;color:var(--muted);flex:1 1 100%"></span></div>
+  </div>
+
   <div class="card howto lesson">
     <h3 style="margin-top:0">Nasıl çalışmalı?</h3>
     <p>1) Bir derse gir, en üstteki “Hoş geldin” kartından o dersin süresine ve yol haritasına bak. 2) Durakları sırayla oku, her duraktan sonra alıştırmaları yap. 3) Üstteki çubuk o dersteki alıştırmaların kaçını bitirdiğini gösterir; buradaki kartlarda en iyi sonucun görünür.</p>
   </div>
 </main>
+<script src="assets/sync.js"></script>
 <script>
 const L=[
  {g:'g1',id:'ders1',no:'1. ders',t:'Network diagram ve bağımlılıklar',d:'Time Management 1. yarı: activity, milestone, AON çizimi, FS/SS/FF/SF, mandatory/discretionary/external, lead ve lag.',m:'~40 dk'},
@@ -66,6 +73,8 @@ L.forEach(async x=>{const a=document.createElement('a');a.className='lc';a.href=
   a.innerHTML='<div class="no">'+x.no+'</div><h3>'+x.t+'</h3><p>'+x.d+'</p>'+
    (ok&&p.t?'<div class="mini-bar"><i style="width:'+pct+'%"></i></div>':'')+
    '<div class="meta"><span>'+(x.m||'')+'</span><span class="pill'+(ok?'':' wait')+'">'+(ok?(p.t?'en iyi: '+p.best+' / '+p.t:'hazır'):'hazırlanıyor')+'</span></div>'});
+(function(){const n=sessionStorage.getItem('mis411-imported');if(n!==null){sessionStorage.removeItem('mis411-imported');const d=document.createElement('div');d.className='toast';d.textContent='✓ İlerlemen bu cihaza aktarıldı ('+n+' kayıt birleşti).';document.body.appendChild(d);setTimeout(()=>d.remove(),6000)}
+ document.getElementById('shareBtn').onclick=e=>mis411Share(e.target,document.getElementById('shareOut'))})();
 </script>
 </body>
 </html>

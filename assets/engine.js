@@ -31,19 +31,22 @@ function mcq(el,list){list.forEach(it=>{const id='q'+(++qn);reg(id);
 function buckets(el,cfg){reg(cfg.id);
   el.innerHTML='<div class="pool"></div><div class="buckets">'+cfg.buckets.map((b,i)=>'<div class="bucket"><h4>'+b+'</h4><div class="drop" data-b="'+i+'"></div></div>').join('')+'</div><div class="row"><button class="btn primary chk">Kontrol et</button><button class="btn rst">Sıfırla</button></div><div class="msg"></div>';
   const pool=el.querySelector('.pool'),msg=el.querySelector('.msg');let sel=null;
+  const bar=document.createElement('div');bar.className='pickbar';bar.innerHTML='<div class="pk-t">Seçtiğin kartı nereye koyalım?</div><div class="pk-b">'+cfg.buckets.map((b,i)=>'<button data-b="'+i+'">'+txt(b).replace(/\s*\(.*\)$/,'')+'</button>').join('')+'<button data-b="p" class="pk-x">↩ Geri al</button></div>';document.body.appendChild(bar);
+  const showBar=()=>{if(sel)document.querySelectorAll('.pickbar.on').forEach(x=>{if(x!==bar)x.classList.remove('on')});bar.classList.toggle('on',!!sel)};
+  bar.querySelectorAll('button').forEach(x=>x.onclick=()=>{if(!sel)return;const z=x.dataset.b==='p'?pool:el.querySelector('.drop[data-b="'+x.dataset.b+'"]');z.appendChild(sel);sel.classList.remove('sel','ok','bad');sel=null;showBar()});
   const chips=shuffle(cfg.items).map(it=>{const c=document.createElement('div');c.className='chip';c.draggable=true;c.textContent=it.t;c.dataset.b=it.b;c._h=it.h;
-    c.onclick=e=>{e.stopPropagation();if(sel===c){c.classList.remove('sel');sel=null;return}if(sel)sel.classList.remove('sel');sel=c;c.classList.add('sel')};
+    c.onclick=e=>{e.stopPropagation();if(sel===c){c.classList.remove('sel');sel=null;showBar();return}if(sel)sel.classList.remove('sel');sel=c;c.classList.add('sel');showBar()};
     c.ondragstart=e=>{sel=c;e.dataTransfer.setData('text/plain','x')};
     pool.appendChild(c);return c});
   [pool,...el.querySelectorAll('.drop')].forEach(z=>{
-    const put=()=>{if(sel){z.appendChild(sel);sel.classList.remove('sel','ok','bad');sel=null}};
+    const put=()=>{if(sel){z.appendChild(sel);sel.classList.remove('sel','ok','bad');sel=null;showBar()}};
     z.onclick=put;z.ondragover=e=>{e.preventDefault();z.classList.add('hover')};z.ondragleave=()=>z.classList.remove('hover');
     z.ondrop=e=>{e.preventDefault();z.classList.remove('hover');put()}});
   el.querySelector('.chk').onclick=()=>{const wrong=[];const left=pool.children.length;
     const bn=i=>txt(cfg.buckets[i]);const wl=[];el.querySelectorAll('.drop').forEach(z=>[...z.children].forEach(c=>{const ok=c.dataset.b===z.dataset.b;c.classList.toggle('ok',ok);c.classList.toggle('bad',!ok);if(!ok){wrong.push(c);wl.push('“'+c.textContent+'” kartını “'+bn(z.dataset.b)+'” kutusuna koydum; doğrusu “'+bn(c.dataset.b)+'”')}}));
     if(!wrong.length&&!left){msg.className='msg ok';msg.innerHTML='✅ Hepsi doğru! '+(cfg.explain||'');win(cfg.id)}
     else{msg.className='msg bad';if(wl.length)mistake(msg,'Kutulara yerleştirme alıştırması (kutular: '+cfg.buckets.map((b,i)=>bn(i)).join(' / ')+')\n'+wl.join('\n'));msg.innerHTML=(wrong.length?wrong.length+' kart yanlış kutuda':'')+(wrong.length&&left?', ':'')+(left?left+' kart yerleştirilmedi':'')+'.'+(wrong.length?'<ul>'+wrong.map(c=>'<li><b>'+c.textContent+'</b>: '+c._h+'</li>').join('')+'</ul>':'')}};
-  el.querySelector('.rst').onclick=()=>{chips.forEach(c=>{c.classList.remove('ok','bad','sel');pool.appendChild(c)});sel=null;msg.textContent=''}}
+  el.querySelector('.rst').onclick=()=>{chips.forEach(c=>{c.classList.remove('ok','bad','sel');pool.appendChild(c)});sel=null;showBar();msg.textContent=''}}
 
 /* ---------- sıralama ---------- */
 function order(el,cfg){reg(cfg.id);
