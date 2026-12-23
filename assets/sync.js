@@ -20,7 +20,7 @@ if(m){decode(m[1]).then(o=>{const n=merge(o);sessionStorage.setItem('mis411-impo
 handle();addEventListener('hashchange',handle);
 /* düğme */
 window.mis411Share=async function(btn,out){const o=dump();if(!Object.keys(o).length){out.textContent='Henüz kaydedilmiş ilerleme yok.';return}
-  const url=location.href.split('#')[0].replace(/[^/]*$/,'')+'index.html#al='+(await encode(o));
+  const url=location.href.split('#')[0].replace(/[^/]*$/,'')+'midterm.html#al='+(await encode(o));
   if(navigator.share){try{await navigator.share({title:'MIS411 ilerlemem',url});out.textContent='✓ Gönderildi. Linki diğer cihazda aç.';return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);out.textContent='✓ Link kopyalandı. Kendine WhatsApp\'tan at, diğer cihazda aç.'}catch(e){const ta=document.createElement('textarea');ta.value=url;ta.rows=3;ta.style.width='100%';out.innerHTML='Linki seçip kopyala:';out.appendChild(ta);ta.select()}};
 })();

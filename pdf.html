@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>MIS411 jüri hazırlığı (yazdırma sayfası)</title><link rel="stylesheet" href="assets/juri.css">
+<style>
+@page{size:A4;margin:15mm 15mm 16mm;@bottom-right{content:counter(page);font:9pt "Bahnschrift","Segoe UI",sans-serif;color:#5B6777}@bottom-left{content:"MIS411 · Team 9";font:9pt "Bahnschrift","Segoe UI",sans-serif;color:#5B6777}}
+@page wide{margin:12mm 9mm 14mm}
+@page:first{@bottom-right{content:""}@bottom-left{content:""}}
+body{font-size:10pt;line-height:1.43;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body.en{font-size:9.45pt;line-height:1.41}.en .qa{margin-bottom:.45em}body.bi{font-size:9.1pt}.bi td{padding:.3em .7em .3em 0}
+section.s{break-before:page}
+h2,h3,h4,.nh{break-after:avoid;break-inside:avoid}.learn h3+ul,.did{break-inside:auto}
+li,tr,figure,.say,.trap,.qa,.maybe,.learn{break-inside:avoid}
+.net-p{page:wide;break-before:page}.net-p h3{margin:0 0 3mm;font-size:13pt}.net-p svg{display:block;margin:0 auto;max-height:255mm;width:100%}
+.pers{break-inside:avoid}.pers{margin-bottom:1.3em;font-size:.95em}.qa{margin-bottom:.55em}section>h3{margin-top:.9em}.maybe{margin-top:1em}figure{margin:1em 0}.nh{margin-bottom:.9em}h3{margin-top:1.1em}
+.cover h1{font-size:33pt;margin:4mm 0 3mm}.cover .sub{font-size:12.5pt;color:var(--mu);max-width:150mm}
+.cover .ctop{display:flex;justify-content:space-between;font:600 11pt var(--hd);background:var(--crs);border-bottom:1.5px solid var(--cr);margin:-6mm -7mm 0;padding:2.5mm 7mm}
+.cover .box{border:3px solid var(--cr);padding:6mm 7mm;margin-bottom:8mm}
+.toc{list-style:none;padding:0;margin:2mm 0}.toc li{display:flex;gap:3mm;border-bottom:1px solid var(--gr);padding:1.5mm 0;margin:0;align-items:baseline}.toc b{font-family:var(--hd);width:7mm}.toc i{font-style:normal;color:var(--mu);font-size:.88em;margin-left:auto;white-space:nowrap}.toc em{font:600 1em var(--hd);width:8mm;text-align:right}.toc .c b{color:var(--cr)}.toc a{color:inherit;text-decoration:none}.toc .xt,.toc .xe{display:inline}.toc .xe::before{content:" / "}
+.sum{font-size:.93em}.bi .sum{font-size:.86em}
+</style></head><body><main id="o"></main>
+<script src="assets/juri-data.js"></script><script src="assets/juri-content.js"></script><script src="assets/juri-render.js"></script>
+<script>
+const P=new URLSearchParams(location.search);MODE=['tr','en','bi'].includes(P.get('lang'))?P.get('lang'):'tr';document.documentElement.lang=MODE==='en'?'en':'tr';document.body.className=MODE;
+const pg=Object.fromEntries((P.get('pages')||'').split(',').filter(Boolean).map(x=>x.split(':')));
+const toc=(id,no,t,c,r)=>'<li class="'+(c?'c':'')+'"><b>'+no+'</b><a href="#'+id+'">'+I(t)+'</a><i>'+r+'</i><em>'+(pg[id]||'')+'</em></li>';
+let h='<section class="cover"><div class="box"><div class="ctop"><span>MIS411 IT Project Management</span><span>Team 9 · 24.12.2026 · 13:30</span></div><h1>'+T('Jüri Q&amp;A hazırlığı','Jury Q&amp;A preparation')+'</h1><p class="sub">'+B(['Derste öğrendiğimiz kavramları projede nasıl kullandık: listeler, oklar, günler, saatler, iş bölümü, riskler.','How we used the course concepts in the project: lists, arrows, days, hours, work split, risks.'])+'</p></div>'+
+'<p>'+B(['Sıra önemliden önemsize doğru. <b>Kırmızı numara</b> critical demek: bunları herkes bilmeli. Kalanların float\'ı var; vaktin kalırsa oku. Son bölüm, sınıfa girmeden bakılacak tek sayfa.','The order goes from most to least important. A <b>red number</b> means critical: everybody must know it. The rest has float; read it if time allows. The last section is one page to read before you walk in.'])+'</p><ol class="toc">'+
+SEC.map((s,i)=>toc(s.id,i,s.t,s.crit,s.crit?'critical':'float')).join('')+toc('net',SEC.length,UI.net,0,T('ek','appendix'))+'</ol></section>';
+SEC.forEach((s,i)=>{let b;
+ if(s.c)b=s.c.b.map(block).join('')+qShort(s.id);
+ else if(s.id==='soru')b=SEC.filter(x=>x.c).map(x=>{const l=QA.filter(q=>q[0]===x.id);return l.length?'<h3>'+I(x.t)+'</h3>'+l.map(q=>'<div class="qa" id="q'+q.no+'"><p class="q">'+B(['S'+q.no+'. '+q[1],'Q'+q.no+'. '+q[2]])+'</p><p class="a">'+B([q[3],q[4]])+'</p></div>').join(''):''}).join('');
+ else if(s.id==='kisi')b=PEOPLE.map(person).join('');
+ else if(s.id==='geri')b=table(FEED);else if(s.id==='yok')b=table(UNUSED);else b='<div class="sum">'+cheat()+'</div>';
+ h+='<section class="s" id="'+s.id+'">'+head(s,i)+b+'</section>'});
+h+=NETP.map((p,i)=>'<section class="net-p" '+(i?'':'id="net"')+'><h3>'+T(UI.net[0],UI.net[1])+' '+(i+1)+'/3: '+T(p.t[0],p.t[1])+'</h3>'+netPage(i)+'</section>').join('');
+document.getElementById('o').innerHTML=h;
+</script></body></html>
