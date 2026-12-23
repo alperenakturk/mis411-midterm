@@ -62,3 +62,8 @@ details.q{border-bottom:1px solid var(--gr)}details.q summary{cursor:pointer;pad
  .duo,.cc,.maybe ul,.acts{display:block;columns:1}.nums{grid-template-columns:1fr 1fr}.nh .nb{font-size:.8em}.tw table{min-width:32rem}.tw{margin-right:-.9rem}
  details.q summary{grid-template-columns:2.6rem 1fr}details.q .ok{grid-column:2;padding:0}details.q .a{margin-left:2.6rem}}
 @media print{.top,#nav,.lab,.quiz,.skip{display:none}.lay{display:block}}
+
+/* 48 iş (site) */
+details.row{margin:0;padding:0;border-left:0;border-bottom:1px solid var(--gr)}details.row summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:3.2rem 1fr auto;gap:.3rem;padding:.6rem 0;font-weight:600}details.row summary::-webkit-details-marker{display:none}details.row summary b{color:var(--bl)}details.row[open]{padding-bottom:.9rem}details.row[open] summary{color:var(--bl)}
+#satir .big{font:700 clamp(1.25rem,3vw,1.65rem)/1.3 var(--hd);margin:1.1rem 0 .7rem}.nw{margin:.4em 0}
+@media (max-width:640px){.why>div{display:block;margin:.5em 0}.why dt{line-height:1.3}}

@@ -50,6 +50,7 @@ function netPage(pi,V){const P=NETP[pi],W=158,H=102,PX=172,PY=144,X0=8,Y0=pi===1
  if(pi===2){const [x,y]=pos('8.2.2'),fy=y+H+36;const T0=V?Math.max(...Object.values(V).map(v=>v.ef)):160;['1.2.2','8.3.2'].forEach(k=>{const [a,b]=pos(k);e+=`<path d="M${a+W/2} ${b+H}V${fy-16}H${x+W/2}" fill="none" stroke="${NL}" stroke-width="1.3"/>`});e+=line(`M${x+W/2} ${y+H}V${fy-1}`,1)+`<rect x="${x-6}" y="${fy}" width="${W+12}" height="26" rx="13" fill="${CRS}" stroke="${CR}" stroke-width="2"/><text x="${x+W/2}" y="${fy+17.5}" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}">FINISH · ${T('gün','day')} ${T0}</text>`}
  return `<svg class="net" viewBox="0 0 ${X0*2+PX*6-14} ${HT}" role="img" aria-label="Network diagram ${pi+1}">${mark(id)}${e}${tags}${Object.keys(P.n).map(i=>node(byId[i],...pos(i),W,H,val(i))).join('')}</svg>`}
 
+const RN={R1:['Script bozulur','Script breaks'],R2:['Script onarılamaz','Script cannot be repaired'],R3:['Laboratuvar bilgisayarı yetmez','Lab computer too weak'],R4:['Elektrik ya da ağ kesilir','Power or network cut'],R5:['Biten kullanım ekrandan kaybolur','Finished use disappears'],R6:['"Kullanımda" şarj demek değil','"In use" is not charging'],R7:['Örneklem küçük','Small sample'],R8:['Endeks onaylanmaz','Index not approved'],R9:['Sınav haftaları','Exam weeks'],R10:['Veri çok büyür','Data grows quickly'],R11:['Değişkenin kaynağı zayıf','Weak literature support']};
 const FIG={
 chain(){const id='m'+(++mk),bx=(x,y,w,t,s,c)=>`<rect x="${x}" y="${y}" width="${w}" height="56" fill="${c?CRS:NB}" stroke="${c?CR:NL}" stroke-width="${c?2:1.3}"/><text x="${x+w/2}" y="${y+24}" text-anchor="middle" font-size="16.5" font-weight="700" fill="${INK}">${t}</text><text x="${x+w/2}" y="${y+44}" text-anchor="middle" font-size="14" fill="${MU}">${s}</text>`;
  const ar=(d)=>`<path d="${d}" fill="none" stroke="${NL}" stroke-width="1.6" marker-end="url(#${id})"/>`;const w=148,g=22,X=i=>4+i*(w+g);
@@ -81,11 +82,22 @@ scurve(){const W=840,L=40,R=12,n=32,x=i=>L+(i+.5)*(W-L-R)/n,H1=220,t1=22,y1=v=>t
  [[1,77],[22,51]].map(([i,v])=>`<text x="${x(i)}" y="${y2(v)-4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${INK}">W${i}: ${v}</text>`).join('')+
  mon.map((m,i)=>`<text x="${i===7?W-2:L+m[2]*(W-L-R)/n}" text-anchor="${i===7?'end':'start'}" y="397" font-size="11.5" fill="${MU}">${T(m[0],m[1])}</text>`).join('')+`<g class="hit"></g></svg>`},
 load(){const v=[212.4,209.4,211.4,214.8],nm=['Alperen','Tecem','Nevin','Feyza'];return `<svg viewBox="0 0 860 128" role="img" aria-label="${T('Kişi başı saat','Hours per person')}">`+v.map((k,i)=>`<text x="0" y="${i*31+20}" font-size="14" fill="${INK}">${nm[i]}</text><rect x="90" y="${i*31+7}" width="${k*3.2}" height="18" rx="3" fill="${BL}"/><text x="${98+k*3.2}" y="${i*31+21}" font-size="13.5" font-weight="700" fill="${INK}">${num(k)}</text>`).join('')+'</svg>'},
-risk(){const N={R1:['Script bozulur','Script breaks'],R2:['Script onarılamaz','Script cannot be repaired'],R3:['Laboratuvar bilgisayarı yetmez','Lab computer too weak'],R4:['Elektrik ya da ağ kesilir','Power or network cut'],R5:['Biten kullanım ekrandan kaybolur','Finished use disappears'],R6:['"Kullanımda" şarj demek değil','"In use" is not charging'],R7:['Örneklem küçük','Small sample'],R8:['Endeks onaylanmaz','Index not approved'],R9:['Sınav haftaları','Exam weeks'],R10:['Veri çok büyür','Data grows quickly'],R11:['Değişkenin kaynağı zayıf','Weak literature support']};
+risk(){const N=RN;
  const L=MODE==='bi'?440:270,sc=(860-L-46)/16.5,rh=30;return `<svg viewBox="0 0 860 ${RISK.length*rh+30}" role="img" aria-label="EMV"><rect x="${L}" y="4" width="12" height="12" rx="2" fill="${BLS}"/><text x="${L+18}" y="14" font-size="12.5" fill="${INK}">EMV (${T('önce','before')})</text><rect x="${L+170}" y="4" width="12" height="12" rx="2" fill="${BL}"/><text x="${L+188}" y="14" font-size="12.5" fill="${INK}">EMV2 (${T('sonra','after')})</text>`+
  RISK.map((r,i)=>{const y=28+i*rh,a=r.A*r.B,b=r.C*r.D;return `<text x="0" y="${y+17}" font-size="13" fill="${INK}"><tspan font-weight="700">${r.id}</tspan>  ${esc(T(...N[r.id]))}</text><rect x="${L}" y="${y+1}" width="${a*sc}" height="11" rx="2" fill="${BLS}"/><rect x="${L}" y="${y+14}" width="${b*sc}" height="11" rx="2" fill="${BL}"/><text x="${L+a*sc+5}" y="${y+11}" font-size="11" fill="${MU}">${num(a)}</text><text x="${L+b*sc+5}" y="${y+24}" font-size="11" font-weight="700" fill="${INK}">${num(b)}</text>`}).join('')+'</svg>'}};
 
 /* ---------- bloklar ---------- */
+/* {n} -> soru bankasına bağlantı */
+const QL=h=>h.replace(/\{(\d+)\}/g,(m,n)=>'<a class="ql" href="#q'+n+'">'+QN+n+'</a>');
+const wid=i=>'w'+i.replace(/\./g,'_');
+const PN=['Alperen','Tecem','Nevin','Feyza',['danışman','advisor']];
+const LBL=[['w',['Ne?','What?']],['n',['Neden bu sırada?','Why here?']],['d',['Neden bu süre?','Why this long?']],['k',['Neden bu kişiler?','Why these people?']]];
+const roleLine=a=>['A','P','R','I','S'].map(l=>{const n=a.r.map((x,i)=>x===l?(i<4?PN[i]:T(...PN[4])):0).filter(Boolean);return n.length?'<b>'+l+'</b> '+n.join(', '):''}).filter(Boolean).join(' · ');
+const rowMeta=a=>'<p class="rm">'+a.d+' '+T('iş günü','working days')+' ('+a.es+'–'+a.ef+') · '+a.e+' '+T('saat','hours')+' · '+T('predecessor','predecessor')+': '+(a.p.join(', ')||'START')+'<br>'+roleLine(a)+'</p>';
+const rowBody=a=>rowMeta(a)+'<dl class="why">'+LBL.map(([k,l])=>'<div><dt>'+T(...l)+'</dt><dd>'+B(WHY[a.id][k])+'</dd></div>').join('')+'</dl>';
+const rowHead=a=>'<b>'+a.id+'</b> <span>'+esc(a.n)+'</span><i class="'+(a.tf?'':'c')+'">'+(a.tf?'float '+a.tf:'critical')+'</i>';
+function rows(){return Object.keys(DEL).map(d=>'<div class="dg"><h3>'+d+'. '+DEL[d]+'</h3><p>'+B(DELW[d])+'</p>'+ACT.filter(a=>a.id[0]===d).map(a=>globalThis.SITE?'<details class="row" id="'+wid(a.id)+'" data-id="'+a.id+'"><summary>'+rowHead(a)+'</summary>'+rowBody(a)+'</details>':'<div class="row" id="'+wid(a.id)+'"><h4>'+rowHead(a)+'</h4>'+rowBody(a)+'</div>').join('')+'</div>').join('')}
+const tour=()=>QL(table({h:[['Sayfa','Page'],['15 saniyede böyle anlat','Say this in 15 seconds'],['Gösterebileceği yerler','Where they may point']],r:TOUR.map(t=>['<b>'+t[0]+'</b>',t[1],t[2]])},'tour'));
 const table=(t,cls)=>'<div class="tw"><table class="'+(cls||'')+'"><thead><tr>'+t.h.map(c=>'<th>'+I(c)+'</th>').join('')+'</tr></thead><tbody>'+t.r.map(r=>'<tr>'+r.map((c,i)=>'<td>'+I(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 const list=(a,t,c)=>'<'+t+(c?' class="'+c+'"':'')+'>'+a.map(x=>'<li>'+B(x)+'</li>').join('')+'</'+t+'>';
 function block(b){
@@ -94,9 +106,10 @@ function block(b){
  if(b.p)return '<p>'+B(b.p)+'</p>';
  if(b.h)return '<h3>'+I(b.h)+'</h3>';
  if(b.ul)return list(b.ul,'ul');if(b.ol)return list(b.ol,'ol');
- if(b.tb)return table(b.tb);
+ if(b.tb)return table(typeof b.tb==='function'?b.tb():b.tb,b.cls);
+ if(b.tour)return tour();if(b.rows)return rows();
  if(b.say)return '<div class="say"><h4>'+I(UI.say)+'</h4><p>'+B(b.say)+'</p></div>';
- if(b.trap)return '<div class="trap"><h4>'+I(UI.trap)+'</h4><p>'+B(b.trap)+'</p></div>';
+ if(b.trap)return '<div class="trap"><h4>'+I(UI.trap)+'</h4><p>'+QL(B(b.trap))+'</p></div>';
  if(b.fig)return '<figure data-fig="'+b.fig+'"><div class="fg">'+FIG[b.fig]()+'</div><figcaption>'+B(b.c)+'</figcaption></figure>';return ''}
 QA.forEach((q,i)=>q.no=i+1);
 const SEC=[...C.map((c,i)=>({id:c.id,crit:c.crit,t:c.t,s:c.s,c})),{id:'soru',crit:1,t:UI.qa,s:UI.qas},{id:'kisi',crit:1,t:UI.ppl,s:UI.ppls},{id:'geri',crit:0,t:UI.fb,s:UI.fbs},{id:'yok',crit:0,t:UI.un,s:UI.uns},{id:'ozet',crit:1,t:UI.ch,s:UI.chs}];
@@ -104,7 +117,7 @@ const SEC=[...C.map((c,i)=>({id:c.id,crit:c.crit,t:c.t,s:c.s,c})),{id:'soru',cri
 const head=(s,i)=>'<header class="nh '+(s.crit?'cr':'')+'"><div class="nb"><span>'+T('Bölüm','Section')+' '+i+'</span><span>'+(s.crit?T('Critical: mutlaka bil','Critical: must know'):T('Float var: vaktin kalırsa','Has float: if time allows'))+'</span></div><h2>'+I(s.t)+'</h2><p>'+I(s.s)+'</p></header>';
 const qShort=id=>{const l=QA.filter(q=>q[0]===id);return l.length?'<div class="maybe"><h4>'+I(UI.maybe)+'</h4><ul>'+l.map(q=>'<li><a href="#q'+q.no+'">'+QN+q.no+'</a> '+(MODE==='en'?q[2]:q[1])+'</li>').join('')+'</ul></div>':''};
 function person(p){const A=ACT.filter(a=>a.r[p.k]==='A'),h=ACT.reduce((t,a)=>t+a.e*a.sh[p.k]/100,0),R=RISK.filter(r=>r.own.startsWith(p.n));
- return '<section class="pers"><div class="ph"><h3>'+p.n+'</h3><span>'+I(p.role)+'</span><b>'+num(h)+' '+T('planlı saat','planned hours')+'</b></div><p>'+B(p.st)+'</p><h4>'+I(UI.acc)+'</h4><ul class="acts">'+A.map(a=>'<li class="'+(a.tf===0?'c':'')+'"><b>'+a.id+'</b> '+a.n.replace(/ \(.*\)/,'')+'<i>'+(a.tf===0?'critical':'float '+a.tf)+'</i></li>').join('')+'</ul><p class="own"><b>'+T('Sahibi olduğu riskler','Risks owned')+':</b> '+R.map(r=>r.id).join(', ')+(p.n==='Nevin'?' ('+T('yedek','backup')+': R1, R2)':'')+'</p><h4>'+I(UI.youq)+'</h4>'+p.q.map(q=>'<div class="qa"><p class="q">'+B([q[0],q[1]])+'</p><p class="a">'+B([q[2],q[3]])+'</p></div>').join('')+'</section>'}
+ return '<section class="pers"><div class="ph"><h3>'+p.n+'</h3><span>'+I(p.role)+'</span><b>'+num(h)+' '+T('planlı saat','planned hours')+'</b></div><p>'+B(p.st)+'</p><h4>'+I(UI.acc)+'</h4><ul class="acts">'+A.map(a=>'<li class="'+(a.tf===0?'c':'')+'"><a href="#'+wid(a.id)+'"><b>'+a.id+'</b></a> '+a.n.replace(/ \(.*\)/,'')+'<i>'+(a.tf===0?'critical':'float '+a.tf)+'</i></li>').join('')+'</ul><p class="own"><b>'+T('Sahibi olduğu riskler','Risks owned')+':</b> '+R.map(r=>r.id).join(', ')+(p.n==='Nevin'?' ('+T('yedek','backup')+': R1, R2)':'')+'</p><h4>'+I(UI.youq)+'</h4>'+p.q.map(q=>'<div class="qa"><p class="q">'+B([q[0],q[1]])+'</p><p class="a">'+B([q[2],q[3]])+'</p></div>').join('')+'</section>'}
 const cheat=()=>'<div class="cheat"><dl class="nums">'+CHEAT.nums.map(n=>'<div><dt>'+(MODE==='en'?pair(n[0])[1]:pair(n[0])[0])+'</dt><dd>'+I(n[1])+'</dd></div>').join('')+'</dl><div class="cc"><div><h3>'+I(UI.form)+'</h3><ul class="fm">'+CHEAT.form.map(f=>'<li>'+I(f)+'</li>').join('')+'</ul></div><div><h3>'+I(UI.one)+'</h3><ul>'+CHEAT.one.map(f=>'<li>'+I(f)+'</li>').join('')+'</ul></div></div></div>';
 /* CPM hesabı: d = {id: ek gün} (1.2.2 tarihi 1 Aralık'ta sabit: en erken 22. gün) */
 function cpm(x){const D={},ES={},EF={},LS={},LF={},suc={};ACT.forEach(a=>{D[a.id]=Math.max(0,a.d+((x||{})[a.id]||0));a.p.forEach(p=>(suc[p]=suc[p]||[]).push(a.id))});

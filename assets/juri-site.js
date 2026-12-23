@@ -7,7 +7,7 @@ const NM=['Alperen','Tecem','Nevin','Feyza'];
 const SUC={};ACT.forEach(a=>a.p.forEach(p=>(SUC[p]=SUC[p]||[]).push(a.id)));
 /* iş günü -> tarih (0 = 30 Ekim 2026 Cuma sabahı); f=1 bitiş tarihi */
 function date(n,f){const d=new Date(Date.UTC(2026,9,30));let k=f?Math.max(0,n-1):n;while(k>0){d.setUTCDate(d.getUTCDate()+1);if(d.getUTCDay()%6)k--}return d.toLocaleDateString(MODE==='en'?'en-GB':'tr-TR',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
-const F={act:'3.1.3',dl:0,page:0,who:'all',risk:'R1',D:null,wk:7,pers:0,q:null,show:0,only:0};
+const F={act:'3.1.3',dl:0,page:0,who:'all',risk:'R1',D:null,wk:7,pers:0,rw:'all',row:'3.1.4',rs:0,q:null,show:0,only:0};
 const btns=(o,cur,name)=>'<div class="seg" role="group">'+o.map(([v,l])=>'<button data-'+name+'="'+v+'" aria-pressed="'+(String(v)===String(cur))+'">'+l+'</button>').join('')+'</div>';
 const chip=i=>'<button data-act="'+i+'">'+i+'</button>';
 
@@ -28,7 +28,7 @@ function drawNet(jump){const a=byId[F.act];if(!a)return;if(jump)F.page=NETP.find
  $$('.nd',s).forEach(n=>{const i=n.dataset.id;n.setAttribute('role','button');n.setAttribute('aria-label',i+' '+byId[i].n);if(i===F.act)n.classList.add('on');if(a.p.includes(i))n.classList.add('pr');if((SUC[F.act]||[]).includes(i))n.classList.add('su')});
  if($('.nd.on',s))s.classList.add('sel');
  const e=a.p.length?a.p.map(p=>r.V[p].ef):[0],su=SUC[F.act]||[];
- $('#ninf').innerHTML='<p><b>'+a.id+' '+esc(a.n)+'</b></p><p>'+T('Tarih','Dates')+': '+date(v.es)+' – '+date(v.ef,1)+' · '+T('efor','effort')+' '+a.e+' '+T('saat','h')+' · Accountable: '+NM[a.r.indexOf('A')]+' · '+a.dep+'</p>'+
+ $('#ninf').innerHTML='<p><b>'+a.id+' '+esc(a.n)+'</b></p><p>'+T('Tarih','Dates')+': '+date(v.es)+' – '+date(v.ef,1)+' · '+T('efor','effort')+' '+a.e+' '+T('saat','h')+' · Accountable: '+NM[a.r.indexOf('A')]+' · '+a.dep+'</p>'+'<div class="nw">'+B(WHY[a.id].w)+B(WHY[a.id].n).replace(/^/,MODE==='bi'?'':' ')+' <a href="#'+wid(a.id)+'">'+T('Hepsi','More')+'</a></div>'+
  '<p>'+T('Predecessor','Predecessors')+': '+(a.p.length?a.p.map(chip).join(''):'START')+' &nbsp; Successor: '+(su.length?su.map(chip).join(''):'FINISH')+'</p>'+
  '<p>ES = '+(F.act==='1.2.2'?'EF 1.2.1 + lag 12 = '+v.es:a.p.length>1?'max('+e.join(', ')+') = '+v.es:a.p.length?'EF '+a.p[0]+' = '+v.es:'0')+' · EF = '+v.es+' + '+v.d+' = '+v.ef+'<br>LF = '+(su.length>1?'min('+su.map(i=>r.V[i].ls).join(', ')+') = '+v.lf:su.length?'LS '+su[0]+' = '+v.lf:r.T)+' · LS = '+v.lf+' − '+v.d+' = '+v.ls+' · float = '+v.ls+' − '+v.es+' = <b>'+v.tf+'</b></p>'+(F.act==='1.2.1'?'<p>'+T('1.2.1 için "Dikkat" kutusuna bak: lag yöntemiyle float 2 çıkar.','For 1.2.1 see the "Watch out" box: with the lag method the float is 2.')+'</p>':'');
  if(jump){const n=$('.nd.on rect',s);if(n){const R=n.getBoundingClientRect(),Q=box.getBoundingClientRect();box.scrollTop+=R.top-Q.top-Q.height/3;box.scrollLeft+=R.left-Q.left-Q.width/2+R.width/2}}}
@@ -47,6 +47,12 @@ function drawWeek(){const w=F.wk,s=w*5,e=s+5,run=ACT.filter(a=>a.es<e&&a.ef>s),p
  $('#wres').innerHTML='<div><b>'+num(WK.plan[w])+'</b><span>'+T('bu hafta planlanan saat','hours planned this week')+'</span></div><div><b>'+num(WK.cum[w])+'</b><span>'+T('hafta sonunda kümülatif','cumulative at the end of the week')+'</span></div><div><b>'+pc+'</b><span>'+T('848 saatin yüzdesi','of the 848 hours')+'</span></div>';
  $('#winf').innerHTML='<p>'+T('Bu hafta süren işler','Activities running this week')+':</p><p>'+run.map(a=>'<span style="display:block">'+chip(a.id)+' '+esc(a.n)+(a.tf===0?' <span style="color:var(--cr)">critical</span>':'')+'</span>').join('')+'</p>';
  $$('.wb').forEach((b,i)=>b.setAttribute('fill',i===w?CR:BL))}
+/* ---- rastgele satır ---- */
+function labRow(){return '<div class="lab" id="satir"><h3>'+T('Bana bir satır göster','Point at a row')+'</h3><p>'+B(['Hoca gibi rastgele bir satır gösterir. Önce kendin anlat: ne, neden bu sırada, neden bu süre, neden bu kişiler? Sonra cevabı aç.','Points at a random row, as the professor would. Explain it yourself first: what is it, why here, why this long, why these people? Then open the answer.'])+'</p><div id="wseg"></div><div id="wbox" aria-live="polite"></div></div>'}
+const wPool=()=>ACT.filter(a=>F.rw==='all'?1:F.rw==='cr'?a.tf===0:a.r[F.rw]==='A');
+function nextRow(){const p=wPool().filter(a=>a.id!==F.row);F.row=p[Math.floor(Math.random()*p.length)].id;F.rs=0;drawRow()}
+function drawRow(){const a=byId[F.row];$('#wseg').innerHTML=btns([['all',T('Hepsi','All')],['cr','Critical'],...NM.map((n,i)=>[i,n])],F.rw,'rw');
+ $('#wbox').innerHTML='<p class="big">'+a.id+' '+esc(a.n)+'</p>'+(F.rs?rowBody(a):'')+'<p>'+(F.rs?'':'<button class="btn p" data-r="show">'+T('Cevabı göster','Show the answer')+'</button> ')+'<button class="btn" data-r="next">'+T('Başka satır','Another row')+'</button></p>'}
 /* ---- hoca modu ---- */
 function pool(){return QA.filter(q=>!F.only||!st.ok.includes(q.no))}
 function nextQ(){const p=pool().filter(q=>q.no!==F.q);F.q=p.length?p[Math.floor(Math.random()*p.length)].no:(pool()[0]||{}).no||null;F.show=0;drawQuiz()}
@@ -67,10 +73,10 @@ function render(){MODE=st.lang;document.documentElement.lang=MODE==='en'?'en':'t
  $('#mt').textContent=T('Menü','Menu');
  $('#mn').innerHTML='<h3>'+T('PDF indir','Download PDF')+'</h3><a href="pdf/MIS411-juri-TR.pdf">Türkçe (PDF)</a><a href="pdf/MIS411-jury-EN.pdf">English (PDF)</a><a href="pdf/MIS411-juri-TR-EN.pdf">Türkçe + English (PDF)</a><h3>'+T('Arşiv','Archive')+'</h3><a href="midterm.html">'+T('Eski midterm çalışma sayfaları','Old midterm study pages')+'</a>';
  $('#nav').innerHTML='<ol>'+SEC.map((s,i)=>'<li class="'+(s.crit?'':'f')+'"><a href="#'+s.id+'">'+i+'. '+I(s.t)+'</a></li>').join('')+'</ol>';
- let h='<div class="hero"><h1>'+T('Bu listeyi nasıl yaptınız?','How did you make this list?')+'</h1><p>'+B(['24 Aralık Perşembe 13:30, jüri Q&amp;A. Hoca projenin konusunu değil, derste öğrettiği kavramları nasıl kullandığımızı soracak. Menüdeki <b>kırmızı hat</b> critical path: kırmızı çerçeveli bölümleri herkes bilmeli. Mavi çerçevelilerin float\'ı var, vaktin kalırsa oku.','Thursday 24 December, 13:30, jury Q&amp;A. The questions will be about how we used the course concepts, not about the topic. The <b>red line</b> in the menu is the critical path: everybody must know the sections in a red frame. The blue ones have float; read them if time allows.'])+'</p><div class="go"><a class="btn p" href="#soru">'+T('Kendini dene','Test yourself')+'</a><a class="btn" href="#net">'+T('Canlı network','Live network')+'</a><a class="btn" href="#ozet">'+T('Tek sayfa özet','One-page summary')+'</a></div></div>';
+ let h='<div class="hero"><h1>'+T('Bu listeyi nasıl yaptınız?','How did you make this list?')+'</h1><p>'+B(['24 Aralık Perşembe 13:30, jüri Q&amp;A. Hoca projenin konusunu değil, derste öğrettiği kavramları nasıl kullandığımızı soracak. Menüdeki <b>kırmızı hat</b> critical path: kırmızı çerçeveli bölümleri herkes bilmeli. Mavi çerçevelilerin float\'ı var, vaktin kalırsa oku.','Thursday 24 December, 13:30, jury Q&amp;A. The questions will be about how we used the course concepts, not about the topic. The <b>red line</b> in the menu is the critical path: everybody must know the sections in a red frame. The blue ones have float; read them if time allows.'])+'</p><div class="go"><a class="btn p" href="#soru">'+T('Kendini dene','Test yourself')+'</a><a class="btn" href="#satir">'+T('Bana bir satır göster','Point at a row')+'</a><a class="btn" href="#net">'+T('Canlı network','Live network')+'</a><a class="btn" href="#ozet">'+T('Tek sayfa özet','One-page summary')+'</a></div></div>';
  SEC.forEach((s,i)=>{let b;
   if(s.c){b=s.c.b.map(x=>block(x)+(x.fig==='scurve'?labWeek():x.fig==='risk'?labRisk():x.fig==='load'?'':'')).join('');
-   if(s.id==='cpm')b+=labNet();if(s.id==='ram')b+=labRam();
+   if(s.id==='is48')b=labRow()+b;if(s.id==='cpm')b+=labNet();if(s.id==='ram')b+=labRam();
    if(s.id==='oklar')b+='<p><a class="btn" href="#net">'+T('48 işin tamamını canlı network\'te aç','Open all 48 activities in the live network')+'</a></p>';b+=qShort(s.id)}
   else if(s.id==='soru')b=bank();else if(s.id==='kisi')b='<div id="pseg" style="margin-bottom:1.2rem"></div><div id="pbox"></div>';
   else if(s.id==='geri')b=table(FEED);else if(s.id==='yok')b=table(UNUSED);else b=cheat();
@@ -78,12 +84,12 @@ function render(){MODE=st.lang;document.documentElement.lang=MODE==='en'?'en':'t
  $('#o').innerHTML=h;$$('figure .fg').forEach(f=>{f.tabIndex=0;f.setAttribute('role','region');f.setAttribute('aria-label',T('Şekil','Figure'))});
  $$('figure[data-fig="net1"] .nd').forEach(n=>n.setAttribute('role','link'));$$('figure[data-fig="net1"] .nd').forEach(n=>n.setAttribute('aria-label',n.dataset.id));
  $$('.wb').forEach((b,i)=>{b.style.cursor='pointer';const t=document.createElementNS('http://www.w3.org/2000/svg','title');t.textContent=WK.lab[i]+': '+num(WK.plan[i])+' h, Σ '+num(WK.cum[i])+' h';b.appendChild(t)});
- if(F.q==null)F.q=16;drawNet(1);drawRam();drawRisk();drawWeek();drawPers();drawQuiz();spy()}
+ if(F.q==null)F.q=16;drawNet(1);drawRam();drawRisk();drawWeek();drawPers();drawRow();drawQuiz();spy()}
 let io;function spy(){if(io)io.disconnect();io=new IntersectionObserver(()=>{let c=SEC[0].id;$$('section.s').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.35)c=s.id});cur(c)},{rootMargin:'-20% 0px -60% 0px',threshold:[0,.01]});$$('section.s').forEach(s=>io.observe(s))}
 let last;function cur(id){if(id===last&&$('#nav a[aria-current]'))return;last=id;$$('#nav a').forEach(a=>{const on=a.hash==='#'+id;if(on){a.setAttribute('aria-current','true');const n=$('#nav'),R=a.getBoundingClientRect(),Q=n.getBoundingClientRect();if(n.scrollWidth>n.clientWidth+4)n.scrollLeft+=R.left-Q.left-40;else if(R.bottom>Q.bottom||R.top<Q.top)n.scrollTop+=R.top-Q.top-60}else a.removeAttribute('aria-current')})}
-function openQ(){const m=location.hash.match(/^#q(\d+)$/);if(m){const d=$(location.hash);if(d){d.open=true;d.scrollIntoView()}}}
+function openQ(){const m=location.hash.match(/^#(q\d+|w\d_\d_\d)$/);if(m){const d=$(location.hash);if(d){d.open=true;d.scrollIntoView()}}}
 document.addEventListener('click',e=>{const t=e.target.closest('button,.nd,.wb,a');const m=$('.menu');if(m.open&&!e.target.closest('.menu'))m.open=false;if(!t)return;const d=t.dataset;
- if(t.matches('a')){if(t.closest('.menu'))m.open=false;if(/^#q\d+$/.test(t.hash||'')&&t.hash===location.hash)openQ();return}
+ if(t.matches('a')){if(t.closest('.menu'))m.open=false;if(/^#(q\d+|w\d_\d_\d)$/.test(t.hash||'')&&t.hash===location.hash)openQ();return}
  if(d.l){const y=$$('section.s').map(s=>[s,s.getBoundingClientRect().top]).filter(x=>x[1]<200).pop();st.lang=d.l;save();if(location.search)history.replaceState(null,'',location.pathname+location.hash);render();if(y&&scrollY>200)document.getElementById(y[0].id).scrollIntoView({behavior:'instant'});return}
  if(t.matches('.nd')){pick(d.id,!t.closest('#nsvg'));return}
  if(t.matches('.wb')){F.wk=+d.w;drawWeek();return}
@@ -91,6 +97,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,.nd,.wb,a
  if(d.page!=null){F.page=+d.page;drawNet();return}
  if(d.who!=null){F.who=d.who==='all'?'all':+d.who;drawRam();return}
  if(d.risk){F.risk=d.risk;F.D=null;drawRisk();return}
+ if(d.rw!=null){F.rw=/\d/.test(d.rw)?+d.rw:d.rw;nextRow();return}
+ if(d.r){if(d.r==='next')nextRow();else{F.rs=1;drawRow()}return}
  if(d.pers!=null){F.pers=+d.pers;drawPers();return}
  if(d.q){if(d.q==='show'){F.show=1;drawQuiz();$('[data-q="ok"]').focus({preventScroll:true})}else if(d.q==='reset'){st.ok=[];save();nextQ()}else{if(d.q==='ok'&&!st.ok.includes(F.q))st.ok.push(F.q);if(d.q==='no')st.ok=st.ok.filter(x=>x!==F.q);save();nextQ();const b=$('[data-q="show"]');if(b)b.focus({preventScroll:true})}}});
 function pick(id,go){F.act=id;F.dl=0;drawNet(1);if(go)$('#net').scrollIntoView();else{const n=$('#nsvg .nd.on');if(n)n.focus({preventScroll:true})}}

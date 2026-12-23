@@ -42,9 +42,9 @@ const C=[
  {tb:{h:[['Sütun','Column'],['Kaynağı','Source']],r:[
   ['WBS ID, Activity, Description',['WBS ve WBS dictionary','WBS and WBS dictionary']],
   ['Duration',['Ekip tahmini, iş günüyle (2–60 gün)','Team estimate in working days (2–60 days)']],
-  ['Predecessor, Dependency type',['"Hangi çıktı olmadan başlayamam?" sorusu (2. bölüm)','The question "which output must exist before I start?" (section 2)']],
-  ['Resources',['RAM\'deki efor payları (5. bölüm)','Effort shares in the RAM (section 5)']],
-  ['ES, EF, LS, LF, Float',['CPM formülleri (3. bölüm)','CPM formulas (section 3)']],
+  ['Predecessor, Dependency type',['"Hangi çıktı olmadan başlayamam?" sorusu (3. bölüm)','The question "which output must exist before I start?" (section 3)']],
+  ['Resources',['RAM\'deki efor payları (6. bölüm)','Effort shares in the RAM (section 6)']],
+  ['ES, EF, LS, LF, Float',['CPM formülleri (4. bölüm)','CPM formulas (section 4)']],
   ['Start / Finish date',['ES ve EF\'nin takvime çevrilmesi','ES and EF converted to the calendar']],
  ]}},
  {say:['Bölmeye deliverable\'lardan başladık. Her deliverable\'ı work package\'lara, her work package\'ı activity\'lere böldük. Bir parçanın süresini ve sorumlusunu yazabildiğimiz noktada durduk.',
