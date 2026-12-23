@@ -2,6 +2,13 @@
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const K='mis411juri';let st={lang:'tr',ok:[]};try{Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
 const ql=new URLSearchParams(location.search).get('lang');if(['tr','en','bi'].includes(ql))st.lang=ql;
+/* sürüm adresten anlaşılır: boş = seçim ekranı, #oz… = öz, diğer her şey = detaylı */
+let V,io,last;const verOf=h=>h===''?null:h==='#o'?V||'full':/^#oz/.test(h)?(h==='#ozet'?'full':'oz'):'full';
+const S=()=>V==='oz'?BSEC:V?SEC:[];
+const PDFS={oz:[['MIS411-oz-TR.pdf','Türkçe'],['MIS411-short-EN.pdf','English'],['MIS411-oz-TR-EN.pdf','Türkçe + English']],full:[['MIS411-juri-TR.pdf','Türkçe'],['MIS411-jury-EN.pdf','English'],['MIS411-juri-TR-EN.pdf','Türkçe + English']]};
+const pdfs=k=>PDFS[k].map(p=>'<a href="pdf/'+p[0]+'">'+p[1]+' (PDF)</a>').join('');
+const VN={oz:['Öz','Short'],full:['Detaylı','Detailed']};
+const vb=()=>['oz','full'].map(v=>'<button data-v="'+v+'" aria-pressed="'+(V===v)+'">'+T(...VN[v])+'</button>').join('');
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const NM=['Alperen','Tecem','Nevin','Feyza'];
 const SUC={};ACT.forEach(a=>a.p.forEach(p=>(SUC[p]=SUC[p]||[]).push(a.id)));
@@ -64,15 +71,24 @@ function drawQuiz(){const q=QA.find(x=>x.no===F.q),sec=q&&SEC.find(s=>s.id===q[0
  '<p style="margin:1rem 0 0"><label><input type="checkbox" id="qonly" '+(F.only?'checked':'')+'> '+T('Yalnızca bilemediklerimi sor','Ask only the ones I do not know yet')+'</label> '+(n?'<button class="btn" style="margin-left:.8rem;padding:.2em .7em;min-height:0" data-q="reset">'+T('Sıfırla','Reset')+'</button>':'')+'</p></div>';
  $$('details.q').forEach(d=>{$('.ok',d).textContent=st.ok.includes(+d.dataset.n)?T('bildin','known'):''})}
 const bank=()=>'<div class="quiz" id="quiz"></div><p><label for="qf">'+T('Sorularda ara','Search the questions')+'</label><input class="find" id="qf" type="search" placeholder="'+T('float, lag, EMV…','float, lag, EMV…')+'"></p>'+SEC.filter(x=>x.c).map(x=>{const l=QA.filter(q=>q[0]===x.id);return l.length?'<div class="qg"><h3>'+I(x.t)+'</h3>'+l.map(q=>'<details class="q" id="q'+q.no+'" data-n="'+q.no+'"><summary><b>'+QN+q.no+'</b><span>'+B([q[1],q[2]])+'</span><span class="ok"></span></summary><div class="a">'+B([q[3],q[4]])+'</div></details>').join('')+'</div>':''}).join('')+'<p class="none" id="qn" hidden>'+T('Bu kelimeyle soru yok. Daha kısa bir kelime dene.','No question with this word. Try a shorter one.')+'</p>';
-function drawPers(){$('#pseg').innerHTML=btns(NM.map((n,i)=>[i,n]),F.pers,'pers');$('#pbox').innerHTML=person(PEOPLE.find(p=>p.k===F.pers))}
+function drawPers(){$('#pseg').innerHTML=btns(NM.map((n,i)=>[i,n]),F.pers,'pers');$('#pbox').innerHTML=(V==='oz'?personB:person)(PEOPLE.find(p=>p.k===F.pers))}
 
 /* ---- sayfa ---- */
-function render(){MODE=st.lang;document.documentElement.lang=MODE==='en'?'en':'tr';document.body.className=MODE;
+function choose(){const c=(v,t,s,l)=>'<div class="nh vc '+(v==='oz'?'cr':'')+'"><div class="nb"><span>'+T(...t)+'</span></div><h2>'+T(...VN[v])+'</h2><p>'+B(s)+'</p>'+list(l,'ul')+'<button class="btn '+(v==='oz'?'p':'')+'" data-v="'+v+'">'+T(...(v==='oz'?['Öz sürümü aç','Open the short version']:['Detaylı sürümü aç','Open the detailed version']))+'</button></div>';
+ $('#o').innerHTML='<div class="hero"><h1>'+T('Hangi sürüme bakmak istersin?','Which version do you want?')+'</h1><p>'+B(['İkisi de aynı projeyi anlatıyor. İstediğin zaman öbürüne geçebilirsin.','Both explain the same project. You can switch at any time.'])+'</p></div><div class="vs">'+
+ c('oz',['Önce bunu oku','Read this first'],['Projeyi sade bir dille baştan sona anlatır.','Explains the project from start to finish in plain language.'],[['Excel ve Word sayfaları sırayla: burada ne var, neden böyle yaptık','The Excel and Word pages in order: what is there and why we did it this way'],['Her bölümde bilmen iyi olacak bir not','A note in each section that is good to know'],['Kişi kişi işler, sayılar ve formüller','The activities by person, numbers and formulas']])+
+ c('full',['Vaktin varsa','If you have time'],['Her şeyin nedeni, hesabı ve olası sorular.','The reason and calculation behind everything, and possible questions.'],[['48 işin tek tek gerekçesi','The reasons for all 48 activities'],[QA.length+' soru ve kendini deneme',QA.length+' questions and a self-test'],['Canlı network diagram, RAM ve risk hesabı','Live network diagram, RAM and risk calculation']])+'</div>'}
+function renderOz(){let h='<div class="hero"><h1>'+T('Projemiz, baştan sona','Our project, start to finish')+'</h1><p>'+B(['Hazırladığımız sayfaları sırayla geziyoruz: burada ne var, neden böyle yaptık, neyi bilmen iyi olur.','We go through the pages we prepared in order: what is there, why we did it this way and what is good to know.'])+'</p></div>';
+ BSEC.forEach((s,i)=>{h+='<section class="s oz" id="'+s.id+'">'+headB(s,i)+s.b.map(b=>blockB(b,'<div id="pseg" style="margin-bottom:1.2rem"></div><div id="pbox"></div>')).join('')+'<p class="more"><a href="#'+s.full+'">'+T('Detaylı sürümde oku','Read it in the detailed version')+'</a></p></section>'});
+ $('#o').innerHTML=h;$$('figure .nd').forEach(n=>n.setAttribute('tabindex','-1'));$$('figure .fg').forEach(f=>{f.tabIndex=0;f.setAttribute('role','region');f.setAttribute('aria-label',T('Şekil','Figure'))});drawPers();spy()}
+function render(){MODE=st.lang;V=verOf(location.hash);document.documentElement.lang=MODE==='en'?'en':'tr';document.body.className=MODE+' v-'+(V||'pick');last=null;
  document.title='MIS411 · '+(MODE==='en'?'Jury Q&A preparation':'Jüri Q&A hazırlığı');
  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===MODE));
  $('#mt').textContent=T('Menü','Menu');
- $('#mn').innerHTML='<h3>'+T('PDF indir','Download PDF')+'</h3><a href="pdf/MIS411-juri-TR.pdf">Türkçe (PDF)</a><a href="pdf/MIS411-jury-EN.pdf">English (PDF)</a><a href="pdf/MIS411-juri-TR-EN.pdf">Türkçe + English (PDF)</a><h3>'+T('Arşiv','Archive')+'</h3><a href="midterm.html">'+T('Eski midterm çalışma sayfaları','Old midterm study pages')+'</a>';
- $('#nav').innerHTML='<ol>'+SEC.map((s,i)=>'<li class="'+(s.crit?'':'f')+'"><a href="#'+s.id+'">'+i+'. '+I(s.t)+'</a></li>').join('')+'</ol>';
+ $('#mn').innerHTML='<h3>'+T('Sürüm','Version')+'</h3><div class="seg">'+vb()+'</div><h3>'+T('Öz PDF','Short PDF')+'</h3>'+pdfs('oz')+'<h3>'+T('Detaylı PDF','Detailed PDF')+'</h3>'+pdfs('full')+'<h3>'+T('Arşiv','Archive')+'</h3><a href="midterm.html">'+T('Eski midterm çalışma sayfaları','Old midterm study pages')+'</a>';
+ $('#ver').innerHTML=vb();
+ $('#nav').hidden=!V;$('#nav').innerHTML='<ol>'+S().map((s,i)=>'<li class="'+(s.crit||V==='oz'?'':'f')+'"><a href="#'+s.id+'">'+(V==='oz'?i+1:i)+'. '+I(s.t)+'</a></li>').join('')+'</ol>';
+ if(!V){if(io)io.disconnect();return choose()}if(V==='oz')return renderOz();
  let h='<div class="hero"><h1>'+T('Bu listeyi nasıl yaptınız?','How did you make this list?')+'</h1><p>'+B(['24 Aralık Perşembe 13:30, jüri Q&amp;A. Hoca projenin konusunu değil, derste öğrettiği kavramları nasıl kullandığımızı soracak. Menüdeki <b>kırmızı hat</b> critical path: kırmızı çerçeveli bölümleri herkes bilmeli. Mavi çerçevelilerin float\'ı var, vaktin kalırsa oku.','Thursday 24 December, 13:30, jury Q&amp;A. The questions will be about how we used the course concepts, not about the topic. The <b>red line</b> in the menu is the critical path: everybody must know the sections in a red frame. The blue ones have float; read them if time allows.'])+'</p><div class="go"><a class="btn p" href="#soru">'+T('Kendini dene','Test yourself')+'</a><a class="btn" href="#satir">'+T('Bana bir satır göster','Point at a row')+'</a><a class="btn" href="#net">'+T('Canlı network','Live network')+'</a><a class="btn" href="#ozet">'+T('Tek sayfa özet','One-page summary')+'</a></div></div>';
  SEC.forEach((s,i)=>{let b;
   if(s.c){b=s.c.b.map(x=>block(x)+(x.fig==='scurve'?labWeek():x.fig==='risk'?labRisk():x.fig==='load'?'':'')).join('');
@@ -85,13 +101,14 @@ function render(){MODE=st.lang;document.documentElement.lang=MODE==='en'?'en':'t
  $$('figure[data-fig="net1"] .nd').forEach(n=>n.setAttribute('role','link'));$$('figure[data-fig="net1"] .nd').forEach(n=>n.setAttribute('aria-label',n.dataset.id));
  $$('.wb').forEach((b,i)=>{b.style.cursor='pointer';const t=document.createElementNS('http://www.w3.org/2000/svg','title');t.textContent=WK.lab[i]+': '+num(WK.plan[i])+' h, Σ '+num(WK.cum[i])+' h';b.appendChild(t)});
  if(F.q==null)F.q=16;drawNet(1);drawRam();drawRisk();drawWeek();drawPers();drawRow();drawQuiz();spy()}
-let io;function spy(){if(io)io.disconnect();io=new IntersectionObserver(()=>{let c=SEC[0].id;$$('section.s').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.35)c=s.id});cur(c)},{rootMargin:'-20% 0px -60% 0px',threshold:[0,.01]});$$('section.s').forEach(s=>io.observe(s))}
-let last;function cur(id){if(id===last&&$('#nav a[aria-current]'))return;last=id;$$('#nav a').forEach(a=>{const on=a.hash==='#'+id;if(on){a.setAttribute('aria-current','true');const n=$('#nav'),R=a.getBoundingClientRect(),Q=n.getBoundingClientRect();if(n.scrollWidth>n.clientWidth+4)n.scrollLeft+=R.left-Q.left-40;else if(R.bottom>Q.bottom||R.top<Q.top)n.scrollTop+=R.top-Q.top-60}else a.removeAttribute('aria-current')})}
+function spy(){if(io)io.disconnect();io=new IntersectionObserver(()=>{let c=S()[0].id;$$('section.s').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.35)c=s.id});cur(c)},{rootMargin:'-20% 0px -60% 0px',threshold:[0,.01]});$$('section.s').forEach(s=>io.observe(s))}
+function cur(id){if(id===last&&$('#nav a[aria-current]'))return;last=id;$$('#nav a').forEach(a=>{const on=a.hash==='#'+id;if(on){a.setAttribute('aria-current','true');const n=$('#nav'),R=a.getBoundingClientRect(),Q=n.getBoundingClientRect();if(n.scrollWidth>n.clientWidth+4)n.scrollLeft+=R.left-Q.left-40;else if(R.bottom>Q.bottom||R.top<Q.top)n.scrollTop+=R.top-Q.top-60}else a.removeAttribute('aria-current')})}
 function openQ(){const m=location.hash.match(/^#(q\d+|w\d_\d_\d)$/);if(m){const d=$(location.hash);if(d){d.open=true;d.scrollIntoView()}}}
 document.addEventListener('click',e=>{const t=e.target.closest('button,.nd,.wb,a');const m=$('.menu');if(m.open&&!e.target.closest('.menu'))m.open=false;if(!t)return;const d=t.dataset;
  if(t.matches('a')){if(t.closest('.menu'))m.open=false;if(/^#(q\d+|w\d_\d_\d)$/.test(t.hash||'')&&t.hash===location.hash)openQ();return}
+ if(d.v){m.open=false;if(d.v===V)return;const c=V&&scrollY>200?last:null;location.hash=d.v==='oz'?(BSEC.find(b=>b.full===({tur:'liste',is48:'liste'}[c]||c))||BSEC[0]).id:c?BSEC.find(b=>b.id===c).full:'bas';return}
  if(d.l){const y=$$('section.s').map(s=>[s,s.getBoundingClientRect().top]).filter(x=>x[1]<200).pop();st.lang=d.l;save();if(location.search)history.replaceState(null,'',location.pathname+location.hash);render();if(y&&scrollY>200)document.getElementById(y[0].id).scrollIntoView({behavior:'instant'});return}
- if(t.matches('.nd')){pick(d.id,!t.closest('#nsvg'));return}
+ if(t.matches('.nd')){if(V==='oz')return;pick(d.id,!t.closest('#nsvg'));return}
  if(t.matches('.wb')){F.wk=+d.w;drawWeek();return}
  if(d.act){pick(d.act,1);return}
  if(d.page!=null){F.page=+d.page;drawNet();return}
@@ -106,5 +123,5 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='adl'){F.dl=+t.value;drawNet()}if(t.id==='wk'){F.wk=+t.value;drawWeek()}if(t.id==='kd'){F.D=t.value/100;drawRisk()}
  if(t.id==='qf'){const s=t.value.toLocaleLowerCase('tr').trim();let n=0;$$('.qg').forEach(g=>{let k=0;$$('details.q',g).forEach(d=>{const q=QA[d.dataset.n-1],hit=!s||q.slice(1,5).join(' ').toLocaleLowerCase('tr').includes(s)||q.slice(1,5).join(' ').toLowerCase().includes(s);d.hidden=!hit;k+=hit});g.hidden=!k;n+=k});$('#qn').hidden=!!n}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='asel')pick(t.value,0);if(t.id==='qonly'){F.only=t.checked;nextQ()}});
-addEventListener('hashchange',openQ);
-render();if(location.hash){const el=$(location.hash.replace(/[^#\w]/g,''));if(el){el.scrollIntoView({behavior:'instant'});openQ()}}
+addEventListener('hashchange',()=>{const h=location.hash;if(verOf(h)!==V){render();const el=h&&$(h.replace(/[^#\w-]/g,''));if(el&&!/^#(bas|oz-bas)$/.test(h))el.scrollIntoView({behavior:'instant'});else scrollTo({top:0,behavior:'instant'})}openQ()});
+render();if(location.hash){const el=$(location.hash.replace(/[^#\w-]/g,''));if(el){el.scrollIntoView({behavior:'instant'});openQ()}}

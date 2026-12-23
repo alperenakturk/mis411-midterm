@@ -8,6 +8,9 @@ p{margin:.5em 0}ul,ol{margin:.4em 0;padding-left:1.35em}li{margin:.28em 0}
 a{color:var(--bl)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6em}.two>span+span{color:#33415A;border-left:1px solid var(--gr);padding-left:1em}
 .xt,.xe{display:block}.xe{color:var(--mu);font-size:.92em}
+/* öz sürüm */
+.note{border:1px solid var(--bl);border-left-width:4px;padding:.65em 1em;margin:1.1em 0}.note h4{color:var(--bl)}.note p{margin:.2em 0 0}
+.pt .cx{color:var(--cr)}.pt td:first-child{width:40%}.pt td:nth-child(n+3),.pt th:nth-child(n+3){text-align:right;padding-right:0;padding-left:.8em}
 /* 48 iş */
 .row{border-left:4px solid var(--nb);padding:0 0 0 .8em;margin:0 0 1em}.row h4{display:flex;gap:.5em;align-items:baseline;margin:0}.row i{font-style:normal;font-weight:400;color:var(--mu);margin-left:auto;white-space:nowrap}.row i.c{color:var(--cr);font-weight:700}
 .rm{color:var(--mu);font-size:.9em;margin:.15em 0 .35em}.why{margin:0}.why>div{display:grid;grid-template-columns:8.6em 1fr;gap:0 .8em;margin:.12em 0}.why dt{font:600 .93em/1.6 var(--hd)}.why dd{margin:0}

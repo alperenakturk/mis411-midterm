@@ -63,6 +63,12 @@ details.q{border-bottom:1px solid var(--gr)}details.q summary{cursor:pointer;pad
  details.q summary{grid-template-columns:2.6rem 1fr}details.q .ok{grid-column:2;padding:0}details.q .a{margin-left:2.6rem}}
 @media print{.top,#nav,.lab,.quiz,.skip{display:none}.lay{display:block}}
 
+/* sürüm seçimi */
+.menu .seg{margin:.3rem 0 .2rem 1px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}.vc{display:flex;flex-direction:column;margin:0}.vc ul{margin:.2em 0 1.3em;padding:0 .9em 0 2.1em}.vc .btn{margin:auto .9em 1.1em;align-self:flex-start}.vc .two{display:block}.vc .two>span{display:block}.vc .two>span+span{border:0;padding:0;color:var(--mu)}
+.v-pick .lay{display:block;max-width:64rem}.v-pick main{max-width:none}.v-pick .ver{display:none}[hidden]{display:none!important}
+.oz .nd{cursor:default;pointer-events:none}.oz>p,.oz>ul{max-width:46rem}.bi .oz>p,.bi .oz>ul{max-width:none}.more{margin-top:1.4rem}.oz .nh h2{padding-bottom:.4em}section.oz{margin-bottom:3.6rem}
+@media (max-width:760px){.top .ver{display:none}.vs{grid-template-columns:1fr}}
 /* 48 iş (site) */
 details.row{margin:0;padding:0;border-left:0;border-bottom:1px solid var(--gr)}details.row summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:3.2rem 1fr auto;gap:.3rem;padding:.6rem 0;font-weight:600}details.row summary::-webkit-details-marker{display:none}details.row summary b{color:var(--bl)}details.row[open]{padding-bottom:.9rem}details.row[open] summary{color:var(--bl)}
 #satir .big{font:700 clamp(1.25rem,3vw,1.65rem)/1.3 var(--hd);margin:1.1rem 0 .7rem}.nw{margin:.4em 0}

@@ -18,8 +18,10 @@ li,tr,figure,.row,.say,.trap,.qa,.maybe,.learn{break-inside:avoid}
 .cover .box{border:3px solid var(--cr);padding:6mm 7mm;margin-bottom:8mm}
 .toc{list-style:none;padding:0;margin:2mm 0}.toc li{display:flex;gap:3mm;border-bottom:1px solid var(--gr);padding:1.5mm 0;margin:0;align-items:baseline}.toc b{font-family:var(--hd);width:7mm}.toc i{font-style:normal;color:var(--mu);font-size:.88em;margin-left:auto;white-space:nowrap}.toc em{font:600 1em var(--hd);width:8mm;text-align:right}.toc .c b{color:var(--cr)}.toc a{color:inherit;text-decoration:none}.toc .xt,.toc .xe{display:inline}.toc .xe::before{content:" / "}
 .sum{font-size:.93em}.bi .sum{font-size:.86em}
+.oz .ob{border-bottom:2.5px solid var(--cr);padding-bottom:3mm;margin-bottom:6mm}.oz .ob h1{font-size:25pt;margin:0 0 1mm}.oz .ob p{margin:0;color:var(--mu)}
+.oz section.z{margin:0 0 8mm}.oz .nh h2{padding-bottom:.35em;font-size:1.5em}.oz .nh{margin-bottom:.6em}.oz .note{break-inside:avoid}.oz p{orphans:3;widows:3}.oz .pers{margin-bottom:6mm}.oz.tr,.oz.en{font-size:10.3pt}.oz .pt{font-size:.88em}.oz figure[data-fig=chain]{max-width:148mm;margin:.7em 0}.oz .tw{break-inside:avoid;margin:.7em 0}.oz td{padding-top:.29em;padding-bottom:.29em}.oz .nums>div,.oz.bi p,.oz.bi li{break-inside:avoid}.oz.bi #oz-son,.oz.bi #oz-kisi{break-before:page}.oz .fm{columns:2;column-gap:2em}.oz .fm li{break-inside:avoid}.oz.bi section.z{margin-bottom:6mm}.oz.bi .note{margin:.8em 0}.oz.bi figure[data-fig=path]{max-width:165mm}
 </style></head><body><main id="o"></main>
-<script src="assets/juri-data.js"></script><script src="assets/juri-content.js"></script><script src="assets/juri-why.js"></script><script src="assets/juri-render.js"></script>
+<script src="assets/juri-data.js"></script><script src="assets/juri-content.js"></script><script src="assets/juri-why.js"></script><script src="assets/juri-render.js"></script><script src="assets/juri-basic.js"></script>
 <script>
 const P=new URLSearchParams(location.search);MODE=['tr','en','bi'].includes(P.get('lang'))?P.get('lang'):'tr';document.documentElement.lang=MODE==='en'?'en':'tr';document.body.className=MODE;
 const pg=Object.fromEntries((P.get('pages')||'').split(',').filter(Boolean).map(x=>x.split(':')));
@@ -34,5 +36,8 @@ SEC.forEach((s,i)=>{let b;
  else if(s.id==='geri')b=table(FEED);else if(s.id==='yok')b=table(UNUSED);else b='<div class="sum">'+cheat()+'</div>';
  h+='<section class="s" id="'+s.id+'">'+head(s,i)+b+'</section>'});
 h+=NETP.map((p,i)=>'<section class="net-p" '+(i?'':'id="net"')+'><h3>'+T(UI.net[0],UI.net[1])+' '+(i+1)+'/3: '+T(p.t[0],p.t[1])+'</h3>'+netPage(i)+'</section>').join('');
+if(P.get('v')==='oz'){document.body.className=MODE+' oz';
+ h='<div class="ob"><h1>'+T('MIS411 projemiz, kısaca','Our MIS411 project in short')+'</h1><p>'+B(['Team 9. Hazırladığımız sayfaları sırayla geziyoruz: burada ne var, neden böyle yaptık, neyi bilmen iyi olur.','Team 9. Our pages in order: what is there, why we did it this way and what is good to know.'])+'</p></div>'+
+ BSEC.map((s,i)=>'<section class="z" id="'+s.id+'">'+headB(s,i)+s.b.map(b=>blockB(b,PEOPLE.map(personB).join(''))).join('')+'</section>').join('')}
 document.getElementById('o').innerHTML=h;
 </script></body></html>
